@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /api/
+Disallow: /db/
+
+Sitemap: https://neroblanka.com/sitemap.xml

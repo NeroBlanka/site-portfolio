@@ -1,0 +1,13 @@
+# ── API — Protection accès direct ────────────────────────
+Options -Indexes
+
+# Bloquer l'accès direct à config.php et rate_limit.php
+<FilesMatch "^(config|rate_limit)\.php$">
+  Require all denied
+</FilesMatch>
+
+# En-têtes de sécurité pour toutes les réponses API
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options        "DENY"
+</IfModule>

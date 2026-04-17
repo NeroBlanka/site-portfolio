@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WZ64K5ZX');</script>
+<!-- End Google Tag Manager -->
+
+<!-- ───────────────────────────────────────
+     SÉCURITÉ — En-têtes HTTP via meta
+     (compléter par en-têtes serveur en production)
+─────────────────────────────────────── -->
+
+<!-- Content-Security-Policy
+     default-src   — tout bloqué sauf exceptions
+     script-src    — uniquement scripts du même domaine
+     style-src     — même domaine + Google Fonts CSS
+     font-src      — même domaine + Google Fonts fichiers
+     img-src       — même domaine + data: (pour les SVG inline)
+     frame-ancestors— interdit tout embedding (anti-clickjacking)
+     base-uri      — limite les injections via <base>
+     form-action   — les formulaires ne peuvent soumettre qu'en local
+-->
+<!-- CSP — 'unsafe-inline' requis : cms.js/main.js utilisent element.style
+     frame-ancestors ignoré en meta — à définir en HTTP header en production
+     Cloudflare analytics autorisé pour l'hébergeur -->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src  'self' https://static.cloudflareinsights.com https://app.cal.eu https://www.googletagmanager.com https://cdn.jsdelivr.net;
+  style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;
+  font-src    'self' https://fonts.gstatic.com;
+  img-src     'self' data: https://app.cal.eu https://cal.eu https://www.googletagmanager.com;
+  frame-src   https://app.cal.eu https://cal.eu https://www.googletagmanager.com;
+  connect-src 'self' https://cloudflareinsights.com https://app.cal.eu https://cal.eu https://www.googletagmanager.com https://www.google-analytics.com;
+  object-src  'none';
+  base-uri    'self';
+  form-action 'self';
+">
+
+<!-- Referrer-Policy : ne transmet que l'origine aux liens externes -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<!-- Permissions-Policy : désactive les APIs non utilisées -->
+<meta http-equiv="Permissions-Policy" content="
+  camera=(),
+  microphone=(),
+  geolocation=(),
+  payment=(),
+  usb=()
+">
+<title>Designer Graphique Freelance Algérie · Identité Visuelle & Branding | Nero Blanka</title>
+<meta name="description" content="Designer graphique freelance senior basé à Alger. Identité visuelle, branding & design 3D livrés en 15 jours — sans les marges d'une agence. Direction créative posée dès le brief. Devis gratuit sous 24h.">
+<meta name="keywords" content="designer graphique freelance algérie, identité visuelle algérie, branding algérie, logo designer alger, design 3D algérie, charte graphique, IA générative design, Nadir Allek, Nero Blanka">
+<meta name="author" content="Nadir Allek — Nero Blanka Design">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="geo.region" content="DZ-16">
+<meta name="geo.placename" content="Alger, Algérie">
+<meta name="geo.position" content="36.7538;3.0588">
+<meta name="ICBM" content="36.7538, 3.0588">
+<link rel="canonical" href="https://neroblanka.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nero Blanka Design">
+<meta property="og:title" content="Designer Graphique Freelance Algérie · Identité Visuelle & Branding | Nero Blanka">
+<meta property="og:description" content="Designer graphique freelance senior, Alger. Identité visuelle, branding & design 3D pour entreprises algériennes et internationales. Livraison en 15 jours, devis gratuit sous 24h.">
+<meta property="og:url" content="https://neroblanka.com/">
+<meta property="og:image" content="https://neroblanka.com/images/og-image.jpg">
+<meta property="og:locale" content="fr_DZ">
+<meta property="og:locale:alternate" content="fr_FR">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@neroblanka">
+<meta name="twitter:title" content="Designer Graphique Freelance Algérie · Nero Blanka">
+<meta name="twitter:description" content="Direction artistique senior, contact direct. Designer graphique freelance basé à Alger — identité visuelle & branding livrés en 15 jours.">
+<meta name="twitter:image" content="https://neroblanka.com/images/og-image.jpg">
+
+<!-- Structured Data JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nadir Allek",
+  "url": "https://neroblanka.com",
+  "image": "https://neroblanka.com/images/nadir-allek.jpg",
+  "jobTitle": "Designer Graphique Freelance & Directeur Artistique",
+  "description": "Designer graphique freelance senior basé à Alger, spécialisé en identité visuelle, branding, design 3D et IA générative. Direction créative posée dès le brief, livraison en 15 jours.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Suidania, Alger",
+    "addressRegion": "Alger",
+    "addressCountry": "DZ"
+  },
+  "email": "contact@neroblanka.com",
+  "sameAs": ["https://www.neroblanka.com"],
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Nero Blanka Design",
+    "url": "https://neroblanka.com"
+  },
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": "Designer Graphique Freelance",
+    "skills": "Branding, Identité visuelle, Charte graphique, Logo, Design 3D, IA générative, Print, Direction artistique"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Nero Blanka Design",
+  "url": "https://neroblanka.com",
+  "image": "https://neroblanka.com/images/og-image.jpg",
+  "description": "Designer graphique freelance senior à Alger. Identité visuelle, branding & design 3D pour marques algériennes et internationales — sans les marges d'une agence.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Suidania, Alger",
+    "addressRegion": "Alger",
+    "addressCountry": "DZ"
+  },
+  "email": "contact@neroblanka.com",
+  "priceRange": "80000 DA - 200000 DA",
+  "currenciesAccepted": "DZD, EUR",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Sunday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "founder": { "@type": "Person", "name": "Nadir Allek" },
+  "areaServed": ["DZ", "FR", "BE", "MA", "TN", "EU"],
+  "serviceType": ["Design Graphique", "Identité Visuelle", "Branding", "Charte Graphique", "Logo Design", "Design 3D", "IA Générative"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Prestations de design",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "Identité Visuelle Complète",
+        "description": "Logo, palette, typographie, charte graphique et déclinaisons print & digital",
+        "price": "80000",
+        "priceCurrency": "DZD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Brand System Complet",
+        "description": "Identité visuelle, visualisation 3D, visuels IA et supports multi-canaux",
+        "price": "158000",
+        "priceCurrency": "DZD"
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment obtenir un devis pour une identité visuelle ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chez Nero Blanka, chaque projet fait l'objet d'un devis personnalisé gratuit envoyé sous 24h. Vous travaillez directement avec un créatif senior — sans intermédiaire."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel est le délai de création d'une identité visuelle ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le délai moyen de livraison est de 15 jours ouvrés. La direction créative est posée dès le brief pour éviter les allers-retours inutiles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi choisir un designer freelance plutôt qu'une agence ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avec un designer freelance senior, vous travaillez directement avec le créatif — pas de chef de projet intermédiaire, pas de marge d'agence. Résultat : 3 à 5 fois moins cher, livré en 15 jours au lieu de 6 à 8 semaines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Travaillez-vous uniquement en Algérie ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Basé à Alger, Nadir Allek travaille aussi bien pour des clients en Algérie qu'en France, Belgique, Maroc, Tunisie et au-delà en full remote."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 115 92'%3E%3Crect width='115' height='92' fill='%230a0a0a'/%3E%3Cpath fill='%23fff' d='M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z'/%3E%3C/svg%3E">
+<!-- P1 FIX : preconnect avant le stylesheet pour que la connexion soit établie avant la requête font -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=25">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZ64K5ZX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- BARRE DE PROGRESSION LECTURE -->
+<div id="readProgress" aria-hidden="true"></div>
+
+<!-- BOUTON FLOTTANT RENDEZ-VOUS -->
+<a href="#rendez-vous" class="float-rdv" id="floatRdv" aria-label="Prendre rendez-vous">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+  <span>Prendre RDV</span>
+</a>
+
+<a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
+<noscript><style>.nav-logo,.hero-logo-wrap{display:none}</style><p style="text-align:center;padding:2rem;font-family:sans-serif">Ce site requiert JavaScript pour s'afficher correctement.</p></noscript>
+
+<!-- SVG LOGO PATH — Nero Blanka (path complet 3 sous-chemins) -->
+<template id="T">
+  <path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z M82.16,8.23c1.16,0,2.32,0.12,3.44,0.35C86.47,8.75,87.32,9,88.14,9.3c1.54,0.57,2.99,1.36,4.32,2.36c1.3,0.98,2.46,2.14,3.44,3.44c1.54,2.06,2.58,4.36,3.09,6.87c0.19,0.92,0.3,1.85,0.33,2.77l0.02,0.66c0,0.99-0.08,1.97-0.25,2.93c-0.03,0.16-0.06,0.33-0.1,0.5c-0.34,1.67-0.92,3.28-1.74,4.77c-0.28,0.52-0.59,1.01-0.91,1.48c-0.14,0.21-0.29,0.42-0.44,0.62c-0.93,1.24-2.02,2.34-3.23,3.28l-0.05,0.05c-0.06,0.04-0.11,0.09-0.15,0.11c-1.83,1.37-3.87,2.35-6.06,2.9c-0.29,0.07-0.54,0.13-0.8,0.18c-1.12,0.23-2.27,0.35-3.44,0.35H60.96L36.11,8.23H82.16z M106.55,58.89c-0.03,0.53-0.06,1-0.12,1.45c-0.14,1.31-0.38,2.64-0.71,3.94c-0.32,1.25-0.73,2.47-1.22,3.65c-0.46,1.12-1.01,2.23-1.62,3.31c-0.67,1.16-1.41,2.25-2.21,3.26c-0.4,0.51-0.79,0.97-1.19,1.42c-0.71,0.79-1.48,1.56-2.3,2.28c-0.49,0.43-1,0.85-1.51,1.24c-0.99,0.76-2.05,1.46-3.14,2.09c-0.94,0.53-1.92,1.01-2.9,1.43c-1.3,0.55-2.66,1.01-4.05,1.36c-1.01,0.25-2.06,0.45-3.12,0.59c-1.2,0.16-2.44,0.24-3.67,0.24h-0.17c-1.66-0.01-3.31-0.17-4.91-0.47c-0.67-0.12-1.36-0.27-2.04-0.45c-2.43-0.64-4.77-1.62-6.95-2.9c-1.48-0.87-2.87-1.87-4.14-2.98L21.29,24.06v32.7H8.24V8.23h17.7L56.75,50.8h25.42c0.41,0,0.79-0.01,1.16-0.03c0.82-0.03,1.65-0.11,2.47-0.23c1.83-0.26,3.62-0.72,5.33-1.37c0.63-0.24,1.27-0.5,1.93-0.82c1.58-0.75,3.08-1.66,4.47-2.72c0.84-0.63,1.65-1.33,2.42-2.09c0.13-0.13,0.25-0.25,0.37-0.37c0.49-0.5,0.97-1.03,1.42-1.57c0.4,0.57,0.78,1.18,1.15,1.82c1.26,2.18,2.21,4.52,2.84,6.95c0.33,1.31,0.57,2.63,0.71,3.95c0.11,1,0.16,2.01,0.16,3.01C106.6,57.85,106.58,58.38,106.55,58.89z"/>
+</template>
+
+<!-- CURSOR CUSTOM -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo" data-logo="#ffffff"></div>
+      <div class="nav-brand-text">Nero Blanka <span>Design</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#expertises" class="nav-link">Expertises</a>
+      <a href="#projets" class="nav-link">Projets</a>
+      <a href="#processus" class="nav-link">Processus</a>
+      <a href="#rendez-vous" class="nav-link">Rendez-vous</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Démarrer un projet</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#expertises" class="nav-mobile-link">Expertises</a>
+    <a href="#projets" class="nav-mobile-link">Projets</a>
+    <a href="#processus" class="nav-mobile-link">Processus</a>
+    <a href="#rendez-vous" class="nav-mobile-link">Rendez-vous</a>
+    <a href="#contact" class="nav-mobile-link">Contact</a>
+    <a href="#contact" class="nav-mobile-cta">Démarrer un projet →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero" tabindex="-1">
+<span id="main-content" aria-hidden="true"></span>
+  <div class="hero-bg-text">NB</div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <a href="#rendez-vous" class="hero-dispo-badge">
+        <span class="hero-dispo-dot"></span>
+        Disponible · <strong>Avril 2026</strong> — 2 créneaux restants
+      </a>
+      <div class="hero-eyebrow">
+        <span class="hero-dot"></span>
+        Designer graphique freelance · Algérie & Remote
+      </div>
+      <h1 class="hero-title">
+        Du contraste<br>
+        <em>naît la clarté.</em>
+      </h1>
+      <p class="hero-subtitle">Identité visuelle & branding senior —<br>sans les marges d'une agence, sans les allers-retours.</p>
+      <div class="hero-skills">
+        <span class="skill-tag">Design graphique · 5 ans</span>
+        <span class="skill-tag">Design 3D · 4 ans</span>
+        <span class="skill-tag">IA générative · 3 ans</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Démarrer un projet →</a>
+        <a href="#projets" class="btn-secondary">Voir les projets</a>
+      </div>
+      <div class="hero-links">
+        <a href="about.html" class="hero-link">À propos →</a>
+        <a href="about.html" class="hero-link">Télécharger mon CV ↓</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo-wrap">
+        <img src="images/nadir-allek.jpg" alt="Nadir Allek — Designer graphique freelance senior, Alger, Algérie" class="hero-photo" draggable="false" width="740" height="1024" loading="eager">
+        <div class="hero-photo-overlay">
+          <div class="hero-photo-name">Nadir Allek</div>
+          <div class="hero-photo-role">Fondateur · Nero Blanka Design</div>
+        </div>
+        <div class="hero-photo-corner tl"></div>
+        <div class="hero-photo-corner tr"></div>
+        <div class="hero-photo-corner bl"></div>
+        <div class="hero-photo-corner br"></div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-lbl">Années d'exp.</div>
+        </div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat">
+          <div class="stat-num">60+</div>
+          <div class="stat-lbl">Marques livrées</div>
+        </div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat">
+          <div class="stat-num">15j</div>
+          <div class="stat-lbl">Délai moyen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- BRAND IDENTITY STRIP -->
+<section class="strip" aria-hidden="true">
+  <div class="strip-inner">
+    <span>Identité visuelle</span>
+    <span class="strip-dot">·</span>
+    <span>Design 3D</span>
+    <span class="strip-dot">·</span>
+    <span>IA générative</span>
+    <span class="strip-dot">·</span>
+    <span>Branding</span>
+    <span class="strip-dot">·</span>
+    <span>Print & Digital</span>
+    <span class="strip-dot">·</span>
+    <span>Motion Design</span>
+    <span class="strip-dot">·</span>
+    <span>Typographie</span>
+    <span class="strip-dot">·</span>
+    <span>Direction artistique</span>
+  </div>
+</section>
+
+<!-- EXPERTISES -->
+<section class="expertises" id="expertises">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">01 · Expertises</div>
+      <h2 class="section-title">Tout ce dont une marque<br>a besoin pour s'imposer.</h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card exp-light">
+        <div class="exp-top">
+          <div class="exp-num">01</div>
+          <div class="exp-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="3" width="6" height="14" fill="white"/>
+              <rect x="11" y="3" width="6" height="14" fill="white" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="exp-years-wrap">
+          <span class="exp-years">5</span>
+          <span class="exp-ylab">ans d'expérience</span>
+        </div>
+        <h3 class="exp-title">Design Graphique</h3>
+        <p class="exp-desc">Logo, charte graphique, système visuel. Conçus pour être reconnaissables instantanément — dans n'importe quel marché.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Branding</span>
+          <span class="exp-tag">Logo</span>
+          <span class="exp-tag">Print</span>
+          <span class="exp-tag">Charte</span>
+        </div>
+      </div>
+
+      <div class="exp-card exp-dark">
+        <div class="exp-top">
+          <div class="exp-num" style="color:rgba(255,255,255,0.2)">02</div>
+          <div class="exp-icon" style="background:rgba(255,255,255,0.08)">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M10 3L17 7V13L10 17L3 13V7L10 3Z" stroke="white" stroke-width="1.2" fill="none"/>
+              <path d="M10 3V17M3 7L17 13M17 7L3 13" stroke="white" stroke-width="0.6" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="exp-years-wrap">
+          <span class="exp-years" style="color:#fff">4</span>
+          <span class="exp-ylab" style="color:rgba(255,255,255,0.55)">ans d'expérience</span>
+        </div>
+        <h3 class="exp-title" style="color:#fff">Design 3D</h3>
+        <!-- GUIDE color-contrast: 0.65 ≈ 5.5:1 sur fond sombre (min 4.5:1) -->
+        <p class="exp-desc" style="color:rgba(255,255,255,0.65)">Votre marque mise en scène avec des visuels 3D qui vendent le projet avant même qu'il parte en production.</p>
+        <div class="exp-tags">
+          <span class="exp-tag" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.55)">Modélisation</span>
+          <span class="exp-tag" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.55)">Rendu</span>
+          <span class="exp-tag" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.55)">Motion</span>
+        </div>
+      </div>
+
+      <div class="exp-card exp-light">
+        <div class="exp-top">
+          <div class="exp-num">03</div>
+          <div class="exp-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="3" fill="white"/>
+              <circle cx="10" cy="4" r="1.5" fill="white" opacity="0.5"/>
+              <circle cx="10" cy="16" r="1.5" fill="white" opacity="0.5"/>
+              <circle cx="4" cy="10" r="1.5" fill="white" opacity="0.5"/>
+              <circle cx="16" cy="10" r="1.5" fill="white" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="exp-years-wrap">
+          <span class="exp-years">3</span>
+          <span class="exp-ylab">ans d'expérience</span>
+        </div>
+        <h3 class="exp-title">IA Générative</h3>
+        <p class="exp-desc">Flux 2 Pro, Midjourney, Kling 3.1 — intégrés dans un workflow de production pour des visuels impossibles à créer autrement, avec une direction artistique rigoureuse.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Flux 2 Pro</span>
+          <span class="exp-tag">Midjourney</span>
+          <span class="exp-tag">Kling 3.1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section class="projets" id="projets">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">02 · Portfolio</div>
+      <h2 class="section-title">Des marques construites<br><em style="color:#888;font-style:normal">pour durer.</em></h2>
+    </div>
+    <div class="projets-filter">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="branding">Branding</button>
+      <button class="filter-btn" data-filter="3d">3D</button>
+      <button class="filter-btn" data-filter="ia">IA</button>
+      <button class="filter-btn" data-filter="print">Print</button>
+    </div>
+    <div class="projets-grid" id="projetsGrid">
+
+      <article class="projet-card" data-category="branding" data-id="001" tabindex="0" role="article">
+        <div class="projet-visual pv-dark">
+          <div class="projet-logo-display" data-logo="#ffffff"></div>
+          <div class="projet-category-badge">Branding</div>
+        </div>
+        <div class="projet-info">
+          <div class="projet-num">001</div>
+          <h3 class="projet-title">Identité Visuelle Complète</h3>
+          <p class="projet-desc">Logotype, palette chromatique, typographie et système visuel complet — conçus pour être reconnaissables instantanément, du badge au panneau d'affichage.</p>
+          <div class="projet-tags">
+            <span>Logo</span><span>Charte</span><span>Print</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="projet-card" data-category="3d" data-id="002" tabindex="0" role="article">
+        <div class="projet-visual pv-gray">
+          <div class="projet-3d-visual">
+            <div class="cube-3d">
+              <div class="face face-front"></div>
+              <div class="face face-back"></div>
+              <div class="face face-left"></div>
+              <div class="face face-right"></div>
+              <div class="face face-top"></div>
+              <div class="face face-bottom"></div>
+            </div>
+          </div>
+          <div class="projet-category-badge">3D</div>
+        </div>
+        <div class="projet-info">
+          <div class="projet-num">002</div>
+          <h3 class="projet-title">Visualisation de Marque 3D</h3>
+          <p class="projet-desc">Rendus 3D photoréalistes et mockups produit qui vendent l'identité de marque avant même la mise en production — éclairages, matériaux, mise en scène.</p>
+          <div class="projet-tags">
+            <span>Modélisation</span><span>Rendu</span><span>Mockup</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="projet-card" data-category="ia" data-id="003" tabindex="0" role="article">
+        <div class="projet-visual pv-dark">
+          <div class="projet-ia-visual">
+            <div class="ia-grid">
+              <div class="ia-cell"></div><div class="ia-cell"></div><div class="ia-cell"></div>
+              <div class="ia-cell"></div><div class="ia-cell ia-center"></div><div class="ia-cell"></div>
+              <div class="ia-cell"></div><div class="ia-cell"></div><div class="ia-cell"></div>
+            </div>
+          </div>
+          <div class="projet-category-badge">IA Générative</div>
+        </div>
+        <div class="projet-info">
+          <div class="projet-num">003</div>
+          <h3 class="projet-title">Direction Artistique IA</h3>
+          <p class="projet-desc">Séries de visuels générés par IA avec une direction artistique rigoureuse — chaque image reste alignée sur la charte et l'identité de la marque.</p>
+          <div class="projet-tags">
+            <span>Flux 2 Pro</span><span>Midjourney</span><span>Direction artistique</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="projet-card" data-category="print" data-id="004" tabindex="0" role="article">
+        <div class="projet-visual pv-light">
+          <div class="projet-print-visual">
+            <div class="print-card-mock">
+              <div class="pcm-recto">
+                <div class="pcm-logo" data-logo="#0a0a0a"></div>
+              </div>
+              <div class="pcm-verso"></div>
+            </div>
+          </div>
+          <div class="projet-category-badge dark">Print</div>
+        </div>
+        <div class="projet-info">
+          <div class="projet-num">004</div>
+          <h3 class="projet-title">Supports Print & Digital</h3>
+          <p class="projet-desc">Cartes de visite, letterhead, templates réseaux sociaux — tous les supports de communication unifiés autour d'une identité cohérente du print au pixel.</p>
+          <div class="projet-tags">
+            <span>Carte de visite</span><span>Letterhead</span><span>Réseaux</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="projet-card projet-card-wide" data-category="branding" data-id="005" tabindex="0" role="article">
+        <div class="projet-visual pv-dark projet-visual-wide">
+          <div class="projet-wide-content">
+            <div class="pwc-text">
+              <div class="pwc-label">Projet phare · 2026</div>
+              <div class="pwc-title">Système de<br>Design Complet</div>
+              <div class="pwc-desc">De la stratégie de marque au déploiement final — plateforme de marque, design system documenté et livrables prêts à l'emploi sur tous les supports.</div>
+            </div>
+            <!-- CHARTE GRAPHIQUE NERO BLANKA -->
+            <div class="pwc-charter">
+
+              <!-- Logo × 2 variantes -->
+              <div class="pwc-charter-logos">
+                <div class="pcl-tile pcl-dark">
+                  <div class="pcl-logo" data-logo="#ffffff"></div>
+                  <div class="pcl-tag">Version noire</div>
+                </div>
+                <div class="pcl-tile pcl-light">
+                  <div class="pcl-logo" data-logo="#0a0a0a"></div>
+                  <div class="pcl-tag pcl-tag--dark">Version blanche</div>
+                </div>
+              </div>
+
+              <!-- Palette chromatique -->
+              <div class="pwc-charter-palette">
+                <div class="pcp-swatch" style="background:#0a0a0a;border:0.5px solid rgba(255,255,255,0.1)">
+                  <div class="pcp-name">Nero</div>
+                  <div class="pcp-hex">#0A0A0A</div>
+                </div>
+                <div class="pcp-swatch pcp-light" style="background:#ffffff">
+                  <div class="pcp-name">Blanka</div>
+                  <div class="pcp-hex">#FFFFFF</div>
+                </div>
+                <div class="pcp-swatch" style="background:#888780">
+                  <div class="pcp-name">Gris</div>
+                  <div class="pcp-hex">#888780</div>
+                </div>
+                <div class="pcp-swatch pcp-light" style="background:#e8e7e2">
+                  <div class="pcp-name">Perle</div>
+                  <div class="pcp-hex">#E8E7E2</div>
+                </div>
+              </div>
+
+              <!-- Typographie -->
+              <div class="pwc-charter-type">
+                <div class="pct-left">
+                  <div class="pct-family">Montserrat</div>
+                  <div class="pct-weights">
+                    <span style="font-weight:300">Light</span>
+                    <span style="font-weight:700">Bold</span>
+                    <span style="font-weight:900">Black</span>
+                  </div>
+                </div>
+                <div class="pct-sample">Aa</div>
+              </div>
+
+            </div>
+          </div>
+          <div class="projet-category-badge">Branding · Design System</div>
+        </div>
+        <div class="projet-info">
+          <div class="projet-num">005</div>
+          <h3 class="projet-title">Brand Identity System</h3>
+          <p class="projet-desc">De la stratégie de marque au déploiement final : plateforme de marque, système d'identité complet, design tokens et guides d'utilisation multi-supports.</p>
+          <div class="projet-tags">
+            <span>Stratégie</span><span>Charte</span><span>Design System</span><span>Multi-support</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="projet-card" data-category="3d ia" data-id="006" tabindex="0" role="article">
+        <div class="projet-visual pv-gray">
+          <div class="projet-ai3d-visual">
+            <div class="grid-pattern"></div>
+            <div class="ai3d-text">AI<span>+</span>3D</div>
+          </div>
+          <div class="projet-category-badge dark">3D + IA</div>
+        </div>
+        <div class="projet-info">
+          <div class="projet-num">006</div>
+          <h3 class="projet-title">Fusion 3D & Intelligence Artificielle</h3>
+          <p class="projet-desc">Hybridation du pipeline 3D et de l'IA générative pour produire des visuels impossibles à réaliser par les méthodes traditionnelles.</p>
+          <div class="projet-tags">
+            <span>Blender 3D</span><span>Flux 2 Pro</span><span>Kling 3.1</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <div class="projets-more">
+      <a href="#contact" class="btn-outline">Voir tous les projets · Demander le dossier</a>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="temoignages" id="temoignages">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">03 · Clients</div>
+      <h2 class="section-title">Ce qu'ils disent —<br><em style="color:#bbb;font-style:normal">après livraison.</em></h2>
+    </div>
+    <div class="temoignages-grid">
+
+      <div class="temoignage-card" itemscope itemtype="https://schema.org/Review">
+        <meta itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+        <meta itemprop="ratingValue" content="5">
+        <meta itemprop="bestRating" content="5">
+        <meta itemprop="itemReviewed" content="Nero Blanka Design">
+        <div class="temoignage-quote">"</div>
+        <p class="temoignage-text" itemprop="reviewBody">Nadir a su capturer exactement l'essence de notre marque. Notre identité visuelle est maintenant reconnue instantanément par nos clients.</p>
+        <div class="temoignage-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
+          <div class="temoignage-initials">SK</div>
+          <div>
+            <div class="temoignage-name" itemprop="name">S. Khelil</div>
+            <div class="temoignage-role">Fondateur · Startup Alger</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="temoignage-card" itemscope itemtype="https://schema.org/Review">
+        <meta itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+        <meta itemprop="ratingValue" content="5">
+        <meta itemprop="bestRating" content="5">
+        <meta itemprop="itemReviewed" content="Nero Blanka Design">
+        <div class="temoignage-quote">"</div>
+        <p class="temoignage-text" itemprop="reviewBody">Un travail impeccable, livré en 12 jours. Les mockups 3D ont transformé la façon dont nous présentons nos produits. Le ROI a été immédiat.</p>
+        <div class="temoignage-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
+          <div class="temoignage-initials">MB</div>
+          <div>
+            <div class="temoignage-name" itemprop="name">M. Bensalem</div>
+            <div class="temoignage-role">Directeur · Entreprise textile</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="temoignage-card" itemscope itemtype="https://schema.org/Review">
+        <meta itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+        <meta itemprop="ratingValue" content="5">
+        <meta itemprop="bestRating" content="5">
+        <meta itemprop="itemReviewed" content="Nero Blanka Design">
+        <div class="temoignage-quote">"</div>
+        <p class="temoignage-text" itemprop="reviewBody">Professionnalisme, réactivité et créativité. Notre charte graphique est moderne, cohérente, et nos équipes l'adorent. Je recommande sans hésiter.</p>
+        <div class="temoignage-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
+          <div class="temoignage-initials">RA</div>
+          <div>
+            <div class="temoignage-name">R. Amrani</div>
+            <div class="temoignage-role">CEO · Agence de communication</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT TEASER -->
+<section class="about-teaser" id="about">
+  <div class="container">
+    <div class="about-teaser-grid">
+      <div class="about-teaser-photo">
+        <img src="images/nadir-allek.jpg" alt="Nadir Allek — Designer & Fondateur" class="about-photo" draggable="false">
+        <div class="about-photo-corner tl"></div>
+        <div class="about-photo-corner tr"></div>
+        <div class="about-photo-corner bl"></div>
+        <div class="about-photo-corner br"></div>
+      </div>
+      <div class="about-teaser-content">
+        <div class="section-label">04 · À propos</div>
+        <h2 class="section-title">Senior chez Ubik.<br><em style="color:#aaa;font-style:normal">Freelance pour le reste.</em></h2>
+        <p class="about-text">Je suis Nadir — designer graphique senior chez <strong>Ubik Communication</strong>, et freelance pour des clients en Algérie, en Europe et au-delà. Ce qui revient dans tous les retours : on n'a pas eu à recommencer.</p>
+        <div class="about-teaser-actions">
+          <a href="about.html" class="btn-primary">En savoir plus →</a>
+          <a href="about.html" class="btn-secondary">Télécharger mon CV ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="processus" id="processus">
+  <div class="container">
+    <div class="section-header section-header-dark">
+      <div class="section-label" style="color:rgba(255,255,255,0.55)">05 · Méthode</div>
+      <h2 class="section-title" style="color:#fff">La direction est posée <em style="color:rgba(255,255,255,0.2);font-style:normal">avant le premier pixel.</em></h2>
+    </div>
+    <div class="processus-grid">
+      <div class="processus-step">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        <h3 class="step-title">Brief & Stratégie</h3>
+        <p class="step-text">Je pose les bonnes questions pour cerner votre positionnement, vos clients, et ce que votre identité doit communiquer. La direction créative est validée avant le moindre pixel.</p>
+      </div>
+      <div class="processus-step">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <h3 class="step-title">Recherche & Direction</h3>
+        <p class="step-text">Analyse de vos concurrents, références sectorielles, tendances. Avant de créer, je comprends. C'est pour ça qu'on évite les allers-retours.</p>
+      </div>
+      <div class="processus-step">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+        <h3 class="step-title">Présentation complète</h3>
+        <p class="step-text">Vous recevez une présentation contextualisée — pas un fichier brut. Chaque choix est expliqué. C'est pour ça qu'on valide au premier coup.</p>
+      </div>
+      <div class="processus-step">
+        <div class="step-num">04</div>
+        <div class="step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h3 class="step-title">Fichiers finaux & Suivi</h3>
+        <p class="step-text">Tous les formats livrés (web, print, vectoriel). Guide d'utilisation inclus. Je reste disponible si vous avez besoin d'un ajustement après déploiement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES & TARIFS -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">06 · Offres</div>
+      <h2 class="section-title">Direction artistique senior.<br><em style="color:#888;font-style:normal">Sans le circuit agence.</em></h2>
+      <p class="section-subtitle">Vous collaborez directement avec le créatif qui conçoit votre identité — pas un intermédiaire qui la délègue.</p>
+    </div>
+
+    <!-- COMPARATIF AGENCE VS NERO BLANKA -->
+    <div class="versus-bar">
+      <div class="versus-col versus-agency">
+        <div class="versus-label">Agence classique</div>
+        <div class="versus-items">
+          <div class="versus-item bad">6 à 8 semaines de production</div>
+          <div class="versus-item bad">3 à 5 interlocuteurs différents</div>
+          <div class="versus-item bad">Brief interprété par plusieurs équipes</div>
+          <div class="versus-item bad">Révisions en boucle</div>
+        </div>
+      </div>
+      <div class="versus-vs">VS</div>
+      <div class="versus-col versus-nero">
+        <div class="versus-label">Nero Blanka</div>
+        <div class="versus-items">
+          <div class="versus-item good">Livraison en 15 jours ouvrés</div>
+          <div class="versus-item good">1 créatif senior, contact direct</div>
+          <div class="versus-item good">Direction artistique posée dès le brief</div>
+          <div class="versus-item good">Résultats nets, sans allers-retours</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-num">01</div>
+          <div class="service-domain">Design Graphique</div>
+        </div>
+        <h3 class="service-title">Identité Visuelle</h3>
+        <p class="service-desc">Conception complète de votre identité de marque en Algérie : logo, palette chromatique, typographie, charte graphique et déclinaisons print & digital.</p>
+        <ul class="service-list">
+          <li>Logotype + variations</li>
+          <li>Charte graphique complète</li>
+          <li>Déclinaisons print & digital</li>
+          <li>Fichiers sources (AI, PDF, PNG)</li>
+          <li>Guide d'utilisation</li>
+        </ul>
+        <div class="service-price">
+          <span class="price-from">Délai estimé</span>
+          <span class="price-val">10–15 jours</span>
+        </div>
+        <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;margin-top:20px">Discuter de mon projet</a>
+      </div>
+
+      <div class="service-card service-card-featured">
+        <div class="service-badge">Le plus demandé</div>
+        <div class="service-top">
+          <div class="service-num" style="color:rgba(255,255,255,0.2)">02</div>
+          <div class="service-domain" style="color:rgba(255,255,255,0.35)">Pack Complet</div>
+        </div>
+        <h3 class="service-title" style="color:#fff">Brand System Complet</h3>
+        <p class="service-desc" style="color:rgba(255,255,255,0.5)">L'offre tout-en-un : identité visuelle, visualisation 3D et création IA pour une marque cohérente sur tous les fronts.</p>
+        <ul class="service-list service-list-dark">
+          <li>Identité visuelle complète</li>
+          <li>Mockups & rendus 3D</li>
+          <li>Visuels IA personnalisés</li>
+          <li>Supports print & digital</li>
+          <li>Templates réseaux sociaux</li>
+          <li>Suivi 30 jours inclus</li>
+        </ul>
+        <div class="service-price">
+          <span class="price-from" style="color:rgba(255,255,255,0.3)">Délai estimé</span>
+          <span class="price-val" style="color:#fff">15–25 jours</span>
+        </div>
+        <a href="#contact" class="btn-white" style="width:100%;justify-content:center;margin-top:20px">Démarrer ce projet</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-num">03</div>
+          <div class="service-domain">Sur mesure</div>
+        </div>
+        <h3 class="service-title">Prestation Unitaire</h3>
+        <p class="service-desc">Besoin d'une prestation spécifique ? Design 3D, visuels IA, refonte logo, templates… Discutons-en.</p>
+        <ul class="service-list">
+          <li>Design 3D · Rendu réaliste et impactant</li>
+          <li>Création IA · Visuels sur mesure</li>
+          <li>Refonte logo · Direction artistique complète</li>
+          <li>Social media kit · Templates cohérents</li>
+          <li>Chaque prestation sur devis personnalisé</li>
+        </ul>
+        <div class="service-price">
+          <span class="price-from">Devis gratuit</span>
+          <span class="price-val">Sous 24h</span>
+        </div>
+        <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;margin-top:20px">Discutons-en</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RENDEZ-VOUS -->
+<section class="rdv-section" id="rendez-vous">
+  <div class="container">
+    <div class="rdv-header">
+      <div class="section-label">07 · Rendez-vous</div>
+      <h2 class="section-title">Parlons de votre projet<br><em style="color:#ccc;font-style:normal">en direct.</em></h2>
+      <p class="rdv-intro">Choisissez un créneau qui vous convient — je vous réponds dans les 24h pour confirmer.</p>
+    </div>
+    <div class="rdv-tabs">
+      <button class="rdv-tab rdv-tab--active" data-tab="brief">Brief Projet · 45 min</button>
+      <button class="rdv-tab" data-tab="decouverte">Appel Découverte · 20 min</button>
+    </div>
+    <div class="rdv-embed-wrap" id="rdvEmbed">
+      <div style="width:100%" id="cal-embed-brief"></div>
+    </div>
+    <p class="rdv-alt">Vous préférez écrire ? <a href="#contact" class="rdv-alt-link">Envoyez un brief par message →</a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="section-label">08 · Contact</div>
+        <h2 class="section-title">Parlons de<br><em style="color:#ccc;font-style:normal">votre marque.</em></h2>
+        <p class="contact-intro">Pas de réunion de lancement à 3 personnes. Pas de brief repassé à un junior. Vous me parlez directement — je réponds sous 24h.</p>
+        <div class="contact-links">
+          <a href="mailto:contact@neroblanka.com" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cl-label">Email</div>
+              <div class="cl-val">contact@neroblanka.com</div>
+            </div>
+          </a>
+          <a href="https://www.neroblanka.com" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cl-label">Site web</div>
+              <div class="cl-val">www.neroblanka.com</div>
+            </div>
+          </a>
+          <a href="tel:+213560159836" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cl-label">Téléphone</div>
+              <div class="cl-val">+213 560 159 836</div>
+            </div>
+          </a>
+          <div class="contact-link" style="cursor:default">
+            <div class="contact-link-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cl-label">Localisation</div>
+              <div class="cl-val">Suidania, Algérie · Remote disponible</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="contactName">Prénom & Nom *</label>
+              <input type="text" id="contactName" name="name" class="form-input" placeholder="Jean Dupont" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactEmail">Email *</label>
+              <input type="email" id="contactEmail" name="email" class="form-input" placeholder="contact@entreprise.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactCompany">Entreprise</label>
+            <input type="text" id="contactCompany" name="company" class="form-input" placeholder="Nom de votre entreprise" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactType">Type de projet *</label>
+            <select id="contactType" name="project_type" class="form-input form-select" required>
+              <option value="" disabled selected>Sélectionner...</option>
+              <option>Identité visuelle complète</option>
+              <option>Refonte de logo</option>
+              <option>Design 3D</option>
+              <option>Création IA générative</option>
+              <option>Brand System Complet</option>
+              <option>Supports print & digital</option>
+              <option>Autre / Sur mesure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactMessage">Votre message *</label>
+            <textarea id="contactMessage" name="message" class="form-input form-textarea" rows="5" placeholder="Décrivez votre projet, vos objectifs, votre budget indicatif et vos délais..." required></textarea>
+          </div>
+          <!-- ── ZONE UPLOAD FICHIERS ── -->
+          <div class="form-group">
+            <label class="form-label">
+              Documents de référence
+              <span class="form-label-opt">facultatif</span>
+            </label>
+
+            <!-- Drop zone -->
+            <div class="upload-zone" id="uploadZone" role="button" tabindex="0"
+                 aria-label="Zone de dépôt de fichiers. Cliquez ou glissez vos fichiers ici.">
+              <input type="file" id="fileInput" class="upload-input" multiple
+                     accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,application/pdf"
+                     aria-hidden="true" tabindex="-1">
+
+              <div class="upload-idle" id="uploadIdle">
+                <div class="upload-icon" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                       stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <div class="upload-cta">
+                  <span class="upload-cta-bold">Glissez vos fichiers ici</span>
+                  <span class="upload-cta-or">ou</span>
+                  <span class="upload-cta-link">parcourir</span>
+                </div>
+                <div class="upload-formats">
+                  Images (JPG, PNG, WEBP, SVG) · PDF · Max 500 Mo / fichier · 6 fichiers max
+                </div>
+              </div>
+
+              <div class="upload-dragging" id="uploadDragging" aria-hidden="true">
+                <div class="upload-drop-icon">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none"
+                       stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v14M5 9l7-7 7 7"/>
+                    <path d="M3 20h18"/>
+                  </svg>
+                </div>
+                <span>Relâchez pour ajouter</span>
+              </div>
+            </div>
+
+            <!-- Prévisualisations -->
+            <div class="upload-previews" id="uploadPreviews" aria-live="polite" aria-label="Fichiers sélectionnés"></div>
+
+            <!-- Message d'erreur -->
+            <div class="upload-error" id="uploadError" role="alert" aria-live="assertive"></div>
+
+            <!-- SwissTransfer fallback (affiché si un fichier dépasse 500 Mo) -->
+            <div class="upload-transfer-box" id="uploadTransferBox" hidden>
+              <div class="utf-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 16 12 12 8 16"/>
+                  <line x1="12" y1="12" x2="12" y2="21"/>
+                  <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+                </svg>
+              </div>
+              <div class="utf-body">
+                <div class="utf-title">Fichier trop volumineux (&gt; 500 Mo)</div>
+                <p class="utf-desc">Déposez vos fichiers sur <strong>SwissTransfer</strong> (gratuit, sans compte, jusqu'à 50 Go) puis collez le lien généré ci-dessous — il sera joint à votre demande.</p>
+                <a href="https://www.swisstransfer.com/" target="_blank" rel="noopener noreferrer" class="utf-open-btn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                       stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Ouvrir SwissTransfer
+                </a>
+                <label class="utf-label" for="transferLink">Coller votre lien ici</label>
+                <input type="url" id="transferLink" name="transfer_link"
+                       class="utf-input"
+                       placeholder="https://www.swisstransfer.com/d/…"
+                       autocomplete="off">
+              </div>
+              <button type="button" class="utf-close" id="uploadTransferClose" aria-label="Fermer">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group form-group-check">
+            <label class="form-check">
+              <input type="checkbox" required>
+              <span>J'accepte que mes données soient utilisées pour traiter ma demande.</span>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary form-submit">Envoyer ma demande →</button>
+          <div class="form-note">Réponse garantie sous 24h · Devis gratuit</div>
+        </form>
+        <div class="form-success" id="formSuccess" style="display:none">
+          <div class="success-icon">✓</div>
+          <h3>Message envoyé !</h3>
+          <p>Merci pour votre demande. Je vous répondrai personnellement dans les 24 heures.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo" data-logo="#ffffff"></div>
+        <div class="footer-brand-text">
+          <div class="footer-brand-name">Nero Blanka <span>Design</span></div>
+          <div class="footer-brand-sub">Studio freelance · Nadir Allek</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="footer-col-title">Navigation</div>
+          <a href="#expertises">Expertises</a>
+          <a href="#projets">Projets</a>
+          <a href="#processus">Processus</a>
+          <a href="#services">Tarifs</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Services</div>
+          <a href="#contact">Identité visuelle</a>
+          <a href="#contact">Design 3D</a>
+          <a href="#contact">IA générative</a>
+          <a href="#contact">Brand System</a>
+          <a href="#contact">Print & Digital</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Contact</div>
+          <a href="mailto:contact@neroblanka.com">contact@neroblanka.com</a>
+          <a href="https://www.neroblanka.com">www.neroblanka.com</a>
+          <span style="color:rgba(255,255,255,0.2)">Suidania, Algérie</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Nero Blanka Design · Nadir Allek · Tous droits réservés</div>
+      <div class="footer-expertise">Design graphique · 3D · IA générative</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@12/dist/motion.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/cms.js?v=4"></script>
+<script src="js/main.js"></script>
+<script src="js/cal.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/dispo.js"></script>
+<!-- Pretext — égalisation des hauteurs de description (zéro reflow) -->
+<script type="module" src="js/pretext-integration.js"></script>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a class="whatsapp-btn"
+   href="https://wa.me/213560159836?text=Bonjour%20Nadir%2C%20j%27ai%20vu%20votre%20portfolio%20et%20je%20souhaite%20discuter%20d%27un%20projet."
+   target="_blank" rel="noopener noreferrer"
+   aria-label="Contacter sur WhatsApp">
+  <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span class="whatsapp-label">WhatsApp</span>
+  <span class="whatsapp-ping"></span>
+</a>
+
+</body>
+</html>

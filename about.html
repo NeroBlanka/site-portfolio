@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos · Nadir Allek — Designer Graphique Freelance | Nero Blanka</title>
+<meta name="description" content="Nadir Allek — designer graphique senior chez Ubik Communication et fondateur de Nero Blanka Design. 5 ans d'expérience en identité visuelle, branding, design 3D et IA générative.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://neroblanka.com/about.html">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=25">
+<style>
+/* ── Page À propos ── */
+.about-page { padding: calc(var(--nav-h) + 80px) 0 80px; background: #fff; }
+.about-page-hero {
+  display: grid; grid-template-columns: 340px 1fr;
+  gap: 80px; align-items: start; margin-bottom: 80px;
+}
+.about-page-photo-wrap {
+  position: relative; border-radius: 4px; overflow: hidden;
+  aspect-ratio: 3/4; position: sticky; top: calc(var(--nav-h) + 24px);
+}
+.about-page-photo {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+  filter: grayscale(100%) contrast(1.05);
+  transition: filter 0.5s;
+  display: block;
+}
+.about-page-photo-wrap:hover .about-page-photo { filter: grayscale(0%); }
+.about-page-photo-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 40px 20px 18px;
+  background: linear-gradient(to top, rgba(10,10,10,0.8) 0%, transparent 100%);
+  color: #fff;
+}
+.about-page-content { display: flex; flex-direction: column; gap: 28px; }
+.about-page-content h1 {
+  font-size: clamp(32px, 4vw, 52px); font-weight: 900;
+  letter-spacing: -2px; line-height: 1.05; color: var(--nero);
+}
+.about-page-content h1 em { color: #bbb; font-style: normal; }
+.about-page-bio {
+  font-size: 15px; color: #444; line-height: 1.8;
+  max-width: 560px;
+}
+.about-page-bio strong { color: var(--nero); }
+.about-brand-block {
+  padding: 24px; background: var(--nero); border-radius: 4px;
+  display: inline-flex; flex-direction: column; gap: 8px;
+}
+.about-brand-block .name {
+  font-size: 24px; font-weight: 900; letter-spacing: -1px;
+  display: flex; gap: 10px;
+}
+.about-brand-block .name .n { color: #fff; }
+.about-brand-block .name .sep { color: rgba(255,255,255,0.15); font-weight: 300; }
+.about-brand-block .name .b { color: rgba(255,255,255,0.3); }
+.about-brand-block .meaning {
+  display: flex; gap: 24px;
+  font-size: 8px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.25);
+}
+.about-brand-block .meaning em { color: rgba(255,255,255,0.5); font-style: normal; }
+.about-cv-block {
+  padding: 24px 28px; background: var(--blanc-chaud);
+  border: 0.5px solid var(--gris-perle); border-radius: 4px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.about-cv-info { display: flex; flex-direction: column; gap: 4px; }
+.about-cv-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gris-moyen); }
+.about-cv-title { font-size: 14px; font-weight: 700; color: var(--nero); }
+.about-pillars-section { padding: 60px 0 0; border-top: 0.5px solid var(--gris-perle); }
+.about-pillars-section h2 {
+  font-size: 28px; font-weight: 900; letter-spacing: -1px;
+  margin-bottom: 40px; color: var(--nero);
+}
+.about-pillars-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.about-pillar { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid var(--nero); }
+.about-pillar-num { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gris-moyen); }
+.about-pillar-title { font-size: 16px; font-weight: 800; color: var(--nero); }
+.about-pillar-text { font-size: 13px; color: var(--gris-moyen); line-height: 1.7; }
+.about-exp-section { padding: 60px 0 0; }
+.about-exp-section h2 { font-size: 28px; font-weight: 900; letter-spacing: -1px; margin-bottom: 32px; color: var(--nero); }
+.about-exp-list { display: flex; flex-direction: column; gap: 0; }
+.about-exp-item {
+  display: grid; grid-template-columns: 120px 1fr auto;
+  gap: 24px; align-items: baseline;
+  padding: 20px 0; border-bottom: 0.5px solid var(--gris-perle);
+}
+.about-exp-year { font-size: 11px; font-weight: 700; color: var(--gris-moyen); letter-spacing: 1px; }
+.about-exp-title { font-size: 14px; font-weight: 700; color: var(--nero); }
+.about-exp-company { font-size: 12px; font-weight: 500; color: var(--gris-moyen); margin-top: 2px; }
+.about-exp-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.about-exp-tag {
+  font-size: 8px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 4px 8px; background: var(--blanc-chaud);
+  border: 0.5px solid var(--gris-perle); border-radius: 2px; color: var(--gris-moyen);
+}
+.about-cta-block {
+  margin-top: 60px; padding: 40px; background: var(--nero); border-radius: 4px;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+}
+.about-cta-text h3 { font-size: 22px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+.about-cta-text p { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.about-cta-actions { display: flex; gap: 12px; flex-shrink: 0; }
+@media (max-width: 768px) {
+  .about-page-hero { grid-template-columns: 1fr; }
+  .about-page-photo-wrap { position: relative; aspect-ratio: 4/3; }
+  .about-pillars-grid { grid-template-columns: 1fr; }
+  .about-exp-item { grid-template-columns: 1fr; gap: 8px; }
+  .about-cta-block { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG LOGO PATH — Nero Blanka (path complet 3 sous-chemins) -->
+<template id="T">
+  <path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z M82.16,8.23c1.16,0,2.32,0.12,3.44,0.35C86.47,8.75,87.32,9,88.14,9.3c1.54,0.57,2.99,1.36,4.32,2.36c1.3,0.98,2.46,2.14,3.44,3.44c1.54,2.06,2.58,4.36,3.09,6.87c0.19,0.92,0.3,1.85,0.33,2.77l0.02,0.66c0,0.99-0.08,1.97-0.25,2.93c-0.03,0.16-0.06,0.33-0.1,0.5c-0.34,1.67-0.92,3.28-1.74,4.77c-0.28,0.52-0.59,1.01-0.91,1.48c-0.14,0.21-0.29,0.42-0.44,0.62c-0.93,1.24-2.02,2.34-3.23,3.28l-0.05,0.05c-0.06,0.04-0.11,0.09-0.15,0.11c-1.83,1.37-3.87,2.35-6.06,2.9c-0.29,0.07-0.54,0.13-0.8,0.18c-1.12,0.23-2.27,0.35-3.44,0.35H60.96L36.11,8.23H82.16z M106.55,58.89c-0.03,0.53-0.06,1-0.12,1.45c-0.14,1.31-0.38,2.64-0.71,3.94c-0.32,1.25-0.73,2.47-1.22,3.65c-0.46,1.12-1.01,2.23-1.62,3.31c-0.67,1.16-1.41,2.25-2.21,3.26c-0.4,0.51-0.79,0.97-1.19,1.42c-0.71,0.79-1.48,1.56-2.3,2.28c-0.49,0.43-1,0.85-1.51,1.24c-0.99,0.76-2.05,1.46-3.14,2.09c-0.94,0.53-1.92,1.01-2.9,1.43c-1.3,0.55-2.66,1.01-4.05,1.36c-1.01,0.25-2.06,0.45-3.12,0.59c-1.2,0.16-2.44,0.24-3.67,0.24h-0.17c-1.66-0.01-3.31-0.17-4.91-0.47c-0.67-0.12-1.36-0.27-2.04-0.45c-2.43-0.64-4.77-1.62-6.95-2.9c-1.48-0.87-2.87-1.87-4.14-2.98L21.29,24.06v32.7H8.24V8.23h17.7L56.75,50.8h25.42c0.41,0,0.79-0.01,1.16-0.03c0.82-0.03,1.65-0.11,2.47-0.23c1.83-0.26,3.62-0.72,5.33-1.37c0.63-0.24,1.27-0.5,1.93-0.82c1.58-0.75,3.08-1.66,4.47-2.72c0.84-0.63,1.65-1.33,2.42-2.09c0.13-0.13,0.25-0.25,0.37-0.37c0.49-0.5,0.97-1.03,1.42-1.57c0.4,0.57,0.78,1.18,1.15,1.82c1.26,2.18,2.21,4.52,2.84,6.95c0.33,1.31,0.57,2.63,0.71,3.95c0.11,1,0.16,2.01,0.16,3.01C106.6,57.85,106.58,58.38,106.55,58.89z"/>
+</template>
+
+<!-- CURSOR CUSTOM -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo" data-logo="#ffffff"></div>
+      <div class="nav-brand-text">Nero Blanka <span>Design</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#expertises" class="nav-link">Expertises</a>
+      <a href="index.html#projets" class="nav-link">Projets</a>
+      <a href="index.html#processus" class="nav-link">Processus</a>
+      <a href="index.html#rendez-vous" class="nav-link">Rendez-vous</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="index.html#contact" class="nav-cta btn-primary">Démarrer un projet</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </div>
+  <div class="nav-menu" id="navMenu"></div>
+</nav>
+
+<!-- MODAL EMAIL CV -->
+<div id="cvModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,10,10,0.85);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;box-sizing:border-box;">
+  <div style="background:#fff;border-radius:6px;padding:clamp(24px,5vw,40px);max-width:440px;width:100%;position:relative;">
+    <button onclick="document.getElementById('cvModal').style.display='none'" style="position:absolute;top:14px;right:14px;background:none;border:none;cursor:pointer;font-size:18px;color:#888;line-height:1;padding:4px 8px;">✕</button>
+    <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:12px">Curriculum Vitæ</div>
+    <h3 style="font-size:20px;font-weight:900;letter-spacing:-0.5px;color:#0a0a0a;margin-bottom:8px">Télécharger mon CV</h3>
+    <p style="font-size:13px;color:#666;line-height:1.6;margin-bottom:24px">Laissez votre email — je pourrai vous recontacter si vous avez un projet.</p>
+    <input type="email" id="cvEmail" placeholder="votre@email.com" style="width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:4px;font-size:14px;font-family:inherit;box-sizing:border-box;margin-bottom:12px;outline:none;" onkeydown="if(event.key==='Enter')handleCvDownload()">
+    <button id="cvDownloadBtn" onclick="handleCvDownload()" style="width:100%;padding:14px;background:#0a0a0a;color:#fff;border:none;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;">
+      Télécharger ↓
+    </button>
+    <div id="cvEmailError" style="color:#e55;font-size:12px;margin-top:8px;display:none">Veuillez entrer un email valide.</div>
+  </div>
+</div>
+
+<!-- PAGE À PROPOS -->
+<main class="about-page">
+  <div class="container">
+
+    <!-- Bouton retour -->
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gris-moyen);text-decoration:none;margin-bottom:40px;transition:color 0.2s;" onmouseover="this.style.color='#0a0a0a'" onmouseout="this.style.color='var(--gris-moyen)'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      Retour au site
+    </a>
+
+    <div class="about-page-hero">
+
+      <!-- Photo -->
+      <div class="about-page-photo-wrap">
+        <img src="images/nadir-allek.jpg" alt="Nadir Allek — Designer graphique senior, Fondateur Nero Blanka" class="about-page-photo" draggable="false">
+        <div class="about-page-photo-label">
+          <div style="font-size:8px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px">2024</div>
+          <div style="font-size:14px;font-weight:800;color:#fff">Nadir Allek · Fondateur</div>
+        </div>
+        <div class="about-photo-corner tl"></div>
+        <div class="about-photo-corner tr"></div>
+        <div class="about-photo-corner bl"></div>
+        <div class="about-photo-corner br"></div>
+      </div>
+
+      <!-- Contenu -->
+      <div class="about-page-content">
+        <div class="section-label" style="color:var(--gris-moyen)">À propos · Nero Blanka Design</div>
+
+        <h1>Senior chez Ubik.<br><em>Freelance pour le reste du monde.</em></h1>
+
+        <div class="about-brand-block">
+          <div class="name">
+            <span class="n">Nero</span>
+            <span class="sep">·</span>
+            <span class="b">Blanka</span>
+          </div>
+          <div class="meaning">
+            <span><em>Noir</em> en espéranto</span>
+            <span><em>Blanc</em> en espéranto</span>
+          </div>
+        </div>
+
+        <p class="about-page-bio">Je suis Nadir — designer graphique senior chez <strong>Ubik Communication</strong>, et freelance pour des clients en Algérie, en Europe et au-delà.</p>
+        <p class="about-page-bio">Ce qui revient dans tous les retours de mes clients : on n'a pas eu à recommencer. Pas parce que je leur donne ce qu'ils demandent — mais parce que la direction est posée clairement avant de créer le moindre pixel.</p>
+        <p class="about-page-bio">Nero Blanka, c'est noir et blanc en espéranto. Deux mots universels pour une approche intemporelle : contraste, clarté, impact. Des identités qui fonctionnent aussi bien en 10px qu'en 10 mètres.</p>
+
+        <!-- CV Download -->
+        <div class="about-cv-block">
+          <div class="about-cv-info">
+            <span class="about-cv-label">Curriculum Vitæ</span>
+            <span class="about-cv-title">Nadir Allek — Designer Graphique Senior</span>
+          </div>
+          <button onclick="document.getElementById('cvModal').style.display='flex'" class="btn-primary" style="cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:6px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger le CV
+          </button>
+        </div>
+
+        <!-- Pilliers -->
+        <div class="about-pillars-section">
+          <h2>La philosophie Nero Blanka</h2>
+          <div class="about-pillars-grid">
+            <div class="about-pillar">
+              <span class="about-pillar-num">01</span>
+              <span class="about-pillar-title">Contraste comme langage</span>
+              <p class="about-pillar-text">Le noir et le blanc sont les deux notes fondamentales. Tout le reste est variation — clarté, impact, mémoire.</p>
+            </div>
+            <div class="about-pillar">
+              <span class="about-pillar-num">02</span>
+              <span class="about-pillar-title">Intemporel par principe</span>
+              <p class="about-pillar-text">Pas de mode, pas de tendance. Les identités qui durent jouent sur la clarté, pas sur l'air du temps.</p>
+            </div>
+            <div class="about-pillar">
+              <span class="about-pillar-num">03</span>
+              <span class="about-pillar-title">Universel par nature</span>
+              <p class="about-pillar-text">Nero Blanka transcende les frontières — du badge au panneau d'affichage, du print au digital.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expériences -->
+        <div class="about-exp-section">
+          <h2>Parcours</h2>
+          <div class="about-exp-list">
+            <div class="about-exp-item">
+              <span class="about-exp-year">2020 — présent</span>
+              <div>
+                <div class="about-exp-title">Designer Graphique Senior</div>
+                <div class="about-exp-company">Ubik Communication · Alger</div>
+              </div>
+              <div class="about-exp-tags">
+                <span class="about-exp-tag">Branding</span>
+                <span class="about-exp-tag">Print</span>
+                <span class="about-exp-tag">Direction artistique</span>
+              </div>
+            </div>
+            <div class="about-exp-item">
+              <span class="about-exp-year">2021 — présent</span>
+              <div>
+                <div class="about-exp-title">Fondateur · Designer Freelance</div>
+                <div class="about-exp-company">Nero Blanka Design · Remote</div>
+              </div>
+              <div class="about-exp-tags">
+                <span class="about-exp-tag">Identité visuelle</span>
+                <span class="about-exp-tag">Design 3D</span>
+                <span class="about-exp-tag">IA générative</span>
+              </div>
+            </div>
+            <div class="about-exp-item">
+              <span class="about-exp-year">2023 — présent</span>
+              <div>
+                <div class="about-exp-title">Spécialiste IA Générative</div>
+                <div class="about-exp-company">Midjourney · Stable Diffusion · Flux</div>
+              </div>
+              <div class="about-exp-tags">
+                <span class="about-exp-tag">Workflow IA</span>
+                <span class="about-exp-tag">Direction artistique IA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="about-cta-block">
+          <div class="about-cta-text">
+            <h3>Parlons de votre projet.</h3>
+            <p>Réponse garantie sous 24h · Devis gratuit</p>
+          </div>
+          <div class="about-cta-actions">
+            <a href="index.html#contact" class="btn-primary">Démarrer un projet →</a>
+            <a href="index.html#rendez-vous" class="btn-secondary" style="border-color:rgba(255,255,255,0.2);color:#fff">Prendre RDV</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo" data-logo="#ffffff"></div>
+        <div>
+          <div class="footer-brand-name"><strong>Nero Blanka</strong> Design</div>
+          <div class="footer-brand-sub">Studio freelance · Nadir Allek</div>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <div class="footer-col-title">Navigation</div>
+          <a href="index.html#expertises" class="footer-link">Expertises</a>
+          <a href="index.html#projets" class="footer-link">Projets</a>
+          <a href="index.html#processus" class="footer-link">Processus</a>
+          <a href="index.html#services" class="footer-link">Tarifs</a>
+          <a href="index.html#contact" class="footer-link">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Services</div>
+          <span class="footer-link">Identité visuelle</span>
+          <span class="footer-link">Design 3D</span>
+          <span class="footer-link">IA générative</span>
+          <span class="footer-link">Brand System</span>
+          <span class="footer-link">Print & Digital</span>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Contact</div>
+          <a href="mailto:contact@neroblanka.com" class="footer-link">contact@neroblanka.com</a>
+          <span class="footer-link">www.neroblanka.com</span>
+          <span class="footer-link">Suidania, Algérie</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nero Blanka Design · Nadir Allek · Tous droits réservés</span>
+      <span class="footer-expertise">Design graphique · 3D · IA générative</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function handleCvDownload() {
+  const email = document.getElementById('cvEmail').value.trim();
+  const err   = document.getElementById('cvEmailError');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    err.style.display = 'block'; return;
+  }
+  err.style.display = 'none';
+  // Enregistrer l'email (best effort)
+  fetch('api/cv-capture.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email })
+  }).catch(() => {});
+  // Télécharger le CV
+  const a = document.createElement('a');
+  a.href = 'CV_Nadir_Allek_2026.pdf';
+  a.download = 'CV_Nadir_Allek_2026.pdf';
+  a.click();
+  document.getElementById('cvModal').style.display = 'none';
+}
+
+// Le modal ne se ferme pas en cliquant l'arrière-plan — l'email est obligatoire
+</script>
+</body>
+</html>

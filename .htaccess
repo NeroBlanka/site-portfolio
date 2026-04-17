@@ -1,0 +1,82 @@
+# ═══════════════════════════════════════════════════════════
+#  NERO BLANKA DESIGN — Configuration Apache racine
+#  Sécurité · Performance · Redirections
+# ═══════════════════════════════════════════════════════════
+
+# ── Activer le moteur de réécriture ──────────────────────
+Options -Indexes
+Options -MultiViews
+
+# ── En-têtes de sécurité HTTP ────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options    "nosniff"
+  Header always set X-Frame-Options           "SAMEORIGIN"
+  Header always set X-XSS-Protection          "1; mode=block"
+  Header always set Referrer-Policy           "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy        "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# ── Bloquer l'accès aux fichiers sensibles ───────────────
+# Fichiers SQL, logs, backups, fichiers hidden
+<FilesMatch "\.(sql|log|bak|swp)$">
+  Require all denied
+</FilesMatch>
+
+# Fichiers markdown (documentation interne)
+<FilesMatch "\.md$">
+  Require all denied
+</FilesMatch>
+
+# Fichiers système macOS/Windows
+<FilesMatch "^(\.DS_Store|Thumbs\.db|desktop\.ini)$">
+  Require all denied
+</FilesMatch>
+
+# Bloquer accès direct aux fichiers PHP de config
+<FilesMatch "^(config|rate_limit)\.php$">
+  Require all denied
+</FilesMatch>
+
+# ── Compression Gzip ─────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css
+  AddOutputFilterByType DEFLATE text/javascript application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml application/xml
+</IfModule>
+
+# ── Cache navigateur ─────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Images
+  ExpiresByType image/jpeg        "access plus 1 month"
+  ExpiresByType image/png         "access plus 1 month"
+  ExpiresByType image/webp        "access plus 1 month"
+  ExpiresByType image/gif         "access plus 1 month"
+  ExpiresByType image/svg+xml     "access plus 1 month"
+
+  # CSS et JS (versionnés avec ?v=N → pas de cache stale)
+  ExpiresByType text/css          "access plus 1 week"
+  ExpiresByType text/javascript   "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+
+  # Polices
+  ExpiresByType font/woff2        "access plus 1 year"
+  ExpiresByType font/woff         "access plus 1 year"
+
+  # HTML : pas de cache long (contenu dynamique CMS)
+  ExpiresByType text/html         "access plus 0 seconds"
+</IfModule>
+
+# ── Forcer HTTPS (décommenter en production) ─────────────
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# ── Protéger ce fichier lui-même ─────────────────────────
+<Files ".htaccess">
+  Require all denied
+</Files>

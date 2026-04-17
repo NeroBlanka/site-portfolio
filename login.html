@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Connexion · Nero Blanka Design</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 115 92'%3E%3Crect width='115' height='92' fill='%230a0a0a'/%3E%3Cpath fill='%23fff' d='M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0a0a0a;
+    --surface:  #111111;
+    --border:   rgba(255,255,255,0.08);
+    --text:     #ffffff;
+    --muted:    rgba(255,255,255,0.4);
+    --accent:   #ffffff;
+    --error:    #ff4d4d;
+    --input-bg: rgba(255,255,255,0.05);
+    --input-focus: rgba(255,255,255,0.12);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Grain background */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px;
+    pointer-events: none; z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* Subtle grid */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── Card ── */
+  .login-card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 400px;
+    padding: 48px 40px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Logo ── */
+  .login-logo {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 36px;
+  }
+  .login-logo svg {
+    width: 32px; height: auto; flex-shrink: 0;
+  }
+  .login-logo-text {
+    display: flex; flex-direction: column; gap: 1px;
+  }
+  .login-logo-name {
+    font-size: 13px; font-weight: 800;
+    letter-spacing: -0.3px; color: #fff;
+  }
+  .login-logo-sub {
+    font-size: 8px; font-weight: 600;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── Heading ── */
+  .login-heading {
+    font-size: 22px; font-weight: 900;
+    letter-spacing: -0.8px; color: #fff;
+    margin-bottom: 6px;
+  }
+  .login-sub {
+    font-size: 11px; font-weight: 400;
+    color: var(--muted); margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  /* ── Form ── */
+  .login-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field-label {
+    font-size: 8px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field-input {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--input-bg);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 500;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  .field-input::placeholder { color: rgba(255,255,255,0.2); }
+  .field-input:focus {
+    border-color: rgba(255,255,255,0.3);
+    background: var(--input-focus);
+  }
+  .field-input.is-error { border-color: var(--error); }
+
+  /* ── Error message ── */
+  .login-error {
+    display: none;
+    align-items: center; gap: 8px;
+    padding: 10px 14px;
+    background: rgba(255,77,77,0.1);
+    border: 0.5px solid rgba(255,77,77,0.3);
+    border-radius: 4px;
+    font-size: 11px; font-weight: 600;
+    color: var(--error);
+  }
+  .login-error.is-visible { display: flex; }
+  .login-error svg { flex-shrink: 0; width: 14px; height: 14px; }
+
+  /* ── Submit ── */
+  .login-btn {
+    margin-top: 8px;
+    padding: 14px 24px;
+    background: #fff;
+    border: none; border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: #0a0a0a;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .login-btn:hover {
+    background: #e8e8e8;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(255,255,255,0.12);
+  }
+  .login-btn:active { transform: translateY(0); }
+  .login-btn:disabled {
+    opacity: 0.5; cursor: not-allowed; transform: none;
+  }
+  .login-btn-text { transition: opacity 0.2s; }
+  .login-btn.is-loading .login-btn-text { opacity: 0; }
+  .login-btn-spinner {
+    display: none;
+    position: absolute; inset: 0;
+    align-items: center; justify-content: center;
+  }
+  .login-btn.is-loading .login-btn-spinner { display: flex; }
+  .spinner-ring {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(10,10,10,0.2);
+    border-top-color: #0a0a0a;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Footer ── */
+  .login-footer {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 0.5px solid var(--border);
+    text-align: center;
+    font-size: 9px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: rgba(255,255,255,0.18);
+  }
+  .login-footer a {
+    color: rgba(255,255,255,0.35); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .login-footer a:hover { color: rgba(255,255,255,0.7); }
+
+  @media (max-width: 480px) {
+    .login-card { padding: 36px 24px; margin: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-card">
+
+  <!-- Logo -->
+  <div class="login-logo">
+    <svg viewBox="0 0 115 92" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z"/>
+    </svg>
+    <div class="login-logo-text">
+      <span class="login-logo-name">Nero Blanka</span>
+      <span class="login-logo-sub">Admin · CMS</span>
+    </div>
+  </div>
+
+  <!-- Heading -->
+  <h1 class="login-heading">Connexion</h1>
+  <p class="login-sub">Accès réservé à l'administrateur du site.</p>
+
+  <!-- Error -->
+  <div class="login-error" id="loginError" role="alert">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+    </svg>
+    <span id="loginErrorMsg">Identifiant ou mot de passe incorrect.</span>
+  </div>
+
+  <!-- Form -->
+  <form class="login-form" id="loginForm" novalidate autocomplete="on">
+
+    <div class="field">
+      <label class="field-label" for="loginInput">Identifiant</label>
+      <input
+        class="field-input"
+        type="text"
+        id="loginInput"
+        name="username"
+        autocomplete="username"
+        placeholder="Votre identifiant"
+        spellcheck="false"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="passInput">Mot de passe</label>
+      <input
+        class="field-input"
+        type="password"
+        id="passInput"
+        name="password"
+        autocomplete="current-password"
+        placeholder="••••••••••"
+        required
+      >
+    </div>
+
+    <button class="login-btn" type="submit" id="loginBtn">
+      <span class="login-btn-text">Se connecter</span>
+      <span class="login-btn-spinner" aria-hidden="true">
+        <span class="spinner-ring"></span>
+      </span>
+    </button>
+
+  </form>
+
+  <div class="login-footer">
+    <a href="index.html">← Retour au site</a>
+  </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+'use strict';
+
+// Si déjà connecté → rediriger direct vers admin
+if (window.NbAuth && window.NbAuth.isAuthenticated()) {
+  window.location.replace('admin.html');
+}
+
+const form       = document.getElementById('loginForm');
+const loginInput = document.getElementById('loginInput');
+const passInput  = document.getElementById('passInput');
+const loginBtn   = document.getElementById('loginBtn');
+const errorBox   = document.getElementById('loginError');
+const errorMsg   = document.getElementById('loginErrorMsg');
+
+function showError(msg) {
+  errorMsg.textContent = msg || 'Identifiant ou mot de passe incorrect.';
+  errorBox.classList.add('is-visible');
+  loginInput.classList.add('is-error');
+  passInput.classList.add('is-error');
+  // Shake animation
+  form.animate([
+    { transform: 'translateX(0)' },
+    { transform: 'translateX(-6px)' },
+    { transform: 'translateX(6px)' },
+    { transform: 'translateX(-4px)' },
+    { transform: 'translateX(0)' }
+  ], { duration: 300, easing: 'ease' });
+}
+
+function clearError() {
+  errorBox.classList.remove('is-visible');
+  loginInput.classList.remove('is-error');
+  passInput.classList.remove('is-error');
+}
+
+function setLoading(on) {
+  loginBtn.disabled = on;
+  loginBtn.classList.toggle('is-loading', on);
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearError();
+
+  const user = loginInput.value.trim();
+  const pass = passInput.value;
+
+  if (!user || !pass) {
+    showError('Veuillez remplir tous les champs.');
+    return;
+  }
+
+  setLoading(true);
+
+  // Délai minimal pour éviter le brute-force perçu
+  await new Promise(r => setTimeout(r, 600));
+
+  const ok = await window.NbAuth.login(user, pass);
+  setLoading(false);
+
+  if (ok) {
+    loginBtn.textContent = '✓ Connexion réussie';
+    loginBtn.style.background = '#1a1a1a';
+    loginBtn.style.color = '#fff';
+    setTimeout(() => window.location.replace('admin.html'), 500);
+  } else {
+    showError('Identifiant ou mot de passe incorrect.');
+    passInput.value = '';
+    passInput.focus();
+  }
+});
+
+// Clear errors on input
+[loginInput, passInput].forEach(el => {
+  el.addEventListener('input', clearError);
+});
+
+// Focus au chargement
+loginInput.focus();
+</script>
+</body>
+</html>
