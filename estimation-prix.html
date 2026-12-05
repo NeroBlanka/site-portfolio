@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr" data-i18n-title="estimation.page.meta_title">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Consent Mode V2 -->
+<script src="js/consent.js" defer></script>
+
+<!-- Google Tag Manager -->
+<script src="js/gtm.js?v=2" defer></script>
+
+<!-- Plan de mesure GA4 -->
+<script src="js/tracking.js?v=3" defer></script>
+
+<!-- Google tag (gtag.js) — GA4 G-R931HTNR4F -->
+<title>Estimation stand à Alger : budget et devis | Nero Blanka</title>
+<meta name="description" content="Estimez en quelques questions le budget de création d'un stand, d'un pop store ou d'une PLV à Alger. Fourchettes indicatives ; fabrication sur devis.">
+<meta name="robots" content="index, follow">
+<!-- Google Search Console : ajouter ici le meta google-site-verification fourni par search.google.com -->
+<link rel="canonical" href="https://www.neroblanka.com/estimation-prix.html">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs">
+<link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/estimation-prix.html">
+<link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/estimation-prix.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nero Blanka Design">
+<meta property="og:locale" content="fr_DZ">
+<meta property="og:title" content="Estimation stand à Alger : budget et devis | Nero Blanka">
+<meta property="og:description" content="Une fourchette de création pour votre stand, pop store ou PLV, en quelques questions.">
+<meta property="og:url" content="https://www.neroblanka.com/estimation-prix.html">
+<meta property="og:image" content="https://www.neroblanka.com/images/og-tarifs.jpg">
+<meta property="og:image:alt" content="Calculateur de budget retail Nero Blanka">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estimation du budget retail | Nero Blanka">
+<meta name="twitter:description" content="Obtenez une fourchette de budget et une recommandation adaptée à votre projet.">
+<meta name="twitter:image" content="https://www.neroblanka.com/images/og-tarifs.jpg">
+<link rel="stylesheet" href="css/cookie-consent.css?v=4">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+      :root {
+    --nero: #0a0a0a;
+    --blanka: #ffffff;
+    --gris: #888780;
+    --perle: #e8e7e2;
+    --bg-light: #f6f5f3;
+    --border: rgba(10,10,10,0.06);
+    --accent: #888780;
+  }
+
+body { font-family:'Montserrat',sans-serif; background:var(--bg-light); color:#0a0a0a; }
+  .nav { position:fixed; top:0; left:0; right:0; z-index:50; background:var(--nero); }
+  .nav-inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; height:4rem; display:flex; align-items:center; justify-content:space-between; }
+  .nav a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.85rem; margin-left:2rem; }
+  .nav-cta { background:var(--blanka); color:#0a0a0a!important; padding:0.5rem 1.25rem; border-radius:6px; font-weight:700; }
+  .hero { padding:8rem 1.5rem 3rem; background:var(--nero); color:#fff; text-align:center; }
+  .hero h1 { font-size:clamp(1.8rem,3.5vw,2.8rem); margin-bottom:1rem; }
+  .hero p { color:rgba(255,255,255,0.6); max-width:500px; margin:0 auto; }
+  .calc-wrap { max-width:720px; margin:0 auto; padding:3rem 1.5rem; }
+  .step { display:none; }
+  .step.active { display:block; }
+  .step-num { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:#999; margin-bottom:1.5rem; }
+  .step h2 { font-size:1.3rem; font-weight:700; margin-bottom:1.5rem; }
+  .options { display:flex; flex-direction:column; gap:0.75rem; }
+  .option { padding:1.25rem 1.5rem; background:var(--blanka); border:2px solid #e8e7e2; border-radius:12px; cursor:pointer; transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s; font-weight:600; font-size:0.95rem; text-align:left; font-family:'Montserrat',sans-serif; color:#0a0a0a; }
+  .option:hover { border-color:#888780; }
+  .option.selected { border-color:#0a0a0a; background:var(--nero); color:#fff; }
+  .option small { display:block; font-weight:400; font-size:0.8rem; color:#888; margin-top:0.3rem; }
+  .option.selected small { color:rgba(255,255,255,0.5); }
+  .nav-buttons { display:flex; justify-content:space-between; margin-top:2rem; gap:1rem; }
+  .btn-prev, .btn-next { padding:0.9rem 2rem; border:none; border-radius:8px; font-weight:700; font-size:0.9rem; cursor:pointer; font-family:'Montserrat',sans-serif; transition:opacity 0.2s; }
+  .btn-prev { background:#e8e7e2; color:#444; }
+  .btn-next { background:var(--nero); color:#fff; margin-left:auto; }
+  .btn-next:disabled { opacity:0.3; cursor:not-allowed; }
+  .btn-prev:hover, .btn-next:hover { opacity:0.8; }
+  .result-card { background:var(--nero); color:#fff; padding:2.5rem; border-radius:16px; }
+  .result-price { font-size:3rem; font-weight:900; text-align:center; margin-bottom:0.5rem; }
+  .result-range { text-align:center; color:rgba(255,255,255,0.7); /* audit F */ margin-bottom:0.5rem; font-size:0.9rem; }
+  .result-offer { text-align:center; font-size:1rem; font-weight:700; margin-bottom:1rem; }
+  .result-profile { margin:1.25rem 0; padding:1rem; color:rgba(255,255,255,0.7); font-size:0.85rem; line-height:1.6; }
+  .result-case { margin:1.25rem 0; padding:1.25rem; background:rgba(255,255,255,0.06); border-radius:10px; color:rgba(255,255,255,0.72); font-size:0.85rem; line-height:1.6; }
+  .result-case strong { display:block; color:#fff; margin-bottom:0.35rem; }
+  .result-case p { margin:0 0 0.75rem; }
+  .result-case a { color:#fff; text-decoration:underline; text-underline-offset:3px; font-weight:700; }
+  .breakdown { margin:1.5rem 0; padding:1.5rem; background:rgba(255,255,255,0.03); border-radius:12px; border:1px solid rgba(255,255,255,0.06); }
+  .breakdown-row { display:flex; justify-content:space-between; padding:0.4rem 0; font-size:0.85rem; color:rgba(255,255,255,0.75); /* audit F */}
+  .breakdown-row.total { border-top:1px solid rgba(255,255,255,0.1); padding-top:0.8rem; margin-top:0.4rem; color:#fff; font-weight:700; }
+  .btn-cta { display:block; padding:1rem; background:var(--blanka); color:#0a0a0a; text-decoration:none; border-radius:8px; font-weight:700; text-align:center; margin-top:1.5rem; }
+  .progress-bar { display:flex; gap:0.4rem; margin-bottom:2rem; justify-content:center; }
+  .progress-dot { width:10px; height:10px; border-radius:50%; background:#e0e0e0; transition:background-color .3s,border-color .3s,color .3s,transform .3s,box-shadow .3s; }
+  .progress-dot.active { background:var(--nero); transform:scale(1.3); }
+  .progress-dot.done { background:#888780; }
+  .badge-ai { display:inline-block; font-size:0.6rem; background:rgba(136,135,128,0.15); color:var(--accent); padding:0.2rem 0.6rem; border-radius:4px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-left:0.5rem; }
+  .options-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+  .opt-toggle { display:flex; align-items:center; gap:0.75rem; padding:0.8rem 1rem; background:var(--blanka); border:2px solid #e8e7e2; border-radius:10px; cursor:pointer; transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s; font-family:'Montserrat',sans-serif; font-size:0.85rem; font-weight:600; }
+  .opt-toggle:hover { border-color:#888780; }
+  .opt-toggle.selected { border-color:#0a0a0a; background:var(--nero); color:#fff; }
+  .opt-toggle .price-tag { font-weight:400; font-size:0.75rem; color:#888; margin-left:auto; }
+  .opt-toggle.selected .price-tag { color:rgba(255,255,255,0.5); }
+  footer { padding:3rem 1.5rem; background:var(--nero); text-align:center; }
+  footer p { color:rgba(255,255,255,0.2); font-size:0.8rem; }
+  @media (max-width:640px) { .options-grid { grid-template-columns:1fr; } }
+  @media (max-width:480px) {
+    .nav-inner { padding:0 1rem; gap:.5rem; }
+    .nav a { margin-left:1rem; font-size:0.75rem; }
+    .nav a.nav-cta { margin-left:0; padding:0.4rem 0.65rem; font-size:0.7rem; white-space:nowrap; }
+    .hero { padding-left:1rem; padding-right:1rem; }
+  }
+  /* ═══ ANIMATIONS NERO BLANKA — canonical, single copy ═══ */
+  @keyframes nb-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes nb-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes nb-scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nb-line-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .nb-reveal {
+    opacity: 0;
+  }
+  .nb-reveal.nb-visible {
+    opacity: 1;
+    animation: nb-fade-up .45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .nb-reveal-1 { animation-delay: .06s; }
+  .nb-reveal-2 { animation-delay: .12s; }
+  .nb-reveal-3 { animation-delay: .18s; }
+  .nb-reveal-4 { animation-delay: .24s; }
+  .nb-card-hover {
+    transition: transform .22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .22s ease;
+  }
+  .nb-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(10, 10, 10, 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nb-reveal { opacity: 1; animation: none; }
+    .nb-card-hover { transition: none; }
+    .nb-card-hover:hover { transform: none; box-shadow: none; }
+  }
+  /* ═══ STEP 8 — CONTACT FORM ═══ */
+  .contact-form-mini { background:var(--blanka); border-radius:14px; padding:2rem; box-shadow:0 2px 12px rgba(10,10,10,0.06); margin-top:0.5rem; }
+  .contact-form-mini .form-group { margin-bottom:1.25rem; }
+  .contact-form-mini .form-group:last-child { margin-bottom:0; }
+  .contact-form-mini .form-label { display:block; font-size:0.8rem; font-weight:700; color:#555; margin-bottom:0.45rem; text-transform:uppercase; letter-spacing:0.04em; }
+  .contact-form-mini .form-input { width:100%; padding:0.85rem 1rem; border:1.5px solid #e0dfda; border-radius:10px; font-family:'Montserrat',sans-serif; font-size:0.9rem; color:#1a1a1a; background:#fafaf8; transition:border-color 0.2s, box-shadow 0.2s; outline:none; }
+  .contact-form-mini .form-input::placeholder { color:#aaa; }
+  .contact-form-mini .form-input:focus { border-color:var(--nero); box-shadow:0 0 0 3px rgba(10,10,10,0.08); background:#fff; }
+  .contact-form-mini .consent-row { display:flex; align-items:flex-start; gap:0.6rem; padding:1rem 1.25rem; background:#fafaf8; border-radius:10px; border:1.5px solid #e0dfda; cursor:pointer; transition:border-color 0.2s; }
+  .contact-form-mini .consent-row:hover { border-color:#bbb; }
+  .contact-form-mini .consent-row input[type="checkbox"] { width:18px; height:18px; margin-top:1px; accent-color:var(--nero); flex-shrink:0; cursor:pointer; }
+  .contact-form-mini .consent-row span { font-size:0.8rem; color:#666; line-height:1.5; }
+  .contact-form-mini .consent-row a { color:var(--nero); font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+  /* Embed mode: popup depuis homepage */
+  .is-embed .nav, .is-embed footer, .is-embed .hero, .is-embed .nb-bg { display: none !important; }
+  .is-embed .calc-wrap { padding-top: 1rem; }
+  .embed-close {
+    position: fixed; top: 12px; right: 12px; z-index: 100;
+    width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.12); color: #fff; border: none; border-radius: 8px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .embed-close:hover { background: rgba(255,255,255,0.22); }
+  .embed-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ── LANGUAGE SWITCHER ── */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7); font-family: var(--font); font-size: 10px;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 20px; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; flex-shrink: 0;
+}
+.lang-switch:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3); }
+.lang-switch .lang-current { color: #fff; }
+.lang-switch.is-en { background: rgba(172,45,0,0.15); border-color: rgba(172,45,0,0.3); }
+.lang-switch.is-en:hover { background: rgba(172,45,0,0.25); }
+.lang-switch.is-en .lang-current { color: #ac2d00; }
+.lang-switch-mobile {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75); /* audit F */ font-family: var(--font); font-size: 11px;
+  font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  padding: 10px 16px; border-radius: 4px; cursor: pointer; width: 100%;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; margin-bottom: 8px;
+}
+.lang-switch-mobile:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.lang-switch-mobile .lang-current { color: #fff; font-weight: 800; }
+[data-i18n] { transition: opacity 0.15s ease; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.neroblanka.com/"},{"@type":"ListItem","position":2,"name":"Estimation Prix","item":"https://www.neroblanka.com/estimation-prix.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Estimation de budget design retail","serviceType":"Estimation de conception retail","url":"https://www.neroblanka.com/estimation-prix.html","areaServed":[{"@type":"City","name":"Alger"},{"@type":"Country","name":"Algérie"}],"provider":{"@type":"Organization","@id":"https://www.neroblanka.com/#organization"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Fourchettes de conception retail","itemListElement":[{"@type":"Offer","name":"Stand compact 20–50 m²","priceSpecification":{"@type":"PriceSpecification","minPrice":110000,"maxPrice":180000,"priceCurrency":"DZD"}},{"@type":"Offer","name":"Pop store / corner","priceSpecification":{"@type":"PriceSpecification","minPrice":180000,"maxPrice":300000,"priceCurrency":"DZD"}},{"@type":"Offer","name":"PLV et présentoirs","priceSpecification":{"@type":"PriceSpecification","minPrice":120000,"maxPrice":220000,"priceCurrency":"DZD"}}]}}
+</script>
+<link rel="preload" href="fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-variable.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="stylesheet" href="css/nav.css?v=7">
+<link rel="stylesheet" href="css/footer.css?v=2">
+<link rel="stylesheet" href="css/charte.css?v=1">
+<script src="js/consent-gate.js" defer></script>
+</head>
+<body>
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand" aria-label="Nero Blanka Design — accueil">
+      <div class="nav-logo"><img src="images/nero-blanka-logo-white.svg" width="34" height="27" alt="" aria-hidden="true" style="width:34px;height:auto;display:block"></div>
+      <div class="nav-brand-text">Nero Blanka <span>Design</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="services.html" class="nav-link" data-i18n="nav.services">Services</a>
+      <a href="about.html" class="nav-link" data-i18n="nav.about">À propos</a>
+      <a href="tarifs.html" class="nav-link" data-i18n="nav.tarifs">Tarifs</a>
+      <a href="estimation-prix.html" class="nav-link active" data-i18n="nav.budget">Budget</a>
+      <a href="projets.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+      <a href="blog/" class="nav-link" data-i18n="nav.blog">Blog</a>
+      <a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a>
+    </div>
+    <button type="button" class="lang-switch" id="langSwitch" aria-label="Switch language" title="Passer en anglais">
+      <span class="lang-current">FR</span>
+    </button>
+    <a href="contact.html" class="nav-cta" data-i18n="nav.cta">Construire ma marque →</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <button type="button" class="lang-switch-mobile" id="langSwitchMobile" aria-label="Switch to English">
+      <span class="lang-current">FR</span> → <span>EN</span>
+    </button>
+    <a href="services.html" class="nav-mobile-link">Services</a>
+    <a href="about.html" class="nav-mobile-link">À propos</a>
+    <a href="tarifs.html" class="nav-mobile-link">Tarifs</a>
+    <a href="estimation-prix.html" class="nav-mobile-link">Budget</a>
+    <a href="projets.html" class="nav-mobile-link">Projets</a>
+    <a href="blog/" class="nav-mobile-link">Blog</a>
+    <a href="contact.html" class="nav-mobile-link">Contact</a>
+    <a href="contact.html" class="nav-mobile-cta">Construire ma marque →</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <h1 class="nb-reveal nb-reveal-1">Estimation de votre stand <br>ou dispositif retail</h1>
+  <p data-i18n="estimation.page.desc">Répondez à quelques questions sur votre situation, vos objectifs et vos supports. Vous recevrez une fourchette transparente, une offre recommandée et un exemple de projet pertinent.</p>
+  <p style="max-width:720px;margin:1rem auto 0;padding:14px 18px;background:#f6f5f3;border-radius:8px;color:#55554f;font-size:0.9rem;line-height:1.7;text-align:left;"><strong>Fourchettes indicatives :</strong> stand compact 110 000–180 000 DA · pop store 180 000–300 000 DA · PLV 120 000–220 000 DA · mobile 120 000–200 000 DA · mascotte 110 000–180 000 DA · rendus packaging dès 30 000 DA · identité + retail 180 000–280 000 DA · agencement sur devis. Conception uniquement ; fabrication et montage sur devis séparé.</p>
+</section>
+
+<div class="calc-wrap">
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-dot active"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+  </div>
+
+  <!-- STEP 1: Prestation -->
+  <div class="step active" data-step="1">
+    <div class="step-num" data-i18n="estimation.s1.num">ÉTAPE 1/8 · Dispositif<span class="badge-ai">Pricing Engine v2</span></div>
+    <h2>Quel dispositif voulez-vous concevoir ?</h2>
+    <div class="options nb-reveal">
+      <button class="option nb-reveal" data-action="selectOpt" data-value="stand_compact" type="button">Stand compact <small>20 à 50 m² — structure simple</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="stand_signature" type="button">Stand signature <small>60 à 100 m² — parcours et espace d'accueil</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="stand_biniveau" type="button">Stand bi-niveau <small>100 m²+ — deux niveaux, salon privé</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="pop_store" type="button">Pop store / corner <small>180 000 – 300 000 DA</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="plv" type="button">PLV / présentoirs <small>120 000 – 220 000 DA</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="mobile" type="button">Mobile retail <small>120 000 – 200 000 DA</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="mascotte" type="button">Mascotte 3D + kit <small>110 000 – 180 000 DA</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="packaging" type="button">Rendus packaging <small>Dès 30 000 DA</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="agencement" type="button">Agencement de boutique <small>Sur devis selon la surface</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="identite_retail" type="button">Identité + retail <small>Marque complète + premier dispositif</small></button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Complexité -->
+  <div class="step" data-step="2">
+    <div class="step-num" data-i18n="estimation.s2.num">ÉTAPE 2/8</div>
+    <h2 data-i18n="estimation.s2.title">Quel est le niveau de décision à accompagner ?</h2>
+    <div class="options nb-reveal">
+      <button class="option nb-reveal" data-action="selectOpt" data-value="simple" type="button" data-i18n="estimation.s2.opt1">Simple <small>Un secteur, une cible, une marque existante claire</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="standard" type="button" data-i18n="estimation.s2.opt2">Standard <small>Un positionnement à définir, quelques supports</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="complexe" type="button" data-i18n="estimation.s2.opt3">Complexe <small>Multi-marques, multi-cibles, architecture de marque</small></button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Secteur -->
+  <div class="step" data-step="3">
+    <div class="step-num">ÉTAPE 3/8</div>
+    <h2 data-i18n="estimation.s3.title">Dans quel contexte la marque doit-elle convaincre ?</h2>
+    <div class="options nb-reveal">
+      <button class="option nb-reveal" data-action="selectOpt" data-value="startup" type="button" data-i18n="estimation.s3.opt1">Startup / Tech <small>Agilité, innovation, croissance rapide</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="pme" type="button" data-i18n="estimation.s3.opt2">PME / Industrie <small>Sérieux, tradition, B2B</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="agence" type="button" data-i18n="estimation.s3.opt3">Agence / Services <small>Créativité, expertise, marque blanche</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="autre" type="button" data-i18n="estimation.s3.opt4">Autre <small>Association, institution, marque personnelle</small></button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Supports -->
+  <div class="step" data-step="4">
+    <div class="step-num">ÉTAPE 4/8</div>
+    <h2>Où le dispositif devra-t-il vivre ?</h2>
+    <div class="options nb-reveal">
+      <button class="option nb-reveal" data-action="selectOpt" data-value="digital" type="button" data-i18n="estimation.s4.opt1">Point de vente <small>Linéaire, corner, showroom</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="mixte" type="button" data-i18n="estimation.s4.opt2">Salon + point de vente <small>Les deux contextes</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="event" type="button" data-i18n="estimation.s4.opt3">Salon ou extérieur <small>Grand format, foule, montage</small></button>
+    </div>
+  </div>
+
+  <!-- STEP 5: Urgence -->
+  <div class="step" data-step="5">
+    <div class="step-num">ÉTAPE 5/8</div>
+    <h2 data-i18n="estimation.s5.title">Quand le dispositif doit-il être prêt ?</h2>
+    <div class="options nb-reveal">
+      <button class="option nb-reveal" data-action="selectOpt" data-value="urgent" type="button" data-i18n="estimation.s5.opt1">Moins de 3 semaines <small>Sous réserve de disponibilité</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="normal" type="button" data-i18n="estimation.s5.opt2">3 à 6 semaines <small>Selon le projet</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="large" type="button" data-i18n="estimation.s5.opt3">Plus de 6 semaines <small>Selon le périmètre</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="flexible" type="button" data-i18n="estimation.s5.opt4">Flexible <small>Pas de date butoir</small></button>
+    </div>
+<aside class="scope-note" aria-label="Volume et délais indicatifs" style="max-width:900px;margin:1.5rem auto;padding:1.25rem 1.5rem;border:1px solid #d8d8d2;border-radius:8px;color:#55554f;font-size:0.9rem;line-height:1.8;"><p data-i18n="scope.pages_note" style="margin:0 0 0.75rem;">Le périmètre (surface, zones, rendus) est donné à titre indicatif : il est précisé dans le devis.</p><p data-i18n="scope.delivery_note" style="margin:0;">Les délais de réalisation sont indicatifs et exprimés en jours ouvrables. Ils dépendent du périmètre, des disponibilités et des validations ; le planning est confirmé dans le devis, sans délai universel.</p></aside>
+
+  </div>
+
+  <!-- STEP 6: Existant -->
+  <div class="step" data-step="6">
+    <div class="step-num">ÉTAPE 6/8</div>
+    <h2>Avez-vous déjà un concept ou des plans ?</h2>
+    <div class="options nb-reveal">
+      <button class="option nb-reveal" data-action="selectOpt" data-value="rien" type="button" data-i18n="estimation.s6.opt1">Rien <small>On part de zéro</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="logo" type="button">Un concept à reprendre <small>Une idée, pas encore de plans</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="charte" type="button" data-i18n="estimation.s6.opt3">Des plans à moderniser <small>Un dispositif existant à faire évoluer</small></button>
+      <button class="option nb-reveal" data-action="selectOpt" data-value="refonte" type="button" data-i18n="estimation.s6.opt4">Refonte complète <small>Tout reprendre</small></button>
+    </div>
+  </div>
+
+  <!-- STEP 7: Options -->
+  <div class="step" data-step="7">
+    <div class="step-num">ÉTAPE 7/8</div>
+    <h2 data-i18n="estimation.s7.title">Quels livrables vous aideraient le plus ?</h2>
+    <p style="color:#888;margin-bottom:1.5rem;font-size:0.9rem;" data-i18n="estimation.s7.hint">Facultatif : sélectionnez uniquement ce qui est utile à votre contexte.</p>
+    <div class="options-grid nb-reveal">
+      <div class="opt-toggle" data-action="toggleOpt" data-value="3d">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/></svg>
+        <span>Rendus supplémentaires</span>
+      </div>
+      <div class="opt-toggle" data-action="toggleOpt" data-value="ia">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6M4.22 4.22l4.24 4.24m7.08 7.08l4.24 4.24M1 12h6m10 0h6M4.22 19.78l4.24-4.24m7.08-7.08l4.24-4.24"/></svg>
+        <span>Visuels IA dirigés</span>
+      </div>
+      <div class="opt-toggle" data-action="toggleOpt" data-value="templates">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Templates réseaux sociaux</span>
+      </div>
+      <div class="opt-toggle" data-action="toggleOpt" data-value="charte_etendue">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Plans détaillés</span>
+      </div>
+      <div class="opt-toggle" data-action="toggleOpt" data-value="motion">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span data-i18n="estimation.s7.opt5">Motion Design</span>
+      </div>
+      <div class="opt-toggle" data-action="toggleOpt" data-value="photographie">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span data-i18n="estimation.s7.opt6">Direction Photo / Shooting</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 8: Contact -->
+  <div class="step" data-step="8">
+    <div class="step-num">ÉTAPE 8/8</div>
+    <h2 data-i18n="estimation.s8.title">Votre estimation s'affiche tout de suite.</h2>
+    <p style="color:#888;margin-bottom:1.5rem;font-size:0.9rem;" data-i18n="estimation.s8.desc">Laissez un email pour recevoir le détail poste par poste et le récapitulatif. Sinon, affichez la fourchette directement.</p>
+    <div class="contact-form-mini">
+      <div class="form-group">
+        <label class="form-label" for="calcEmail" data-i18n="estimation.s8.email_label">Email (pour recevoir le détail)</label>
+        <input type="email" id="calcEmail" name="email" class="form-input" placeholder="votre@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="calcPhone" data-i18n="estimation.s8.phone">Téléphone (facultatif)</label>
+        <input type="tel" id="calcPhone" name="phone" class="form-input" placeholder="+213 XXX XXX XXX">
+      </div>
+      <div class="form-group">
+        <label class="consent-row" for="calcConsent">
+          <input type="checkbox" id="calcConsent">
+          <span><span data-i18n="estimation.s8.consent">J'accepte d'être recontacté concernant mon estimation.</span> <a href="privacy.html" data-i18n="cookie.privacy">Politique de confidentialité</a></span>
+        </label>
+      </div>
+    </div>
+    <button type="button" id="skipLeadBtn" class="btn-prev" style="margin:1.25rem auto 0;display:block;" data-i18n="estimation.s8.skip">Voir l'estimation sans email →</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="step" data-step="result">
+    <div class="step-num" data-i18n="estimation.result.label">ESTIMATION ALGORITHMIQUE</div>
+    <div class="result-card nb-reveal">
+      <div id="resultLoading" style="text-align:center;padding:2rem;">
+        <div style="font-size:2rem;margin-bottom:1rem;">⚙️</div>
+        <p style="color:rgba(255,255,255,0.6);" data-i18n="estimation.result.loading">Calcul en cours...</p>
+      </div>
+      <div id="resultContent" style="display:none;"></div>
+      <a href="contact.html" class="btn-cta" id="ctaFinal" data-i18n="estimation.result.cta">Obtenir un devis précis →</a>
+    </div>
+    <p style="text-align:center;margin-top:1rem;color:#888;font-size:0.8rem;" data-i18n="estimation.result.disclaimer">Cette fourchette est une première orientation. Le périmètre et les délais sont indicatifs : ils varient selon le projet. Le devis final confirme le périmètre, les livrables et le planning après échange.</p>
+    <button class="btn-prev" type="button" style="margin:1rem auto 0;display:block;" data-action="resetAll" data-i18n="estimation.result.restart">Recommencer l'estimation</button>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-buttons">
+    <button class="btn-prev" type="button" id="prevBtn" data-action="prevStep" style="visibility:hidden;" data-i18n="estimation.nav.prev">← Précédent</button>
+    <button class="btn-next" type="button" id="nextBtn" data-action="nextStep" disabled data-i18n="estimation.nav.next">Suivant →</button>
+  </div>
+</div>
+
+</main>
+<footer class="nb-footer" role="contentinfo">
+  <div class="nb-footer-inner">
+    <div class="nb-footer-brand">
+      <p class="nb-footer-name">Nero Blanka Design</p>
+      <p class="nb-footer-tagline">Studio de design retail à Alger : stands, pop stores, PLV, packaging et identités de marque. Fabrication, impression et montage sur devis séparé.</p>
+      <p class="nb-footer-note">Réponse sous 24 h ouvrées · lun–ven 09:00–18:00</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Offres">
+      <p class="nb-footer-title">Offres</p>
+      <a href="stand-exposition-alger.html">Stands d'exposition</a>
+      <a href="pop-store-corner-alger.html">Pop stores &amp; corners</a>
+      <a href="plv-alger.html">PLV &amp; présentoirs</a>
+      <a href="agence-retail-fmcg.html">Agence retail FMCG</a>
+      <a href="packaging-algerie.html">Packaging</a>
+      <a href="agencement-boutique-alger.html">Agencement boutique</a>
+      <a href="mascotte-3d-alger.html">Mascotte 3D &amp; IA</a>
+      <a href="branding-algerie.html">Branding</a>
+      <a href="creation-logo-alger.html">Création de logo</a>
+      <a href="charte-graphique-prix.html">Charte graphique</a>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Navigation">
+      <p class="nb-footer-title">Navigation</p>
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="estimation-prix.html">Budget</a>
+      <a href="projets.html">Projets</a>
+      <a href="portfolio-3d.html">Rendus 3D</a>
+      <a href="about.html">À propos</a>
+      <a href="blog/">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nb-footer-col">
+      <p class="nb-footer-title">Contact</p>
+      <a href="mailto:contact@neroblanka.com">contact@neroblanka.com</a>
+      <a href="tel:+213560159836">+213 560 159 836</a>
+      <a href="https://wa.me/213560159836">WhatsApp</a>
+      <span class="nb-footer-note">Alger, Algérie</span>
+    </div>
+  </div>
+  <div class="nb-footer-legal">
+    <span>© 2026 Nero Blanka Design · Retail &amp; Brand Experience Design Studio · Alger, Algérie</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="privacy.html">Confidentialité</a> · <a href="security-policy.html">Sécurité</a> · <a href="en/" hreflang="en">English</a></span>
+  </div>
+</footer>
+
+<script src="js/estimation.js?v=10" defer></script>
+
+
+
+
+
+
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a class="whatsapp-btn"
+   href="https://wa.me/213560159836?text=Bonjour%20Nadir%2C%20j%27ai%20un%20projet%20de%20design%20retail%2C%20on%20en%20parle%20%3F"
+   target="_blank" rel="noopener noreferrer"
+   aria-label="Contacter sur WhatsApp">
+  <svg class="whatsapp-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span class="whatsapp-label">WhatsApp</span>
+  <span class="whatsapp-ping"></span>
+</a>
+
+<!-- Bandeau consentement cookies — Loi 18-07 -->
+<div id="cookieConsent" class="cc-banner" role="dialog" aria-label="Gestion des cookies" style="display:none;">
+  <div class="cc-panel">
+    <div class="cc-header">
+      <div class="cc-title" data-i18n="cookie.title">Ce site utilise des traceurs</div>
+      <button type="button" class="cc-close" aria-label="Fermer" id="cookieClose">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cc-body">
+      <p class="cc-intro">Nous utilisons des cookies et traceurs pour le fonctionnement du site, la mesure d'audience et la réponse à vos demandes de contact. Conformément à la <strong>Loi n° 18-07</strong> du 10 juin 2018, votre consentement est requis pour les traceurs non essentiels. Vous pouvez modifier vos choix à tout moment.</p>
+
+      <div class="cc-categories">
+        <!-- Essentiels -->
+        <div class="cc-cat">
+          <div class="cc-cat-head">
+            <label class="cc-toggle">
+              <input type="checkbox" checked disabled id="ccEssential" aria-label="Cookies essentiels">
+              <span class="cc-switch"></span>
+              <span class="sr-only">Cookies essentiels</span>
+            </label>
+            <div class="cc-cat-info">
+              <div class="cc-cat-name" data-i18n="cookie.essential">Essentiels</div>
+              <div class="cc-cat-desc" data-i18n="cookie.essential_desc">Navigation, sécurité, consentement — nécessaires au fonctionnement du site.</div>
+            </div>
+            <span class="cc-badge" data-i18n="cookie.always_on">Toujours actifs</span>
+          </div>
+          <div class="cc-cat-details">
+            <div class="cc-cookie-row"><span class="cc-cookie-name">cookie_consent</span><span class="cc-cookie-purpose">Mémorise votre choix de consentement</span><span class="cc-cookie-dur">13 mois</span></div>
+            <div class="cc-cookie-row"><span class="cc-cookie-name">nb_cms_data</span><span class="cc-cookie-purpose">Cache des données CMS pour affichage</span><span class="cc-cookie-dur">Session</span></div>
+          </div>
+        </div>
+
+        <!-- Analytiques -->
+        <div class="cc-cat">
+          <div class="cc-cat-head">
+            <label class="cc-toggle">
+              <input type="checkbox" id="ccAnalytics" aria-label="Cookies analytiques">
+              <span class="cc-switch"></span>
+              <span class="sr-only">Cookies analytiques</span>
+            </label>
+            <div class="cc-cat-info">
+              <div class="cc-cat-name" data-i18n="cookie.analytics">Analytiques</div>
+              <div class="cc-cat-desc" data-i18n="cookie.analytics_desc">Mesure d'audience anonyme pour améliorer le site.</div>
+            </div>
+          </div>
+          <div class="cc-cat-details">
+            <div class="cc-cookie-row"><span class="cc-cookie-name">Google Analytics (GTM)</span><span class="cc-cookie-purpose">Statistiques de visite anonymisées</span><span class="cc-cookie-dur">13 mois</span></div>
+            <div class="cc-cookie-row"><span class="cc-cookie-name">Cloudflare Web Analytics</span><span class="cc-cookie-purpose">Compteur de trafic sans cookies</span><span class="cc-cookie-dur">Session</span></div>
+          </div>
+        </div>
+
+        <!-- Fonctionnels -->
+        <div class="cc-cat">
+          <div class="cc-cat-head">
+            <label class="cc-toggle">
+              <input type="checkbox" id="ccFunctional" aria-label="Cookies fonctionnels">
+              <span class="cc-switch"></span>
+              <span class="sr-only">Cookies fonctionnels</span>
+            </label>
+            <div class="cc-cat-info">
+              <div class="cc-cat-name" data-i18n="cookie.functional">Fonctionnels</div>
+              <div class="cc-cat-desc" data-i18n="cookie.functional_desc">Calendrier de rendez-vous et formulaire de contact.</div>
+            </div>
+          </div>
+          <div class="cc-cat-details">
+            <div class="cc-cookie-row"><span class="cc-cookie-name">Cal.com</span><span class="cc-cookie-purpose">Réservation de créneau (embed)</span><span class="cc-cookie-dur">Session</span></div>
+            <div class="cc-cookie-row"><span class="cc-cookie-name">CSRF token</span><span class="cc-cookie-purpose">Sécurisation du formulaire</span><span class="cc-cookie-dur">Session</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc-footer">
+        <a href="privacy.html" class="cc-link" target="_blank" rel="noopener" data-i18n="cookie.privacy">Politique de confidentialité</a>
+        <div class="cc-actions">
+          <button type="button" class="cc-btn cc-btn-reject" id="cookieReject" data-i18n="cookie.reject">Tout refuser</button>
+          <button type="button" class="cc-btn cc-btn-save" id="cookieSave" data-i18n="cookie.save">Enregistrer mes choix</button>
+          <button type="button" class="cc-btn cc-btn-accept" id="cookieAccept" data-i18n="cookie.accept">Tout accepter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bouton de réouverture du bandeau cookies (footer) -->
+<button type="button" class="cc-reopen" id="cookieReopen" aria-label="Modifier mes choix de cookies" style="display:none;">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+  Gérer mes cookies
+</button>
+
+<script src="js/cookie-consent.js?v=6" defer></script>
+<script src="js/analytics.min.js?v=3" defer></script>
+
+<script src="/js/i18n.js?v=11" defer></script>
+<script src="js/nav.js?v=3" defer></script>
+</body>
+</html>

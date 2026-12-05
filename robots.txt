@@ -3,6 +3,24 @@ Allow: /
 Disallow: /admin.html
 Disallow: /login.html
 Disallow: /api/
-Disallow: /db/
+Disallow: /.env.php
+Disallow: /node_modules/
+Disallow: /estimation*.json
+Disallow: /wiki/
+Disallow: /.impeccable/
+Disallow: /template-landing.html
+Disallow: /*.zip$
 
-Sitemap: https://neroblanka.com/sitemap.xml
+Sitemap: https://www.neroblanka.com/sitemap.xml
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /

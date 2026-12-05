@@ -1,0 +1,12 @@
+/* Nero Blanka — normalisation charte des gabarits éditoriaux
+   (tarifs, estimation, à propos, études de cas, blog, pour-pme).
+   Aligne fonds et liens sur le socle de style.css. */
+:root {
+  --bg-light: #f6f5f3;
+}
+body {
+  background: #f6f5f3;
+}
+a {
+  color: inherit;
+}

@@ -8,6 +8,7 @@
 // ═══════════════════════════════════════════════════════════
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth_guard.php';
 require_once __DIR__ . '/rate_limit.php';
 
 // ── CORS ─────────────────────────────────────────────────
@@ -23,6 +24,12 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 
+// ── Jamais de cache : réponse authentifiée (données privées) ──
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+header('Vary: Cookie');
+
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
 // ── Rate limiting (30 req / IP / 60s) ────────────────────
@@ -32,9 +39,9 @@ if (!nb_rate_limit('admin_subs')) {
     exit;
 }
 
-// ── Auth — header uniquement, jamais en query string ─────
-$provided_key = $_SERVER['HTTP_X_API_KEY'] ?? '';
-if (!hash_equals(API_KEY, $provided_key)) {
+// ── Auth — cookie HttpOnly ou header ─────
+$provided_key = $_COOKIE['nb_session'] ?? $_SERVER['HTTP_X_API_KEY'] ?? '';
+if (!nb_verify_token($provided_key)) {
     http_response_code(401);
     echo json_encode(['success' => false, 'error' => 'Non autorisé']);
     exit;
@@ -73,7 +80,7 @@ try {
         $total = (int) $count_stmt->fetchColumn();
 
         $stmt = $pdo->prepare(
-            'SELECT id, created_at AS date, status, name, email, company, project_type, message, files_count, transfer_link
+            'SELECT id, created_at AS date, status, name, email, company, project_type, budget, deadline, message, files_count, transfer_link
              FROM submissions WHERE status = :s ORDER BY created_at DESC LIMIT :lim OFFSET :off'
         );
         $stmt->bindValue(':s',   $status, PDO::PARAM_STR);
@@ -81,10 +88,12 @@ try {
         $stmt->bindValue(':off', $offset, PDO::PARAM_INT);
         $stmt->execute();
     } else {
-        $total = (int) $pdo->query('SELECT COUNT(*) FROM submissions')->fetchColumn();
+        $total_stmt = $pdo->prepare('SELECT COUNT(*) FROM submissions');
+        $total_stmt->execute();
+        $total = (int) $total_stmt->fetchColumn();
 
         $stmt = $pdo->prepare(
-            'SELECT id, created_at AS date, status, name, email, company, project_type, message, files_count, transfer_link
+            'SELECT id, created_at AS date, status, name, email, company, project_type, budget, deadline, message, files_count, transfer_link
              FROM submissions ORDER BY created_at DESC LIMIT :lim OFFSET :off'
         );
         $stmt->bindValue(':lim', $limit,  PDO::PARAM_INT);

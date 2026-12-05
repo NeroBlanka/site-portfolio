@@ -6,6 +6,7 @@
 // ═══════════════════════════════════════════════════════════
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth_guard.php';
 require_once __DIR__ . '/rate_limit.php';
 
 $origin  = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -20,6 +21,12 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 
+// ── Jamais de cache : réponse authentifiée (données privées) ──
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+header('Vary: Cookie');
+
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
 // ── Rate limiting (30 req / IP / 60s) ────────────────────
@@ -30,8 +37,8 @@ if (!nb_rate_limit('admin_analytics')) {
 }
 
 // ── Auth ──────────────────────────────────────────────────
-$provided_key = $_SERVER['HTTP_X_API_KEY'] ?? '';
-if (!hash_equals(API_KEY, $provided_key)) {
+$provided_key = $_COOKIE['nb_session'] ?? $_SERVER['HTTP_X_API_KEY'] ?? '';
+if (!nb_verify_token($provided_key)) {
     http_response_code(401);
     echo json_encode(['success' => false, 'error' => 'Non autorisé']);
     exit;
@@ -63,14 +70,16 @@ try {
     );
 
     // ── Stats globales ───────────────────────────────────
-    $s = $pdo->query(
+    $stmt = $pdo->prepare(
         "SELECT
             COUNT(*)                                          AS views,
             COUNT(DISTINCT session_id)                        AS sessions,
             COALESCE(ROUND(AVG(duration)), 0)                 AS avg_duration,
             COALESCE(ROUND(100.0 * SUM(device='mobile') / NULLIF(COUNT(*),0)), 0) AS mobile_pct
          FROM analytics WHERE {$where}"
-    )->fetch();
+    );
+    $stmt->execute();
+    $s = $stmt->fetch();
 
     $stats = [
         'views'        => (int)$s['views'],
@@ -80,13 +89,15 @@ try {
     ];
 
     // ── Courbe journalière (30 jours glissants) ──────────
-    $daily_rows = $pdo->query(
+    $stmt = $pdo->prepare(
         "SELECT DATE(created_at) AS date,
                 COUNT(*) AS views,
                 COUNT(DISTINCT session_id) AS sessions
          FROM analytics WHERE {$daily_where}
          GROUP BY DATE(created_at) ORDER BY date ASC"
-    )->fetchAll();
+    );
+    $stmt->execute();
+    $daily_rows = $stmt->fetchAll();
 
     $daily = array_map(fn($r) => [
         'date'     => $r['date'],
@@ -95,11 +106,13 @@ try {
     ], $daily_rows);
 
     // ── Top 8 pages ───────────────────────────────────────
-    $page_rows = $pdo->query(
+    $stmt = $pdo->prepare(
         "SELECT page, COUNT(*) AS views
          FROM analytics WHERE {$where}
          GROUP BY page ORDER BY views DESC LIMIT 8"
-    )->fetchAll();
+    );
+    $stmt->execute();
+    $page_rows = $stmt->fetchAll();
 
     $top_pages = array_map(fn($r) => [
         'page'  => $r['page'],
@@ -107,9 +120,11 @@ try {
     ], $page_rows);
 
     // ── Sources ───────────────────────────────────────────
-    $src_rows = $pdo->query(
+    $stmt = $pdo->prepare(
         "SELECT source, COUNT(*) AS cnt FROM analytics WHERE {$where} GROUP BY source"
-    )->fetchAll();
+    );
+    $stmt->execute();
+    $src_rows = $stmt->fetchAll();
 
     $sources = ['direct' => 0, 'search' => 0, 'social' => 0, 'referral' => 0];
     foreach ($src_rows as $r) {
@@ -117,9 +132,11 @@ try {
     }
 
     // ── Appareils ─────────────────────────────────────────
-    $dev_rows = $pdo->query(
+    $stmt = $pdo->prepare(
         "SELECT device, COUNT(*) AS cnt FROM analytics WHERE {$where} GROUP BY device"
-    )->fetchAll();
+    );
+    $stmt->execute();
+    $dev_rows = $stmt->fetchAll();
 
     $devices = ['desktop' => 0, 'mobile' => 0, 'tablet' => 0];
     foreach ($dev_rows as $r) {

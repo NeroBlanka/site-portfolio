@@ -12,8 +12,10 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth_guard.php';
 require_once __DIR__ . '/rate_limit.php';
 
 /* ── CORS : autoriser seulement le domaine du site ── */
@@ -45,16 +47,19 @@ function getDb(): PDO {
         );
         return $pdo;
     } catch (PDOException $e) {
-        http_response_code(503);
-        echo json_encode(['error' => 'Service temporarily unavailable']);
+        // Retourner un tableau vide plutôt qu'une erreur 503
+        // Le front fallback sur cms-data.json si la DB est indisponible
+        http_response_code(200);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode([]);
         exit;
     }
 }
 
 /* ── Vérification clé admin ── */
 function isAdmin(): bool {
-    $key = $_SERVER['HTTP_X_API_KEY'] ?? '';
-    return hash_equals(API_KEY, $key);
+    $key = $_COOKIE['nb_session'] ?? $_SERVER['HTTP_X_API_KEY'] ?? '';
+    return nb_verify_token($key);
 }
 
 /* ── Formater un projet pour le front ── */
@@ -99,6 +104,8 @@ switch ($method) {
     case 'GET':
         $pdo = getDb();
 
+        try {
+
         if ($id !== '') {
             /* Projet unique */
             $stmt = $pdo->prepare(
@@ -124,11 +131,26 @@ switch ($method) {
 
         } else {
             /* Tous les projets publiés */
-            $stmt = $pdo->query(
-                'SELECT * FROM projects WHERE is_published = 1 ORDER BY sort_order ASC, id ASC'
+            $stmt = $pdo->prepare(
+                'SELECT * FROM projects WHERE is_published = :published ORDER BY sort_order ASC, id ASC'
             );
+            $stmt->bindParam(':published', $published, PDO::PARAM_INT);
+            $published = 1;
+            $stmt->execute();
             $projects = $stmt->fetchAll();
             echo json_encode(array_values(array_map('formatProject', $projects)));
+        }
+
+        } catch (PDOException $e) {
+            // Table absente / schéma indisponible : le front retombe sur cms-data.json.
+            error_log('[NB] projects.php GET error: ' . $e->getMessage());
+            if ($id !== '') {
+                http_response_code(404);
+                echo json_encode(['error' => 'Projet introuvable']);
+            } else {
+                http_response_code(200);
+                echo json_encode([]);
+            }
         }
         break;
 

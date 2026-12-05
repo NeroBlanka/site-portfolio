@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr" data-i18n-title="pme.page.meta_title">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Consent Mode V2 -->
+<script src="js/consent.js" defer></script>
+
+<!-- Google Tag Manager -->
+<script src="js/gtm.js?v=2" defer></script>
+
+<!-- Plan de mesure GA4 -->
+<script src="js/tracking.js?v=3" defer></script>
+
+<!-- Google tag (gtag.js) — GA4 G-R931HTNR4F -->
+<title>Identité + retail pour PME à Alger | Nero Blanka</title>
+<meta name="description" content="Pour les PME qui ouvrent un point de vente : identité de marque complète et premier dispositif retail, dès 180 000 DA. Conception seule, fabrication sur devis.">
+<meta name="robots" content="index, follow">
+<!-- Google Search Console : ajouter ici le meta google-site-verification fourni par search.google.com -->
+<link rel="canonical" href="https://www.neroblanka.com/pour-pme.html">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs">
+<link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/pour-pme.html">
+<link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/pour-pme.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_DZ">
+<meta property="og:title" content="Identité + retail pour PME à Alger | Nero Blanka">
+<meta property="og:description" content="Un système visuel cohérent pour les PME algériennes : identité, charte et supports prêts à déployer.">
+<meta property="og:url" content="https://www.neroblanka.com/pour-pme.html">
+<meta property="og:image" content="https://www.neroblanka.com/images/og-pme.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Identité + retail pour PME à Alger | Nero Blanka">
+<meta name="twitter:description" content="Un système visuel cohérent pour les PME algériennes : identité, charte et supports prêts à déployer.">
+<meta name="twitter:image" content="https://www.neroblanka.com/images/og-pme.jpg">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+      :root {
+    --nero: #0a0a0a;
+    --blanka: #ffffff;
+    --gris: #888780;
+    --perle: #e8e7e2;
+    --bg-light: #f6f5f3;
+    --border: rgba(10,10,10,0.06);
+    --accent: #888780;
+  }
+
+body { font-family:'Montserrat',sans-serif; background:var(--blanka); color:#0a0a0a; }
+  .nav { position:fixed; top:0; left:0; right:0; z-index:50; background:var(--nero); }
+  .nav-inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; height:4rem; display:flex; align-items:center; justify-content:space-between; }
+  .nav a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.85rem; }
+  .nav-cta { background:var(--blanka); color:#0a0a0a!important; padding:0.5rem 1.25rem; border-radius:6px; font-weight:700; }
+  .hero { padding:8rem 1.5rem 4rem; background:var(--nero); color:#fff; }
+  .hero h1 { font-size:clamp(2rem,4vw,3rem); max-width:800px; margin-bottom:1.5rem; }
+  .hero p { color:rgba(255,255,255,0.6); max-width:600px; font-size:1.1rem; line-height:1.7; }
+  .hero-stats { display:flex; gap:3rem; margin-top:2rem; flex-wrap:wrap; }
+  .hero-stat-num { font-size:2.5rem; font-weight:900; color:#888780; }
+  .hero-stat-label { font-size:0.85rem; color:rgba(255,255,255,0.5); }
+  .container { max-width:1200px; margin:0 auto; padding:4rem 1.5rem; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+  .card { padding:2rem; background:var(--bg-light); border-radius:12px; }
+  .card h3 { font-size:1.1rem; font-weight:700; margin-bottom:1rem; }
+  .card ul { list-style:none; }
+  .card li { padding:0.5rem 0; display:flex; align-items:center; gap:0.5rem; color:#444; font-size:0.9rem; }
+  .card li::before { content:"✓"; color:var(--accent); font-weight:700; }
+  .cta-dark { padding:4rem 1.5rem; background:var(--nero); color:#fff; text-align:center; }
+  .cta-btn { display:inline-block; padding:1rem 2.5rem; background:var(--blanka); color:#0a0a0a; text-decoration:none; border-radius:8px; font-weight:700; }
+  footer { padding:3rem 1.5rem; background:var(--nero); text-align:center; }
+  footer p { color:rgba(255,255,255,0.2); margin-top:1rem; font-size:0.8rem; }
+  @media (max-width:768px) { .grid-2 { grid-template-columns:1fr; } }
+  /* ═══ ANIMATIONS NERO BLANKA — canonical, single copy ═══ */
+  @keyframes nb-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes nb-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes nb-scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nb-line-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .nb-reveal {
+    opacity: 0;
+  }
+  .nb-reveal.nb-visible {
+    opacity: 1;
+    animation: nb-fade-up .45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .nb-reveal-1 { animation-delay: .06s; }
+  .nb-reveal-2 { animation-delay: .12s; }
+  .nb-reveal-3 { animation-delay: .18s; }
+  .nb-reveal-4 { animation-delay: .24s; }
+  .nb-card-hover {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+  .nb-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(10, 10, 10, 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nb-reveal { opacity: 1; animation: none; }
+    .nb-card-hover { transition: none; }
+    .nb-card-hover:hover { transform: none; box-shadow: none; }
+  }
+
+/* ── LANGUAGE SWITCHER ── */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7); font-family: var(--font); font-size: 10px;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 20px; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; flex-shrink: 0;
+}
+.lang-switch:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3); }
+.lang-switch .lang-current { color: #fff; }
+.lang-switch.is-en { background: rgba(172,45,0,0.15); border-color: rgba(172,45,0,0.3); }
+.lang-switch.is-en:hover { background: rgba(172,45,0,0.25); }
+.lang-switch.is-en .lang-current { color: #ac2d00; }
+.lang-switch-mobile {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75); /* audit F */ font-family: var(--font); font-size: 11px;
+  font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  padding: 10px 16px; border-radius: 4px; cursor: pointer; width: 100%;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; margin-bottom: 8px;
+}
+.lang-switch-mobile:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.lang-switch-mobile .lang-current { color: #fff; font-weight: 800; }
+[data-i18n] { transition: opacity 0.15s ease; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.neroblanka.com/"},{"@type":"ListItem","position":2,"name":"Pour PME","item":"https://www.neroblanka.com/pour-pme.html"}]}
+</script>
+<link rel="stylesheet" href="css/cookie-consent.css?v=4">
+<link rel="stylesheet" href="css/nav.css?v=7">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Peut-on commencer par l'identité seule ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le module identité + retail est recommandé si un point de vente est prévu : il évite de concevoir une identité qui ne tient pas à l'échelle d'un corner."}},{"@type":"Question","name":"Qui fabrique le dispositif ?","acceptedAnswer":{"@type":"Answer","text":"Des fabricants algériens qualifiés, sur devis séparé. Vous restez propriétaire des fichiers et libre du fabricant."}},{"@type":"Question","name":"Quel budget prévoir ?","acceptedAnswer":{"@type":"Answer","text":"Le module identité + retail démarre à 180 000 DA (180 000–280 000 DA selon le périmètre). La fabrication et le montage sont établis sur devis séparé."}}]}</script>
+<link rel="stylesheet" href="css/footer.css?v=2">
+<link rel="stylesheet" href="css/charte.css?v=1">
+<script src="js/consent-gate.js" defer></script>
+</head>
+<body>
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand" aria-label="Nero Blanka Design — accueil">
+      <div class="nav-logo"><img src="images/nero-blanka-logo-white.svg" width="34" height="27" alt="" aria-hidden="true" style="width:34px;height:auto;display:block"></div>
+      <div class="nav-brand-text">Nero Blanka <span>Design</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="services.html" class="nav-link active" data-i18n="nav.services">Services</a>
+      <a href="about.html" class="nav-link" data-i18n="nav.about">À propos</a>
+      <a href="tarifs.html" class="nav-link" data-i18n="nav.tarifs">Tarifs</a>
+      <a href="estimation-prix.html" class="nav-link" data-i18n="nav.budget">Budget</a>
+      <a href="projets.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+      <a href="blog/" class="nav-link" data-i18n="nav.blog">Blog</a>
+      <a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a>
+    </div>
+    <button type="button" class="lang-switch" id="langSwitch" aria-label="Switch language" title="Passer en anglais">
+      <span class="lang-current">FR</span>
+    </button>
+    <a href="contact.html" class="nav-cta" data-i18n="nav.cta">Construire ma marque →</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <button type="button" class="lang-switch-mobile" id="langSwitchMobile" aria-label="Switch to English">
+      <span class="lang-current">FR</span> → <span>EN</span>
+    </button>
+    <a href="services.html" class="nav-mobile-link">Services</a>
+    <a href="about.html" class="nav-mobile-link">À propos</a>
+    <a href="tarifs.html" class="nav-mobile-link">Tarifs</a>
+    <a href="estimation-prix.html" class="nav-mobile-link">Budget</a>
+    <a href="projets.html" class="nav-mobile-link">Projets</a>
+    <a href="blog/" class="nav-mobile-link">Blog</a>
+    <a href="contact.html" class="nav-mobile-link">Contact</a>
+    <a href="contact.html" class="nav-mobile-cta">Construire ma marque →</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <p style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.4);margin-bottom:1rem;">IDENTITÉ + RETAIL POUR PME</p>
+  <h1 class="nb-reveal nb-reveal-1">Identité + retail pour votre PME à Alger.</h1>
+  <p>Vous ouvrez un point de vente, un corner ou un showroom ? On construit l'identité de marque et le premier dispositif physique ensemble — un seul interlocuteur, du logo aux plans du corner.</p>
+  <div class="hero-stats">
+    <div><div class="hero-stat-num">15</div><div class="hero-stat-label">Projets publiés</div></div>
+    <div><div class="hero-stat-num">6+</div><div class="hero-stat-label">Années d'expérience</div></div>
+    <div><div class="hero-stat-num">24h</div><div class="hero-stat-label">Réponse devis</div></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="grid-2">
+    <div class="card nb-reveal">
+      <h3>Votre besoin</h3>
+      <ul>
+        <li>Une identité professionnelle, cohérente sur tous les supports</li>
+        <li>Un premier point de vente qui reprend la même identité</li>
+        <li>Une charte utilisable par votre équipe, pas un PDF décoratif</li>
+        <li>Un seul interlocuteur, sans agence ni frais d'intermédiaire</li>
+      </ul>
+    </div>
+    <div class="card nb-reveal">
+      <h3>Ce que comprend le module</h3>
+      <ul>
+        <li>Identité complète : logo, palette, typographie, sources</li>
+        <li>Charte graphique et déclinaisons print / digital</li>
+        <li>1 dispositif retail simple : corner, pop store ou showroom</li>
+        <li>Plans et rendus du dispositif</li>
+        <li>Fabrication et montage sur devis séparé</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>Pourquoi coupler l'identité et le premier dispositif ?</h2>
+  <p>Une identité qui reste dans un dossier ne se vérifie jamais. Appliquée à un corner, à une enseigne ou à un présentoir, elle se juge à trois mètres, en situation. Le module identité + retail sert exactement à ça : tester la marque dans le réel, sur un premier dispositif, avant de la déployer sur un réseau.</p>
+  <p>Concrètement, on part de votre point de vente, de vos contraintes de surface et de votre budget. On construit l'identité, puis on la décline à l'échelle du dispositif. Les plans et les rendus sont livrés avec l'identité ; la fabrication reste un devis séparé, établi par un fabricant algérien.</p>
+  <p><a href="tarifs.html">Voir la grille de prix</a> · <a href="estimation-prix.html">Estimer votre budget</a> · <a href="creation-logo-alger.html">Création de logo</a> · <a href="charte-graphique-prix.html">Charte graphique</a></p>
+</section>
+
+<section class="container">
+  <h2>Comment ça se passe</h2>
+  <ol>
+    <li><strong>Cadrage.</strong> Surface, emplacement, budget, calendrier et contraintes du lieu.</li>
+    <li><strong>Identité.</strong> Une direction argumentée : logo, palette, typographie, règles d'usage.</li>
+    <li><strong>Dispositif.</strong> Plans, rendus et dossier technique du premier corner ou showroom.</li>
+    <li><strong>Fabrication.</strong> Devis séparé, consultation du fabricant, suivi des plans.</li>
+  </ol>
+</section>
+
+<section class="container">
+  <h2>Questions fréquentes</h2>
+  <details style="border-bottom:1px solid rgba(10,10,10,0.08);padding:1rem 0;">
+    <summary style="cursor:pointer;font-weight:600;">Peut-on commencer par l'identité seule ?</summary>
+    <p style="margin-top:0.75rem;color:#666;line-height:1.7;">Oui. Le module identité + retail est recommandé si un point de vente est prévu : il évite de concevoir une identité qui ne tient pas à l'échelle d'un corner.</p>
+  </details>
+  <details style="border-bottom:1px solid rgba(10,10,10,0.08);padding:1rem 0;">
+    <summary style="cursor:pointer;font-weight:600;">Qui fabrique le dispositif ?</summary>
+    <p style="margin-top:0.75rem;color:#666;line-height:1.7;">Des fabricants algériens qualifiés, sur devis séparé. Vous restez propriétaire des fichiers et libre du fabricant.</p>
+  </details>
+  <details style="padding:1rem 0;">
+    <summary style="cursor:pointer;font-weight:600;">Quel budget prévoir ?</summary>
+    <p style="margin-top:0.75rem;color:#666;line-height:1.7;">Le module identité + retail démarre à 180 000 DA (180 000–280 000 DA selon le périmètre). La fabrication et le montage sont établis sur devis séparé.</p>
+  </details>
+</section>
+
+<aside class="scope-note" aria-label="Volume et délais indicatifs" style="max-width:900px;margin:1.5rem auto;padding:1.25rem 1.5rem;border:1px solid #d8d8d2;border-radius:8px;color:#55554f;font-size:0.9rem;line-height:1.8;"><p style="margin:0 0 0.75rem;">Le périmètre (surface, zones, rendus) est donné à titre indicatif : il est précisé dans le devis.</p><p style="margin:0;">Les délais de réalisation sont indicatifs et exprimés en jours ouvrables. Ils dépendent du périmètre, des disponibilités et des validations ; le planning est confirmé dans le devis.</p></aside>
+
+<section class="cta-dark">
+  <h2 style="font-size:1.8rem;margin-bottom:1rem;">Un point de vente à ouvrir ?</h2>
+  <p style="color:rgba(255,255,255,0.6);margin-bottom:2rem;">Réponse personnelle sous 24 h. Devis gratuit.</p>
+  <a href="contact.html" class="cta-btn">Demander mon devis →</a>
+</section>
+</main>
+<footer class="nb-footer" role="contentinfo">
+  <div class="nb-footer-inner">
+    <div class="nb-footer-brand">
+      <p class="nb-footer-name">Nero Blanka Design</p>
+      <p class="nb-footer-tagline">Studio de design retail à Alger : stands, pop stores, PLV, packaging et identités de marque. Fabrication, impression et montage sur devis séparé.</p>
+      <p class="nb-footer-note">Réponse sous 24 h ouvrées · lun–ven 09:00–18:00</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Offres">
+      <p class="nb-footer-title">Offres</p>
+      <a href="stand-exposition-alger.html">Stands d'exposition</a>
+      <a href="pop-store-corner-alger.html">Pop stores &amp; corners</a>
+      <a href="plv-alger.html">PLV &amp; présentoirs</a>
+      <a href="agence-retail-fmcg.html">Agence retail FMCG</a>
+      <a href="packaging-algerie.html">Packaging</a>
+      <a href="agencement-boutique-alger.html">Agencement boutique</a>
+      <a href="mascotte-3d-alger.html">Mascotte 3D &amp; IA</a>
+      <a href="branding-algerie.html">Branding</a>
+      <a href="creation-logo-alger.html">Création de logo</a>
+      <a href="charte-graphique-prix.html">Charte graphique</a>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Navigation">
+      <p class="nb-footer-title">Navigation</p>
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="estimation-prix.html">Budget</a>
+      <a href="projets.html">Projets</a>
+      <a href="portfolio-3d.html">Rendus 3D</a>
+      <a href="about.html">À propos</a>
+      <a href="blog/">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nb-footer-col">
+      <p class="nb-footer-title">Contact</p>
+      <a href="mailto:contact@neroblanka.com">contact@neroblanka.com</a>
+      <a href="tel:+213560159836">+213 560 159 836</a>
+      <a href="https://wa.me/213560159836">WhatsApp</a>
+      <span class="nb-footer-note">Alger, Algérie</span>
+    </div>
+  </div>
+  <div class="nb-footer-legal">
+    <span>© 2026 Nero Blanka Design · Retail &amp; Brand Experience Design Studio · Alger, Algérie</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="privacy.html">Confidentialité</a> · <a href="security-policy.html">Sécurité</a> · <a href="en/" hreflang="en">English</a></span>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Reveal au scroll (IntersectionObserver)
+  var revealEls = document.querySelectorAll('.nb-reveal');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('nb-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(function(el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function(el) { el.classList.add('nb-visible'); });
+  }
+});
+</script>
+
+
+<!-- Bandeau consentement cookies — Loi 18-07 -->
+<div id="cookieConsent" class="cc-banner" role="dialog" aria-label="Gestion des cookies" style="display:none;">
+  <div class="cc-panel">
+    <div class="cc-header">
+      <div class="cc-title" data-i18n="cookie.title">Ce site utilise des traceurs</div>
+      <button type="button" class="cc-close" aria-label="Fermer" id="cookieClose">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cc-body">
+      <p class="cc-intro">Nous utilisons des cookies et traceurs pour le fonctionnement du site, la mesure d'audience et la réponse à vos demandes de contact. Conformément à la <strong>Loi n° 18-07</strong> du 10 juin 2018, votre consentement est requis pour les traceurs non essentiels. Vous pouvez modifier vos choix à tout moment.</p>
+
+      <div class="cc-categories">
+        <!-- Essentiels -->
+        <div class="cc-cat">
+          <div class="cc-cat-head">
+            <label class="cc-toggle">
+              <input type="checkbox" checked disabled id="ccEssential" aria-label="Cookies essentiels">
+              <span class="cc-switch"></span>
+              <span class="sr-only">Cookies essentiels</span>
+            </label>
+            <div class="cc-cat-info">
+              <div class="cc-cat-name" data-i18n="cookie.essential">Essentiels</div>
+              <div class="cc-cat-desc" data-i18n="cookie.essential_desc">Navigation, sécurité, consentement — nécessaires au fonctionnement du site.</div>
+            </div>
+            <span class="cc-badge" data-i18n="cookie.always_on">Toujours actifs</span>
+          </div>
+          <div class="cc-cat-details">
+            <div class="cc-cookie-row"><span class="cc-cookie-name">cookie_consent</span><span class="cc-cookie-purpose">Mémorise votre choix de consentement</span><span class="cc-cookie-dur">13 mois</span></div>
+            <div class="cc-cookie-row"><span class="cc-cookie-name">nb_cms_data</span><span class="cc-cookie-purpose">Cache des données CMS pour affichage</span><span class="cc-cookie-dur">Session</span></div>
+          </div>
+        </div>
+
+        <!-- Analytiques -->
+        <div class="cc-cat">
+          <div class="cc-cat-head">
+            <label class="cc-toggle">
+              <input type="checkbox" id="ccAnalytics" aria-label="Cookies analytiques">
+              <span class="cc-switch"></span>
+              <span class="sr-only">Cookies analytiques</span>
+            </label>
+            <div class="cc-cat-info">
+              <div class="cc-cat-name" data-i18n="cookie.analytics">Analytiques</div>
+              <div class="cc-cat-desc" data-i18n="cookie.analytics_desc">Mesure d'audience anonyme pour améliorer le site.</div>
+            </div>
+          </div>
+          <div class="cc-cat-details">
+            <div class="cc-cookie-row"><span class="cc-cookie-name">Google Analytics (GTM)</span><span class="cc-cookie-purpose">Statistiques de visite anonymisées</span><span class="cc-cookie-dur">13 mois</span></div>
+            <div class="cc-cookie-row"><span class="cc-cookie-name">Cloudflare Web Analytics</span><span class="cc-cookie-purpose">Compteur de trafic sans cookies</span><span class="cc-cookie-dur">Session</span></div>
+          </div>
+        </div>
+
+        <!-- Fonctionnels -->
+        <div class="cc-cat">
+          <div class="cc-cat-head">
+            <label class="cc-toggle">
+              <input type="checkbox" id="ccFunctional" aria-label="Cookies fonctionnels">
+              <span class="cc-switch"></span>
+              <span class="sr-only">Cookies fonctionnels</span>
+            </label>
+            <div class="cc-cat-info">
+              <div class="cc-cat-name" data-i18n="cookie.functional">Fonctionnels</div>
+              <div class="cc-cat-desc" data-i18n="cookie.functional_desc">Calendrier de rendez-vous et formulaire de contact.</div>
+            </div>
+          </div>
+          <div class="cc-cat-details">
+            <div class="cc-cookie-row"><span class="cc-cookie-name">Cal.com</span><span class="cc-cookie-purpose">Réservation de créneau (embed)</span><span class="cc-cookie-dur">Session</span></div>
+            <div class="cc-cookie-row"><span class="cc-cookie-name">CSRF token</span><span class="cc-cookie-purpose">Sécurisation du formulaire</span><span class="cc-cookie-dur">Session</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc-footer">
+        <a href="privacy.html" class="cc-link" target="_blank" rel="noopener" data-i18n="cookie.privacy">Politique de confidentialité</a>
+        <div class="cc-actions">
+          <button type="button" class="cc-btn cc-btn-reject" id="cookieReject" data-i18n="cookie.reject">Tout refuser</button>
+          <button type="button" class="cc-btn cc-btn-save" id="cookieSave" data-i18n="cookie.save">Enregistrer mes choix</button>
+          <button type="button" class="cc-btn cc-btn-accept" id="cookieAccept" data-i18n="cookie.accept">Tout accepter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bouton de réouverture du bandeau cookies (footer) -->
+<button type="button" class="cc-reopen" id="cookieReopen" aria-label="Modifier mes choix de cookies" style="display:none;">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+  Gérer mes cookies
+</button>
+
+<script src="js/cookie-consent.js?v=6" defer></script>
+<script src="js/analytics.min.js?v=3" defer></script>
+
+<script src="/js/i18n.js?v=11" defer></script>
+<script src="js/nav.js?v=3" defer></script>
+</body>
+</html>

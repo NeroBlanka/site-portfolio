@@ -1,82 +1,163 @@
-# ═══════════════════════════════════════════════════════════
-#  NERO BLANKA DESIGN — Configuration Apache racine
-#  Sécurité · Performance · Redirections
-# ═══════════════════════════════════════════════════════════
+RewriteEngine On
 
-# ── Activer le moteur de réécriture ──────────────────────
-Options -Indexes
-Options -MultiViews
+# ═══ HTTPS OBLIGATOIRE — toute requête HTTP (www ou nu) → HTTPS ═══
+# HSTS ne protège qu'après une première visite HTTPS : on force la redirection.
+# !https sur X-Forwarded-Proto pour ne pas boucler derrière un proxy/Cloudflare.
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^(www\.)?neroblanka\.com$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
 
-# ── En-têtes de sécurité HTTP ────────────────────────────
+# ═══ CANONIQUE — tout vers https://www (évite le contenu dupliqué nu/www) ═══
+RewriteCond %{HTTP_HOST} ^neroblanka\.com$ [NC]
+RewriteRule ^ https://www.neroblanka.com%{REQUEST_URI} [R=301,L,NE]
+
+# ═══ ANCIENNES URLS → NOUVELLES ═══
+RewriteRule ^blog\.html$ /blog/ [R=301,L]
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^en/index\.html$ /en/ [R=301,L]
+RewriteRule ^blog/index\.html$ /blog/ [R=301,L]
+RewriteRule ^pour-startups\.html$ /identite-visuelle-startup.html [R=301,L]
+RewriteRule ^template-landing\.html$ - [R=404,L]
+RewriteRule ^(node_modules|wiki|\.impeccable)(/|$) - [F,L]
+RewriteRule ^(estimations\.json)$ - [F,L]
+RewriteRule ^.*\.zip$ - [F,L]
+
+# ═══ SÉCURITÉ — En-têtes HTTP ═══
 <IfModule mod_headers.c>
-  Header always set X-Content-Type-Options    "nosniff"
-  Header always set X-Frame-Options           "SAMEORIGIN"
-  Header always set X-XSS-Protection          "1; mode=block"
-  Header always set Referrer-Policy           "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy        "camera=(), microphone=(), geolocation=(), payment=()"
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+    # HTTPS obligatoire — une seule politique HSTS cohérente
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+    # Anti-clickjacking et anti-MIME-sniffing (SAMEORIGIN pour le popup budget iframe)
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Cross-Origin-Opener-Policy — same-origin-allow-popups pour laisser Cal.com ouvrir ses popups de réservation
+    Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+    # Pas de Cross-Origin-Embedder-Policy : require-corp bloquerait l'iframe Cal.com (pas de header CORP côté Cal)
+
+    # Politiques de navigateur
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+    # Content Security Policy — scripts externalisés + inline pour estimation-prix
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com https://app.cal.eu https://www.google-analytics.com https://googleads.g.doubleclick.net https://app.eu.cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self' https://app.cal.eu https://app.eu.cal.com https://cal.eu https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://ad.doubleclick.net https://pagead2.googlesyndication.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://app.cal.eu https://cal.eu; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests;"
+
+    # Réduire les informations exposées par le serveur
+    Header always unset X-Powered-By
+    Header always unset Server
 </IfModule>
 
-# ── Bloquer l'accès aux fichiers sensibles ───────────────
-# Fichiers SQL, logs, backups, fichiers hidden
-<FilesMatch "\.(sql|log|bak|swp)$">
-  Require all denied
+# ═══ PROTECTION FICHIERS SENSIBLES ═══
+# Syntaxe Apache 2.4 (mod_authz_core) avec repli Apache 2.2 (mod_access_compat)
+<FilesMatch "\.(env|log|sql|bak|backup|old|orig|save|swp)$|backup.*\.json$|\.backup.*$|~$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
-# Fichiers markdown (documentation interne)
-<FilesMatch "\.md$">
-  Require all denied
-</FilesMatch>
-
-# Fichiers système macOS/Windows
-<FilesMatch "^(\.DS_Store|Thumbs\.db|desktop\.ini)$">
-  Require all denied
-</FilesMatch>
-
-# Bloquer accès direct aux fichiers PHP de config
-<FilesMatch "^(config|rate_limit)\.php$">
-  Require all denied
-</FilesMatch>
-
-# ── Compression Gzip ─────────────────────────────────────
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css
-  AddOutputFilterByType DEFLATE text/javascript application/javascript application/json
-  AddOutputFilterByType DEFLATE image/svg+xml application/xml
+# Fichiers cachés (.env, .git, .DS_Store…) — .well-known reste accessible
+<IfModule mod_rewrite.c>
+    RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
 </IfModule>
 
-# ── Cache navigateur ─────────────────────────────────────
-<IfModule mod_expires.c>
-  ExpiresActive On
-
-  # Images
-  ExpiresByType image/jpeg        "access plus 1 month"
-  ExpiresByType image/png         "access plus 1 month"
-  ExpiresByType image/webp        "access plus 1 month"
-  ExpiresByType image/gif         "access plus 1 month"
-  ExpiresByType image/svg+xml     "access plus 1 month"
-
-  # CSS et JS (versionnés avec ?v=N → pas de cache stale)
-  ExpiresByType text/css          "access plus 1 week"
-  ExpiresByType text/javascript   "access plus 1 week"
-  ExpiresByType application/javascript "access plus 1 week"
-
-  # Polices
-  ExpiresByType font/woff2        "access plus 1 year"
-  ExpiresByType font/woff         "access plus 1 year"
-
-  # HTML : pas de cache long (contenu dynamique CMS)
-  ExpiresByType text/html         "access plus 0 seconds"
-</IfModule>
-
-# ── Forcer HTTPS (décommenter en production) ─────────────
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} off
-#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# </IfModule>
-
-# ── Protéger ce fichier lui-même ─────────────────────────
-<Files ".htaccess">
-  Require all denied
+# Protection du hash admin
+<Files ".admin_hash">
+    Require all denied
 </Files>
+
+# Documentation interne : jamais servie publiquement
+<FilesMatch "^(GUIDE\.txt|LIRE-AVANT-DEPLOIEMENT\.txt)$">
+    Require all denied
+</FilesMatch>
+
+# Bloquer l'accès direct à config.php (protège les credentials même si .env.php manque)
+<Files "config.php">
+    Require all denied
+</Files>
+
+# Bloquer l'accès direct aux fichiers d'auth et de rate limiting
+# csrf-token.php est un endpoint PUBLIC utilisé par le formulaire de contact
+<FilesMatch "^(auth_guard|rate_limit|csrf)\.php$">
+    Require all denied
+</FilesMatch>
+
+# ═══ PROTECTION DOSSIERS ADMIN ═══
+<Files "admin.html">
+    # Optionnel : restreindre par IP
+    # Order allow,deny
+    # Allow from 127.0.0.1
+    # Allow from TON_IP
+</Files>
+
+# ═══ DÉSACTIVER NAVIGATION RÉPERTOIRE ═══
+Options -Indexes
+
+# ═══ SITEMAP.XML — Content-Type garanti pour Google Search Console ═══
+<IfModule mod_headers.c>
+    <Files "sitemap.xml">
+        Header set Content-Type "application/xml; charset=utf-8"
+        Header set Cache-Control "no-cache, must-revalidate"
+    </Files>
+</IfModule>
+
+# ═══ PROTECTION DES UPLOADS ═══
+# uploads/images/ = ressources publiques du CMS (site + crawlers) : accessibles.
+# uploads/<soumission>/ = pièces jointes clients : PII, accessibles UNIQUEMENT
+# via api/download.php authentifié. Toute autre URL directe est refusée.
+<IfModule mod_rewrite.c>
+    RewriteRule ^uploads/.*\.(php|phtml|phar|cgi|pl)$ - [F,L,NC]
+    RewriteCond %{REQUEST_URI} ^/uploads/(?!images/)
+    RewriteRule ^uploads/ - [F,L]
+</IfModule>
+
+# Le fichier de configuration ne doit jamais être servi comme texte source.
+<FilesMatch "^(\.env|\.env\.php)$">
+    Require all denied
+</FilesMatch>
+
+# ═══ CACHE BROWSERS ═══
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault                              "access plus 1 month"
+    # HTML — revalidation fréquente
+    ExpiresByType text/html                     "access plus 0 seconds"
+    # CSS & JS — 1 an (cache-busting via query string ?v=N)
+    ExpiresByType text/css                      "access plus 1 year"
+    ExpiresByType application/javascript        "access plus 1 year"
+    ExpiresByType text/javascript               "access plus 1 year"
+    # Images — 1 an
+    ExpiresByType image/jpeg                    "access plus 1 year"
+    ExpiresByType image/png                     "access plus 1 year"
+    ExpiresByType image/gif                     "access plus 1 year"
+    ExpiresByType image/webp                    "access plus 1 year"
+    ExpiresByType image/svg+xml                 "access plus 1 year"
+    ExpiresByType image/x-icon                  "access plus 1 year"
+    # Fonts — 1 an
+    ExpiresByType font/woff2                    "access plus 1 year"
+    ExpiresByType font/woff                     "access plus 1 year"
+    ExpiresByType font/ttf                      "access plus 1 year"
+    # JSON-LD & XML
+    ExpiresByType application/json              "access plus 0 seconds"
+    ExpiresByType application/xml               "access plus 0 seconds"
+    ExpiresByType application/ld+json           "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Cache-Control pour les assets statiques
+    <FilesMatch "\.(css|js|jpg|jpeg|png|gif|webp|svg|ico|woff2|woff|ttf)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    # Pas de cache pour HTML
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# Page 404 personnalisée
+ErrorDocument 404 /404.html

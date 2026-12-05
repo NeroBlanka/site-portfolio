@@ -4,22 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/login.html">
+<link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/login.html">
+<meta name="description" content="Connexion à l'interface privée de Nero Blanka Design.">
 <title>Connexion · Nero Blanka Design</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 115 92'%3E%3Crect width='115' height='92' fill='%230a0a0a'/%3E%3Cpath fill='%23fff' d='M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --bg:       #0a0a0a;
+    :root {
+    --nero: #0a0a0a;
+    --blanka: #ffffff;
+    --gris: #888780;
+    --perle: #e8e7e2;
+    --bg-light: #f6f5f3;
+    --border: rgba(10,10,10,0.06);
+    --accent: #888780;
+ 
+--bg:       #0a0a0a;
     --surface:  #111111;
-    --border:   rgba(255,255,255,0.08);
-    --text:     #ffffff;
+--text:     #ffffff;
     --muted:    rgba(255,255,255,0.4);
-    --accent:   #ffffff;
-    --error:    #ff4d4d;
+--error:    #ff4d4d;
     --input-bg: rgba(255,255,255,0.05);
     --input-focus: rgba(255,255,255,0.12);
   }
@@ -134,7 +140,7 @@
     transition: border-color 0.2s, background 0.2s;
     -webkit-appearance: none;
   }
-  .field-input::placeholder { color: rgba(255,255,255,0.2); }
+  .field-input::placeholder { color: rgba(255,255,255,0.5); /* audit admin F */ }
   .field-input:focus {
     border-color: rgba(255,255,255,0.3);
     background: var(--input-focus);
@@ -203,10 +209,10 @@
     text-align: center;
     font-size: 9px; font-weight: 600;
     letter-spacing: 1px; text-transform: uppercase;
-    color: rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.5); /* audit admin F */
   }
   .login-footer a {
-    color: rgba(255,255,255,0.35); text-decoration: none;
+    color: rgba(255,255,255,0.6); /* audit admin F */ text-decoration: none;
     transition: color 0.2s;
   }
   .login-footer a:hover { color: rgba(255,255,255,0.7); }
@@ -214,7 +220,75 @@
   @media (max-width: 480px) {
     .login-card { padding: 36px 24px; margin: 16px; }
   }
+  /* ═══ ANIMATIONS NERO BLANKA — canonical, single copy ═══ */
+  @keyframes nb-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes nb-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes nb-scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nb-line-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .nb-reveal {
+    opacity: 0;
+  }
+  .nb-reveal.nb-visible {
+    opacity: 1;
+    animation: nb-fade-up .45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .nb-reveal-1 { animation-delay: .06s; }
+  .nb-reveal-2 { animation-delay: .12s; }
+  .nb-reveal-3 { animation-delay: .18s; }
+  .nb-reveal-4 { animation-delay: .24s; }
+  .nb-card-hover {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+  .nb-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(10, 10, 10, 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nb-reveal { opacity: 1; animation: none; }
+    .nb-card-hover { transition: none; }
+    .nb-card-hover:hover { transform: none; box-shadow: none; }
+  }
+
+/* ── LANGUAGE SWITCHER ── */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7); font-family: var(--font); font-size: 10px;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 20px; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; flex-shrink: 0;
+}
+.lang-switch:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3); }
+.lang-switch .lang-current { color: #fff; }
+.lang-switch.is-en { background: rgba(172,45,0,0.15); border-color: rgba(172,45,0,0.3); }
+.lang-switch.is-en:hover { background: rgba(172,45,0,0.25); }
+.lang-switch.is-en .lang-current { color: #ac2d00; }
+.lang-switch-mobile {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6); font-family: var(--font); font-size: 11px;
+  font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  padding: 10px 16px; border-radius: 4px; cursor: pointer; width: 100%;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; margin-bottom: 8px;
+}
+.lang-switch-mobile:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.lang-switch-mobile .lang-current { color: #fff; font-weight: 800; }
+[data-i18n] { transition: opacity 0.15s ease; }
 </style>
+<link rel="preload" href="fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-variable.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 </head>
 <body>
 
@@ -222,9 +296,7 @@
 
   <!-- Logo -->
   <div class="login-logo">
-    <svg viewBox="0 0 115 92" fill="#fff" xmlns="http://www.w3.org/2000/svg">
-      <path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z"/>
-    </svg>
+    <svg viewBox="0 0 115 92" fill="#ffffff" style="width:28px;height:auto;display:block;flex-shrink:0;"><path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z M82.16,8.23c1.16,0,2.32,0.12,3.44,0.35C86.47,8.75,87.32,9,88.14,9.3c1.54,0.57,2.99,1.36,4.32,2.36c1.3,0.98,2.46,2.14,3.44,3.44c1.54,2.06,2.58,4.36,3.09,6.87c0.19,0.92,0.3,1.85,0.33,2.77l0.02,0.66c0,0.99-0.08,1.97-0.25,2.93c-0.03,0.16-0.06,0.33-0.1,0.5c-0.34,1.67-0.92,3.28-1.74,4.77c-0.28,0.52-0.59,1.01-0.91,1.48c-0.14,0.21-0.29,0.42-0.44,0.62c-0.93,1.24-2.02,2.34-3.23,3.28l-0.05,0.05c-0.06,0.04-0.11,0.09-0.15,0.11c-1.83,1.37-3.87,2.35-6.06,2.9c-0.29,0.07-0.54,0.13-0.8,0.18c-1.12,0.23-2.27,0.35-3.44,0.35H60.96L36.11,8.23H82.16z M106.55,58.89c-0.03,0.53-0.06,1-0.12,1.45c-0.14,1.31-0.38,2.64-0.71,3.94c-0.32,1.25-0.73,2.47-1.22,3.65c-0.46,1.12-1.01,2.23-1.62,3.31c-0.67,1.16-1.41,2.25-2.21,3.26c-0.4,0.51-0.79,0.97-1.19,1.42c-0.71,0.79-1.48,1.56-2.3,2.28c-0.49,0.43-1,0.85-1.51,1.24c-0.99,0.76-2.05,1.46-3.14,2.09c-0.94,0.53-1.92,1.01-2.9,1.43c-1.3,0.55-2.66,1.01-4.05,1.36c-1.01,0.25-2.06,0.45-3.12,0.59c-1.2,0.16-2.44,0.24-3.67,0.24h-0.17c-1.66-0.01-3.31-0.17-4.91-0.47c-0.67-0.12-1.36-0.27-2.04-0.45c-2.43-0.64-4.77-1.62-6.95-2.9c-1.48-0.87-2.87-1.87-4.14-2.98L21.29,24.06v32.7H8.24V8.23h17.7L56.75,50.8h25.42c0.41,0,0.79-0.01,1.16-0.03c0.82-0.03,1.65-0.11,2.47-0.23c1.83-0.26,3.62-0.72,5.33-1.37c0.63-0.24,1.27-0.5,1.93-0.82c1.58-0.75,3.08-1.66,4.47-2.72c0.84-0.63,1.65-1.33,2.42-2.09c0.13-0.13,0.25-0.25,0.37-0.37c0.49-0.5,0.97-1.03,1.42-1.57c0.4,0.57,0.78,1.18,1.15,1.82c1.26,2.18,2.21,4.52,2.84,6.95c0.33,1.31,0.57,2.63,0.71,3.95c0.11,1,0.16,2.01,0.16,3.01C106.6,57.85,106.58,58.38,106.55,58.89z"/></svg>
     <div class="login-logo-text">
       <span class="login-logo-name">Nero Blanka</span>
       <span class="login-logo-sub">Admin · CMS</span>
@@ -283,7 +355,7 @@
   </form>
 
   <div class="login-footer">
-    <a href="index.html">← Retour au site</a>
+    <a href="/">← Retour au site</a>
   </div>
 
 </div>
@@ -370,5 +442,6 @@ form.addEventListener('submit', async (e) => {
 // Focus au chargement
 loginInput.focus();
 </script>
+<script src="/js/i18n.js?v=11" defer></script>
 </body>
 </html>

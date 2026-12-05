@@ -6,6 +6,7 @@
 // ═══════════════════════════════════════════════════════════
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth_guard.php';
 require_once __DIR__ . '/rate_limit.php';
 
 $origin  = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -16,7 +17,14 @@ if (in_array($origin, $allowed, true)) {
 header('Access-Control-Allow-Methods: GET, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, X-Api-Key');
 header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
+
+// ── Jamais de cache : pièce jointe privée (PII) ──
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+header('Vary: Cookie');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
@@ -29,8 +37,8 @@ if (!nb_rate_limit('admin_download', 20)) {
 }
 
 // Auth
-$provided_key = $_SERVER['HTTP_X_API_KEY'] ?? '';
-if (!hash_equals(API_KEY, $provided_key)) {
+$provided_key = $_COOKIE['nb_session'] ?? $_SERVER['HTTP_X_API_KEY'] ?? '';
+if (!nb_verify_token($provided_key)) {
     http_response_code(401);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode(['success' => false, 'error' => 'Non autorisé']);
@@ -110,7 +118,6 @@ $encoded_name = rawurlencode($basename);
 header('Content-Type: ' . $mime);
 header('Content-Disposition: attachment; filename="' . addslashes($ascii_name) . '"; filename*=UTF-8\'\'' . $encoded_name);
 header('Content-Length: ' . $size);
-header('Cache-Control: no-store, no-cache');
 header('X-Content-Type-Options: nosniff');
 header("Content-Security-Policy: default-src 'none'");
 

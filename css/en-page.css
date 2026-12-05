@@ -1,0 +1,88 @@
+/* English pages — shared critical CSS (extrait de /en/index.html) */
+.nav-logo,.hero-logo-wrap,.cursor,.cursor-follower{display:none!important}
+
+  :root {
+    --nero: #0a0a0a;
+    --blanka: #ffffff;
+    --gris: #888780;
+    --perle: #e8e7e2;
+    --bg-light: #f6f5f3;
+    --border: rgba(10,10,10,0.06);
+    --accent: #888780;
+  }
+  /* ═══ ANIMATIONS NERO BLANKA — canonical, single copy ═══ */
+  @keyframes nb-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes nb-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes nb-scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nb-line-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .nb-reveal {
+    opacity: 0;
+  }
+  .nb-reveal.nb-visible {
+    opacity: 1;
+    animation: nb-fade-up .45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .nb-reveal-1 { animation-delay: .06s; }
+  .nb-reveal-2 { animation-delay: .12s; }
+  .nb-reveal-3 { animation-delay: .18s; }
+  .nb-reveal-4 { animation-delay: .24s; }
+  .nb-card-hover {
+    transition: transform .22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .22s ease;
+  }
+  .nb-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(10, 10, 10, 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nb-reveal { opacity: 1; animation: none; }
+    .nb-card-hover { transition: none; }
+    .nb-card-hover:hover { transform: none; box-shadow: none; }
+  }
+
+/* ── LANGUAGE SWITCHER ── */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7); font-family: var(--font); font-size: 10px;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 20px; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; flex-shrink: 0;
+}
+.lang-switch:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3); }
+.lang-switch .lang-current { color: #fff; }
+.lang-switch.is-en { background: rgba(172,45,0,0.15); border-color: rgba(172,45,0,0.3); }
+.lang-switch.is-en:hover { background: rgba(172,45,0,0.25); }
+.lang-switch.is-en .lang-current { color: #ac2d00; }
+.lang-switch-mobile {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6); font-family: var(--font); font-size: 11px;
+  font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  padding: 10px 16px; border-radius: 4px; cursor: pointer; width: 100%;
+  transition: background-color .2s ease, color .2s ease; margin-bottom: 8px;
+}
+.lang-switch-mobile:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.lang-switch-mobile .lang-current { color: #fff; font-weight: 800; }
+[data-i18n] { transition: opacity 0.15s ease; }
+
+/* Responsive — pages EN services/contact */
+.contact-grid > * { min-width: 0; }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+}
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form input, .contact-form select, .contact-form textarea { min-width: 0; }
+}

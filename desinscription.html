@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Désinscription newsletter | Nero Blanka Design</title>
+<meta name="description" content="Page de désinscription de la newsletter Nero Blanka Design.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://www.neroblanka.com/desinscription.html">
+<link rel="preload" href="fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-variable.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',system-ui,sans-serif;background:#0a0a0a;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center}
+main{max-width:520px;width:100%}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:1rem}
+p{color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:1.25rem}
+form{display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem}
+input[type=email]{padding:14px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-size:16px}
+button{padding:14px 20px;border:none;border-radius:8px;background:#fff;color:#0a0a0a;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
+button:hover{opacity:.9}
+a{color:#fff;text-decoration:underline}
+.box{display:none;margin-top:1rem;padding:1rem 1.25rem;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.04);font-size:.95rem}
+.box.show{display:block}
+footer{margin-top:2.5rem;font-size:.8rem;color:rgba(255,255,255,.4)}
+</style>
+<link rel="stylesheet" href="css/footer.css?v=2">
+</head>
+<body>
+<main>
+  <h1>Désinscription newsletter</h1>
+
+  <div id="viewDefault">
+    <p>Pour vous désinscrire, utilisez le lien présent dans l'email de la newsletter.</p>
+    <p>Vous pouvez aussi écrire à <a href="mailto:contact@neroblanka.com">contact@neroblanka.com</a> : la demande est traitée manuellement.</p>
+  </div>
+
+  <div id="viewConfirm" style="display:none">
+    <p>Confirmez votre adresse pour ne plus recevoir la newsletter.</p>
+    <form id="unsubForm" action="/api/unsubscribe.php" method="POST">
+      <input type="email" name="email" id="unsubEmail" aria-label="Votre adresse email" readonly>
+      <input type="hidden" name="token" id="unsubToken" value="">
+      <button type="submit">Confirmer la désinscription</button>
+    </form>
+    <p id="unsubError" class="box" role="alert"></p>
+  </div>
+
+  <div id="viewDone" class="box show" style="display:none">
+    <p style="margin:0">Votre désinscription est enregistrée. Vous ne recevrez plus la newsletter.</p>
+  </div>
+
+  <div id="viewError" class="box show" style="display:none">
+    <p style="margin:0">Ce lien est incomplet ou invalide. Écrivez à <a href="mailto:contact@neroblanka.com">contact@neroblanka.com</a>
+          <a href="tel:+213560159836">+213 560 159 836</a> pour être retiré de la liste.</p>
+  </div>
+
+  <footer class="nb-footer" role="contentinfo">
+  <div class="nb-footer-inner">
+    <div class="nb-footer-brand">
+      <p class="nb-footer-name">Nero Blanka Design</p>
+      <p class="nb-footer-tagline">Studio de design retail à Alger : stands, pop stores, PLV, packaging et identités de marque. Fabrication, impression et montage sur devis séparé.</p>
+      <p class="nb-footer-note">Réponse sous 24 h ouvrées · lun–ven 09:00–18:00</p>
+    </div>
+    <nav class="nb-footer-col" aria-label="Offres">
+      <p class="nb-footer-title">Offres</p>
+      <a href="stand-exposition-alger.html">Stands d'exposition</a>
+      <a href="pop-store-corner-alger.html">Pop stores &amp; corners</a>
+      <a href="plv-alger.html">PLV &amp; présentoirs</a>
+      <a href="agence-retail-fmcg.html">Agence retail FMCG</a>
+      <a href="packaging-algerie.html">Packaging</a>
+      <a href="agencement-boutique-alger.html">Agencement boutique</a>
+      <a href="mascotte-3d-alger.html">Mascotte 3D &amp; IA</a>
+      <a href="branding-algerie.html">Branding</a>
+      <a href="creation-logo-alger.html">Création de logo</a>
+      <a href="charte-graphique-prix.html">Charte graphique</a>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Navigation">
+      <p class="nb-footer-title">Navigation</p>
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="estimation-prix.html">Budget</a>
+      <a href="projets.html">Projets</a>
+      <a href="portfolio-3d.html">Rendus 3D</a>
+      <a href="about.html">À propos</a>
+      <a href="blog/">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nb-footer-col">
+      <p class="nb-footer-title">Contact</p>
+      <a href="mailto:contact@neroblanka.com">contact@neroblanka.com</a>
+      <a href="tel:+213560159836">+213 560 159 836</a>
+      <a href="https://wa.me/213560159836">WhatsApp</a>
+      <span class="nb-footer-note">Alger, Algérie</span>
+    </div>
+  </div>
+  <div class="nb-footer-legal">
+    <span>© 2026 Nero Blanka Design · Retail &amp; Brand Experience Design Studio · Alger, Algérie</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="privacy.html">Confidentialité</a> · <a href="security-policy.html">Sécurité</a> · <a href="en/" hreflang="en">English</a></span>
+  </div>
+</footer>
+</main>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var email = params.get('e') || '';
+  var token = params.get('t') || '';
+
+  // L'email ne doit pas rester dans l'URL (historique, Referer, partage).
+  if (email || token) {
+    try { history.replaceState({}, '', '/desinscription.html'); } catch (_) {}
+  }
+
+  function show(id) {
+    document.getElementById(id).style.display = 'block';
+  }
+  document.getElementById('viewDefault').style.display = 'none';
+  document.getElementById('viewConfirm').style.display = 'none';
+  document.getElementById('viewDone').style.display = 'none';
+  document.getElementById('viewError').style.display = 'none';
+
+  if (params.get('done') === '1') { show('viewDone'); return; }
+  if (params.get('erreur') === '1') { show('viewError'); return; }
+  if (email && token) {
+    document.getElementById('unsubEmail').value = email;
+    document.getElementById('unsubToken').value = token;
+    show('viewConfirm');
+    return;
+  }
+  show('viewDefault');
+
+  var form = document.getElementById('unsubForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button');
+    btn.disabled = true;
+    btn.textContent = 'Envoi…';
+    fetch('/api/unsubscribe.php', {
+      method: 'POST',
+      body: new FormData(form),
+      credentials: 'same-origin'
+    }).then(function (r) {
+      if (!r.ok) throw new Error('send');
+      document.getElementById('viewConfirm').style.display = 'none';
+      show('viewDone');
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Confirmer la désinscription';
+      var err = document.getElementById('unsubError');
+      err.textContent = "La désinscription n'a pas abouti. Écrivez à contact@neroblanka.com.";
+      err.style.display = 'block';
+    });
+  });
+})();
+</script>
+<script src="/js/i18n.js?v=11" defer></script>
+</body>
+</html>

@@ -16,8 +16,8 @@
   --border-hi:    rgba(255,255,255,0.13);
   --border-focus: rgba(255,255,255,0.28);
   --text:         #ffffff;
-  --text-dim:     rgba(255,255,255,0.5);
-  --text-muted:   rgba(255,255,255,0.25);
+  --text-dim:     rgba(255,255,255,0.7); /* audit admin F */
+  --text-muted:   rgba(255,255,255,0.55); /* audit admin F */
   --text-faint:   rgba(255,255,255,0.12);
   --accent:       #ffffff;
   --danger:       #e05252;
@@ -114,7 +114,7 @@ input, textarea, select { font-family: var(--font); }
   margin-top: 2px;
 }
 .sb-collapse {
-  width: 26px; height: 26px;
+  width: 44px; height: 44px; /* audit admin : tap target */
   display: flex; align-items: center; justify-content: center;
   border-radius: var(--radius); flex-shrink: 0;
   color: var(--text-muted);
@@ -123,7 +123,7 @@ input, textarea, select { font-family: var(--font); }
 .sb-collapse:hover { background: var(--border); color: #fff; }
 
 .sb-logout {
-  width: 26px; height: 26px;
+  width: 44px; height: 44px; /* audit admin : tap target */
   display: flex; align-items: center; justify-content: center;
   border-radius: var(--radius); flex-shrink: 0;
   color: var(--text-muted);
@@ -200,9 +200,9 @@ input, textarea, select { font-family: var(--font); }
   color: var(--text-muted); flex-shrink: 0;
   transition: opacity var(--tr);
 }
-.sb-item.active .sb-item-tag { color: rgba(255,255,255,0.35); }
+.sb-item.active .sb-item-tag { color: rgba(255,255,255,0.7); /* audit admin F */ }
 
-.sb-item-action { color: rgba(255,255,255,0.3); }
+.sb-item-action { color: rgba(255,255,255,0.6); /* audit admin F */ }
 .sb-item-action:hover { color: #fff !important; }
 .sb-item-danger { color: rgba(224, 82, 82, 0.7) !important; }
 .sb-item-danger:hover { background: rgba(224, 82, 82, 0.08) !important; color: var(--danger) !important; }
@@ -285,6 +285,7 @@ input, textarea, select { font-family: var(--font); }
   border: 0.5px solid var(--border-hi);
   font-size: 9.5px; font-weight: 700; letter-spacing: 0.5px;
   padding: 7px 14px; border-radius: var(--radius);
+  min-height: 44px; /* audit admin : tap target */
   transition: background var(--tr), color var(--tr), border-color var(--tr);
   cursor: pointer; white-space: nowrap;
 }
@@ -297,6 +298,7 @@ input, textarea, select { font-family: var(--font); }
   background: #fff; color: #0a0a0a;
   font-size: 9.5px; font-weight: 800; letter-spacing: 0.3px;
   padding: 8px 18px; border-radius: var(--radius);
+  min-height: 44px; /* audit admin : tap target */
   transition: background var(--tr), transform 0.12s, box-shadow var(--tr);
   cursor: pointer; white-space: nowrap;
 }
@@ -413,7 +415,7 @@ input, textarea, select { font-family: var(--font); }
 }
 .field-hint {
   font-size: 8px; font-weight: 400; letter-spacing: 0;
-  text-transform: none; color: var(--text-faint);
+  text-transform: none; color: var(--text-dim); /* audit admin F */
 }
 .field-badge {
   font-size: 6.5px; font-weight: 800; letter-spacing: 1px;
@@ -421,7 +423,7 @@ input, textarea, select { font-family: var(--font); }
   border-radius: 2px; background: var(--border);
   color: var(--text-muted);
 }
-.field-badge.white { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); }
+.field-badge.white { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); /* audit admin F */ }
 
 /* Inputs */
 .field-input {
@@ -574,7 +576,7 @@ select.field-input option { background: #222; color: #fff; }
   padding: 2px 7px; border-radius: 2px;
 }
 .exp-bg-tag.dark {
-  background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); /* audit admin F */
 }
 .exp-edit-card .field-row { padding: 0 16px; margin-bottom: 10px; }
 .exp-edit-card .field-row:first-of-type { margin-top: 14px; }
@@ -679,7 +681,7 @@ select.field-input option { background: #222; color: #fff; }
   text-transform: uppercase; padding: 3px 7px; border-radius: 2px;
   flex-shrink: 0;
 }
-.pec-status-active  { background: rgba(74,222,128,0.12); color: #4ade80; }
+.pec-status-active  { background: rgba(74,222,128,0.12); color: #888780; }
 .pec-status-inactive { background: rgba(255,255,255,0.05); color: var(--text-muted); }
 .pec-inactive { opacity: 0.5; }
 .btn-toggle-active {
@@ -939,7 +941,7 @@ select.field-input option { background: #222; color: #fff; }
   font-size: 11px; font-weight: 800; color: #fff;
   display: flex; align-items: center; gap: 8px;
 }
-.svc-card-sub { font-size: 9px; color: var(--text-muted); margin-top: 2px; }
+.svc-card-sub { font-size: 9px; color: var(--text-dim); /* audit admin F */ margin-top: 2px; }
 
 .badge-featured {
   background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.6);
@@ -1047,7 +1049,7 @@ select.field-input option { background: #222; color: #fff; }
 }
 .pb-swatch span {
   font-size: 6.5px; font-weight: 800; letter-spacing: 0.5px;
-  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  text-transform: uppercase; color: rgba(255,255,255,0.7); /* audit admin F */
   mix-blend-mode: difference;
 }
 
@@ -1059,7 +1061,7 @@ select.field-input option { background: #222; color: #fff; }
   border-radius: var(--radius); border: 0.5px solid var(--border);
 }
 .lpr-dark { background: #0a0a0a; }
-.lpr-light { background: #f5f5f3; }
+.lpr-light { background: #f6f5f3; }
 .lpr-dark span { font-size: 7.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.2); }
 .lpr-light span { font-size: 7.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(10,10,10,0.2); }
 
@@ -1225,7 +1227,7 @@ select.field-input option { background: #222; color: #fff; }
   position: absolute;
   bottom: 8px; right: 10px;
   font-size: 8px; font-weight: 700; letter-spacing: 0.5px;
-  color: var(--text-faint);
+  color: var(--text-dim); /* audit admin F */
   pointer-events: none;
   transition: color var(--tr);
   line-height: 1;
@@ -1702,7 +1704,7 @@ select.field-input option { background: #222; color: #fff; }
 .dem-file-name {
   flex: 1;
   font-size: 11px;
-  color: var(--text-primary);
+  color: var(--text); /* audit admin : variable inexistante */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1711,7 +1713,7 @@ select.field-input option { background: #222; color: #fff; }
 
 .dem-file-size {
   font-size: 10px;
-  color: var(--text-faint);
+  color: var(--text-dim); /* audit admin F */
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1723,7 +1725,7 @@ select.field-input option { background: #222; color: #fff; }
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: transparent;
-  color: var(--text-primary);
+  color: var(--text); /* audit admin : variable inexistante */
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
   line-height: 1.4;
@@ -1786,7 +1788,7 @@ select.field-input option { background: #222; color: #fff; }
   color: var(--text-muted);
 }
 .dem-empty p { font-size: 13px; margin: 0; }
-.dem-empty-sub { font-size: 11px !important; color: var(--text-faint) !important; max-width: 320px; line-height: 1.6; }
+.dem-empty-sub { font-size: 11px !important; color: var(--text-dim) !important; /* audit admin F */ max-width: 320px; line-height: 1.6; }
 
 /* ══════════════════════════════════════════════
    SECTION 12 · ANALYTICS
@@ -1807,8 +1809,8 @@ select.field-input option { background: #222; color: #fff; }
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-.anl-period-btn:hover  { background: var(--nero-3); color: var(--text-primary); }
-.anl-period-btn.active { background: var(--nero-4); color: var(--text-primary); border-color: var(--text-faint); }
+.anl-period-btn:hover  { background: var(--nero-3); color: var(--text); /* audit admin : variable inexistante */ }
+.anl-period-btn.active { background: var(--nero-4); color: var(--text); /* audit admin : variable inexistante */ border-color: var(--text-faint); }
 
 /* Cards stats */
 .anl-stats {
@@ -1833,12 +1835,12 @@ select.field-input option { background: #222; color: #fff; }
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-faint);
+  color: var(--text-dim); /* audit admin F */
 }
 .anl-stat-val {
   font-size: 26px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text); /* audit admin : variable inexistante */
   letter-spacing: -0.02em;
   line-height: 1;
 }
@@ -1882,7 +1884,7 @@ select.field-input option { background: #222; color: #fff; }
 }
 .anl-bar-fill {
   width: 100%;
-  background: var(--text-primary);
+  background: #fff; /* audit admin : variable inexistante */
   opacity: 0.25;
   border-radius: 2px 2px 0 0;
   min-height: 2px;
@@ -1892,7 +1894,7 @@ select.field-input option { background: #222; color: #fff; }
 .anl-bar-item:hover .anl-bar-fill { opacity: 0.6; }
 .anl-bar-lbl {
   font-size: 8px;
-  color: var(--text-faint);
+  color: var(--text-dim); /* audit admin F */
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -1922,7 +1924,7 @@ select.field-input option { background: #222; color: #fff; }
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-faint);
+  color: var(--text-dim); /* audit admin F */
 }
 
 /* Lignes données (pages, sources, devices) */
@@ -1935,7 +1937,7 @@ select.field-input option { background: #222; color: #fff; }
 }
 .anl-row-label {
   font-size: 11px;
-  color: var(--text-primary);
+  color: var(--text); /* audit admin : variable inexistante */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1962,7 +1964,7 @@ select.field-input option { background: #222; color: #fff; }
   border-radius: 2px;
   transition: width 0.5s ease;
 }
-.anl-fill-primary  { background: var(--text-primary); opacity: 0.5; }
+.anl-fill-primary  { background: #fff; /* audit admin : variable inexistante */ opacity: 0.5; }
 .anl-fill-direct   { background: #888; }
 .anl-fill-search   { background: #4e8cf4; }
 .anl-fill-social   { background: #e25a8c; }
@@ -1970,8 +1972,8 @@ select.field-input option { background: #222; color: #fff; }
 .anl-fill-device   { background: var(--text-muted); opacity: 0.7; }
 
 /* États */
-.anl-loading { font-size: 11px; color: var(--text-faint); padding: 12px 0; }
-.anl-no-data { font-size: 11px; color: var(--text-faint); padding: 12px 0; font-style: italic; }
+.anl-loading { font-size: 11px; color: var(--text-dim); /* audit admin F */ padding: 12px 0; }
+.anl-no-data { font-size: 11px; color: var(--text-dim); /* audit admin F */ padding: 12px 0; font-style: italic; }
 
 .anl-empty {
   display: none;
@@ -1984,7 +1986,7 @@ select.field-input option { background: #222; color: #fff; }
 }
 .anl-empty p { font-size: 13px; margin: 0; }
 .anl-empty code { font-size: 10px; background: var(--nero-3); padding: 1px 5px; border-radius: 3px; }
-.anl-empty-sub { font-size: 11px !important; color: var(--text-faint) !important; max-width: 340px; line-height: 1.6; }
+.anl-empty-sub { font-size: 11px !important; color: var(--text-dim) !important; /* audit admin F */ max-width: 340px; line-height: 1.6; }
 
 /* ── Bloc Clé API sidebar ── */
 .sb-api-key-block {

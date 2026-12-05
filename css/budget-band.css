@@ -1,0 +1,121 @@
+/* Nero Blanka — bande budget (home, services, tarifs) */
+/* ══════════════════════════════════════════════════════════
+   BANDE BUDGET — mise en avant du calculateur, juste sous le hero
+   ══════════════════════════════════════════════════════════ */
+.budget-band {
+  background: #0f0f0f;
+  color: #fff;
+  border-top: 0.5px solid rgba(255,255,255,0.08);
+  border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  padding: 56px 0;
+}
+.budget-band-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+}
+.budget-band-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin: 0 0 14px;
+}
+.budget-band-label::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+.budget-band-title {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 900;
+  letter-spacing: -1.4px;
+  line-height: 1.04;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.budget-band-lead {
+  font-size: 14px;
+  line-height: 1.75;
+  font-weight: 300;
+  color: rgba(255,255,255,0.68);
+  max-width: 520px;
+}
+.budget-band-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.budget-band-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.budget-band-tags li::before { content: none; }
+.budget-band-tags li {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.78);
+  border: 0.5px solid rgba(255,255,255,0.22);
+  border-radius: 999px;
+  padding: 7px 13px;
+}
+.budget-band-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fff;
+  color: #0a0a0a;
+  font-family: var(--font, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 24px;
+  min-height: 48px;
+  border-radius: 6px;
+  transition: background-color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.budget-band-cta:hover {
+  background: #f0f0ee;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+  transform: translateY(-1px);
+}
+.budget-band-note {
+  font-size: 12px;
+  color: rgba(255,255,255,0.52);
+}
+/* Sur /services la bande suit directement le hero sombre : on marque la rupture. */
+.budget-band--on-dark {
+  background: #141414;
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+@media (max-width: 860px) {
+  .budget-band { padding: 40px 0; }
+  .budget-band-inner { grid-template-columns: 1fr; gap: 28px; }
+  .budget-band-side { align-items: stretch; }
+  .budget-band-cta { width: 100%; justify-content: center; }
+  .budget-band-title { font-size: clamp(26px, 7vw, 34px); }
+}
+
+/* Page autonome (tarifs) : pas de classe .container disponible. */
+.budget-band--standalone .budget-band-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}

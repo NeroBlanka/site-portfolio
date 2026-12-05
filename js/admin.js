@@ -19,6 +19,11 @@
     if (btn) {
       btn.addEventListener('click', function () {
         sessionStorage.removeItem(SESSION_KEY);
+        // Invalider aussi le cookie HttpOnly côté serveur : sans cet appel,
+        // « Se déconnecter » ne fermait que l'onglet, la session restait valide.
+        try {
+          fetch('api/logout.php', { method: 'POST', credentials: 'same-origin', keepalive: true });
+        } catch (_) {}
         window.location.replace('login.html');
       });
     }
@@ -27,11 +32,23 @@
 
 const STORAGE_KEY     = 'nb_cms_data';
 const SUBMISSIONS_KEY = 'nb_submissions';
-const API_KEY_STORAGE = 'nb_api_key';
 
-/* ── CLÉ API (stockée une fois par l'admin dans les paramètres) ── */
-function getApiKey() {
-  return localStorage.getItem(API_KEY_STORAGE) || '';
+/* ── L'auth se fait via le cookie HttpOnly (nb_session) ── */
+/* ── Plus besoin de clé API côté client ── */
+
+/* ══════════════════════════════════════════════════════
+   TOKEN CSRF ADMIN — requis pour tous les appels POST
+   ══════════════════════════════════════════════════════ */
+let _csrfToken = null; // token CSRF admin HMAC (rafraîchi au démarrage)
+
+async function _refreshCsrfToken() {
+  try {
+    const res = await fetch('api/csrf-token.php', { credentials: 'same-origin', cache: 'no-cache' });
+    if (res.ok) {
+      const json = await res.json();
+      _csrfToken = json.token || null;
+    }
+  } catch (_) { _csrfToken = null; }
 }
 
 /* ══════════════════════════════════════════════════════
@@ -40,10 +57,13 @@ function getApiKey() {
    Retourne l'URL serveur (ex: "uploads/images/hero.jpg")
    ou null si le serveur n'est pas configuré (fallback localStorage).
    ══════════════════════════════════════════════════════ */
-async function uploadImageToServer(storageKey, dataUri) {
-  const apiKey = getApiKey();
-  if (!apiKey) return null; // pas de clé API configurée → fallback localStorage
+let _serverAvailable = null; // null = pas encore testé, true/false = résultat du 1er test
 
+async function uploadImageToServer(storageKey, dataUri, _retries) {
+  // Si le serveur a déjà été détecté indisponible, ne pas réessayer
+  if (_serverAvailable === false) return null;
+
+  _retries = _retries || 0;
   try {
     // Convertir le data URI en Blob
     const [meta, b64] = dataUri.split(',');
@@ -53,28 +73,60 @@ async function uploadImageToServer(storageKey, dataUri) {
     const blob  = new Blob([bytes], { type: mime });
     const extMap = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
     const ext  = extMap[mime] || 'jpg';
-    // Nom de fichier basé sur la clé storage — sans le préfixe nb_cms_photo_
     const safeKey = (storageKey || 'img').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 80);
+
+    // ── Rafraîchir le token CSRF avant chaque upload ──
+    await _refreshCsrfToken();
+    console.log('[Upload] CSRF token après refresh:', _csrfToken ? _csrfToken.substring(0, 30) + '...' : 'NULL');
 
     const fd = new FormData();
     fd.append('file', blob, safeKey + '.' + ext);
     fd.append('key', safeKey);
 
     const controller = new AbortController();
-    const timeout    = setTimeout(() => controller.abort(), 15000);
+    const timeout    = setTimeout(() => controller.abort(), 10000);
+    const headers = {};
+    if (_csrfToken) headers['X-Csrf-Token'] = _csrfToken;
+    console.log('[Upload] Envoi vers upload-image.php, key:', safeKey, 'headers:', JSON.stringify(headers));
     const res = await fetch('api/upload-image.php', {
       method:  'POST',
-      headers: { 'X-Api-Key': apiKey },
       body:    fd,
+      headers: headers,
       signal:  controller.signal,
+      credentials: 'same-origin',
     });
     clearTimeout(timeout);
 
-    if (!res.ok) return null;
+    // Marquer le serveur disponible si la requête aabouti
+    if (res.ok) _serverAvailable = true;
+
+    // ── Rate limit — réessayer ──
+    if (res.status === 429 && _retries < 3) {
+      await new Promise(r => setTimeout(r, 2000 * (_retries + 1)));
+      return uploadImageToServer(storageKey, dataUri, _retries + 1);
+    }
+
+    // ── CSRF invalide — rafraîchir le token et réessayer une fois ──
+    if (res.status === 403 && _retries < 1) {
+      console.warn('[Upload] CSRF invalide, rafraîchissement du token...');
+      await _refreshCsrfToken();
+      return uploadImageToServer(storageKey, dataUri, _retries + 1);
+    }
+
+    if (!res.ok) {
+      // Erreur serveur réelle (pas CSRF/rate limit) → marquer indisponible
+      if (res.status !== 429 && res.status !== 403) _serverAvailable = false;
+      const errBody = await res.json().catch(() => ({}));
+      console.warn('[Upload] HTTP ' + res.status + ':', errBody.error || errBody);
+      return null;
+    }
     const json = await res.json();
     return json.url || null;
   } catch (e) {
-    return null; // timeout ou serveur indisponible → fallback localStorage
+    // Erreur réseau = serveur injoignable
+    _serverAvailable = false;
+    console.warn('[Upload] Erreur:', e.message);
+    return null;
   }
 }
 
@@ -91,15 +143,15 @@ const DEFAULTS = {
   'hero.subtitle':  "Identités visuelles conçues pour s'imposer — livrées et validées dès la première présentation.",
   'hero.cta1':      'Démarrer un projet →',
   'hero.cta2':      'Voir les projets',
-  'hero.stat1num':  '5+',
-  'hero.stat1lbl':  "Années d'exp.",
-  'hero.stat2num':  '60+',
-  'hero.stat2lbl':  'Marques livrées',
-  'hero.stat3num':  '1er',
-  'hero.stat3lbl':  'Jet validé',
-  'hero.tag1':      'Design graphique · 5 ans',
-  'hero.tag2':      'Design 3D · 4 ans',
-  'hero.tag3':      'IA générative · 3 ans',
+  'hero.stat1num':  '39',
+  'hero.stat1lbl':  'Projets publiés',
+  'hero.stat2num':  '7+',
+  'hero.stat2lbl':  "Années d'exp.",
+  'hero.stat3num':  '',
+  'hero.stat3lbl':  '',
+  'hero.tag1':      'Design graphique · 7 ans',
+  'hero.tag2':      'Design 3D · 6 ans',
+  'hero.tag3':      'Planning sur devis · Jours ouvrables',
   // About
   'about.title':    'Senior chez Ubik. — Freelance pour le reste du monde.',
   'about.p1':       "Je suis Nadir — designer graphique senior chez Ubik Communication, et freelance pour des clients en Algérie, en Europe et au-delà.",
@@ -113,30 +165,30 @@ const DEFAULTS = {
   // Expertises
   'exp.sectionTitle': "Tout ce dont une marque a besoin pour s'imposer.",
   'exp1.title':     'Design Graphique',
-  'exp1.years':     '5',
+  'exp1.years':     '7',
   'exp1.desc':      "Identité visuelle, typographie, mise en page. Un œil formé aux fondamentaux du Swiss design, Bauhaus et affiche polonaise.",
   'exp1.tags':      'Branding, Logo, Print, Charte',
   'exp2.title':     'Design 3D',
-  'exp2.years':     '4',
+  'exp2.years':     '6',
   'exp2.desc':      "Modélisation, rendu, visualisation 3D au service de l'identité visuelle et de la communication de marque.",
   'exp2.tags':      'Modélisation, Rendu, Motion',
   'exp3.title':     'IA Générative',
-  'exp3.years':     '3',
+  'exp3.years':     '5',
   'exp3.desc':      "Spécialiste en création par IA : image, workflow créatif, intégration dans les processus de design pour une production augmentée.",
   'exp3.tags':      'Midjourney, Stable Diffusion, Workflow',
   // Services
   'svc1.domain':    'Design Graphique',
   'svc1.title':     'Identité Visuelle',
   'svc1.desc':      "Conception complète de votre identité de marque : logo, palette, typographie, charte graphique et déclinaisons.",
-  'svc1.price':     '80 000 DA',
+  'svc1.price':     'dès 110 000 DA',
   'svc1.priceMention': 'À partir de',
-  'svc1.items':     "Logotype + variations\nCharte graphique complète\nDéclinaisons print & digital\nFichiers sources (AI, PDF, PNG)\nGuide d'utilisation",
+  'svc1.items':     "Logotype + variations\nCharte graphique complète · volume selon le projet\nDéclinaisons print & digital\nFichiers sources (AI, PDF, PNG)\nGuide d'utilisation",
   'svc2.domain':    'Pack Complet',
-  'svc2.title':     'Brand System Complet',
+  'svc2.title':     'Dispositifs retail',
   'svc2.desc':      "L'offre tout-en-un : identité visuelle, visualisation 3D et création IA pour une marque cohérente sur tous les fronts.",
-  'svc2.price':     '158 000 DA',
+  'svc2.price':     'dès 120 000 DA',
   'svc2.priceMention': 'À partir de',
-  'svc2.items':     "Identité visuelle complète\nMockups & rendus 3D\nVisuels IA personnalisés\nSupports print & digital\nTemplates réseaux sociaux\nSuivi 30 jours inclus",
+  'svc2.items':     "Identité visuelle complète\nCharte graphique · volume selon le projet\nMockups & rendus 3D\nVisuels IA personnalisés\nSupports print & digital\nTemplates réseaux sociaux\nSuivi 30 jours inclus",
   'svc3.domain':    'Sur mesure',
   'svc3.title':     'Prestation Unitaire',
   'svc3.desc':      "Besoin d'une prestation spécifique ? Design 3D, visuels IA, refonte logo, templates… Discutons-en.",
@@ -151,7 +203,7 @@ const DEFAULTS = {
   'contact.phone':  '+213 00 000 000',
   'contact.location': 'Suidania, Algérie · Remote disponible',
   'contact.availability': 'Projets freelance · Mars 2026',
-  'contact.delays': '15 jours ouvrés · Projets sur mesure',
+  'contact.delays': 'Jours ouvrables · Planning sur devis',
   // Services section header
   'services.sectionTitle': 'Investissez dans votre image. Pas dans les frais d\'agence.',
   'services.sectionSub':   'Une agence facture 3 à 5× ce prix — ici, vous travaillez directement avec le créatif.',
@@ -161,6 +213,22 @@ const DEFAULTS = {
   'about.photo.year':    '2024',
   'about.photo.caption': 'Nadir Allek · Fondateur',
   'about.photo.tag':     'Design · 3D · IA',
+  // References
+  'references.title':    'Des marques nous ont déjà confié leur image',
+  'references.brands':   'Expensimed, Tayal, SATPA, Lesieur, Douchekom, Schwarzkopf, Afia, Président',
+  'references.subtitle': '+60 marques accompagnées depuis 2020 · secteurs startup, PME et industrie',
+  // Problem
+  'probleme.label':     'LE PROBLÈME',
+  'probleme.title':     'Votre logo tout seul ne fait pas une marque.',
+  'probleme.desc':      'Un logo sans système, sans stratégie, sans cohérence — c\'est juste une image. Ce qui transforme une entreprise en marque, c\'est une identité visuelle complète, pensées pour être reconnue partout, tout le temps.',
+  'probleme.before.title': 'SANS STRATÉGIE',
+  'probleme.before.desc':  'Un logo que personne ne reconnaît, des couleurs qui changent, des supports qui ne se ressemblent pas.',
+  'probleme.after.title':  'AVEC NERO BLANKA',
+  'probleme.after.desc':   'Une identité cohérente, reconnue instantanément. Du badge au panneau d\'affichage, du print au digital.',
+  'probleme.cta':       'Construire mon identité →',
+  // FAQ
+  'faq.label':          'Questions fréquentes',
+  'faq.title':          'Tout ce que vous voulez savoir avant de nous contacter.',
   // Footer
   'footer.brand':   'Nero Blanka',
   'footer.brandSuffix': 'Design',
@@ -192,6 +260,15 @@ const DEFAULTS = {
     { id: 't1', name: 'S. Khelil', role: 'Fondateur · Startup Alger', initials: 'SK', text: "Nadir a su capturer exactement l'essence de notre marque. Notre identité visuelle est maintenant reconnue instantanément par nos clients.", active: true },
     { id: 't2', name: 'M. Bensalem', role: 'Directeur · Entreprise textile', initials: 'MB', text: "Un travail impeccable, livré en 12 jours. Les mockups 3D ont transformé la façon dont nous présentons nos produits. Le ROI a été immédiat.", active: true },
     { id: 't3', name: 'R. Amrani', role: 'CEO · Agence de communication', initials: 'RA', text: "Professionnalisme, réactivité et créativité. Notre charte graphique est moderne, cohérente, et nos équipes l'adorent. Je recommande sans hésiter.", active: true },
+  ],
+  'cal.brief':      'neroblanka/brief-projet-identite-visuelle-3d-ia-neroblanka',
+  'cal.decouverte': 'neroblanka/appel-decouverte-gratuit-neroblanka',
+  '_faq': [
+    { id: 'q1', q: "Quel budget prévoir pour un stand ou un dispositif ?", a: "Un stand compact démarre à 110 000 DA et un dispositif retail à 120 000 DA, en création. La fabrication et le montage sont sur devis.", active: true },
+    { id: 'q2', q: "Combien de propositions sont présentées ?", a: "Une. La bonne. Pas 15 logos au hasard — une direction stratégique, argumentée, contextualisée.", active: true },
+    { id: 'q3', q: "Quels fichiers sont livrés ?", a: "Logo (SVG, PNG, PDF), charte graphique complète, fichiers print et digital, guide d'utilisation.", active: true },
+    { id: 'q4', q: "Travaillez-vous avec des clients hors d'Algérie ?", a: "Oui. Basé à Alger, je travaille avec des clients en Europe, au Moyen-Orient et en Afrique.", active: true },
+    { id: 'q5', q: "Utilisez-vous l'IA pour créer les logos ?", a: "L'IA est un outil d'exploration et de prototypage. Chaque logo est conçu par un designer humain.", active: true },
   ]
 };
 
@@ -245,6 +322,22 @@ const KEY_MAX_LENGTHS = {
   'contact.email':     FIELD_LIMITS.email,
   'contact.website':   FIELD_LIMITS.url,
   'contact.phone':     FIELD_LIMITS.phone,
+  // References
+  'references.title':    FIELD_LIMITS.title,
+  'references.brands':   500,
+  'references.subtitle': FIELD_LIMITS.subtitle,
+  // Problem
+  'probleme.label':     80,
+  'probleme.title':     FIELD_LIMITS.title,
+  'probleme.desc':      FIELD_LIMITS.text,
+  'probleme.before.title': 80,
+  'probleme.before.desc':  FIELD_LIMITS.text,
+  'probleme.after.title':  80,
+  'probleme.after.desc':   FIELD_LIMITS.text,
+  'probleme.cta':       80,
+  // FAQ
+  'faq.label':          80,
+  'faq.title':          FIELD_LIMITS.title,
 };
 
 /**
@@ -272,6 +365,12 @@ function sanitizeData(raw) {
     // Clé spéciale : témoignages
     if (key === '_temoignages') {
       clean['_temoignages'] = sanitizeTemoignages(raw['_temoignages']);
+      continue;
+    }
+
+    // Clé spéciale : FAQ
+    if (key === '_faq') {
+      clean['_faq'] = sanitizeFaq(raw['_faq']);
       continue;
     }
 
@@ -320,7 +419,10 @@ function sanitizeProjects(arr) {
     const id = typeof p.id === 'string' && /^[a-zA-Z0-9_-]{1,40}$/.test(p.id)
       ? p.id : 'p' + Math.random().toString(36).slice(2, 10);
 
-    const HERO_TYPES = new Set(['logo','3d','ia','print','wide','ai3d']);
+    // « standard » est le type hero le plus utilisé du CMS : sans lui,
+    // chaque chargement réassignait ces projets à « logo » puis sauvegardait
+    // la fausse valeur (perte de données silencieuse).
+    const HERO_TYPES = new Set(['standard','logo','3d','ia','print','wide','ai3d']);
     return {
       id,
       num:             typeof p.num === 'string'             ? p.num.slice(0, 10)    : '',
@@ -334,6 +436,11 @@ function sanitizeProjects(arr) {
       heroType:        typeof p.heroType === 'string' && HERO_TYPES.has(p.heroType) ? p.heroType : 'logo',
       category:        typeof p.category === 'string'        ? p.category.slice(0, 40) : 'branding',
       tags:            typeof p.tags === 'string'            ? p.tags.slice(0, 300)   : '',
+      // Champs édités hors admin : ils doivent survivre au cycle
+      // chargement → sauvegarde, sinon « Appliquer » les efface.
+      status:          typeof p.status === 'string'          ? p.status.slice(0, 20)  : '',
+      result:          typeof p.result === 'string'          ? p.result.slice(0, 600) : '',
+      credit:          typeof p.credit === 'string'          ? p.credit.slice(0, 40)  : '',
     };
   }).filter(Boolean);
 }
@@ -358,9 +465,28 @@ function sanitizeTemoignages(arr) {
   }).filter(Boolean);
 }
 
+/**
+ * sanitizeFaq(arr) — valide le tableau FAQ.
+ */
+function sanitizeFaq(arr) {
+  if (!Array.isArray(arr)) return DEFAULTS['_faq'].map(q => ({ ...q }));
+  return arr.slice(0, 50).map(q => {
+    if (!q || typeof q !== 'object' || Array.isArray(q)) return null;
+    const id = typeof q.id === 'string' && /^[a-zA-Z0-9_-]{1,40}$/.test(q.id)
+      ? q.id : 'q' + Math.random().toString(36).slice(2, 10);
+    return {
+      id,
+      q:      typeof q.q === 'string' ? q.q.slice(0, 200) : '',
+      a:      typeof q.a === 'string' ? q.a.slice(0, 1000) : '',
+      active: q.active !== false,
+    };
+  }).filter(Boolean);
+}
+
 /* ── LOAD / SAVE ── */
 async function loadData() {
-  try {
+  // Fonction interne pour charger depuis localStorage
+  function loadFromLocalStorage() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const raw   = JSON.parse(saved);
@@ -368,36 +494,65 @@ async function loadData() {
       data = { ...DEFAULTS, ...clean };
       if (clean['_projects'])    data['_projects']    = clean['_projects'];
       if (clean['_temoignages']) data['_temoignages'] = clean['_temoignages'];
+      if (clean['_faq']) data['_faq']         = clean['_faq'];
+      return true;
+    }
+    return false;
+  }
+
+  // Vérification rapide de la disponibilité du serveur PHP (2s max)
+  // + récupération du token CSRF admin
+  try {
+    const ctrl = new AbortController();
+    const tid  = setTimeout(() => ctrl.abort(), 2000);
+    const res  = await fetch('api/csrf-token.php', { signal: ctrl.signal, cache: 'no-cache', credentials: 'same-origin' });
+    clearTimeout(tid);
+    if (res.ok) {
+      const json = await res.json();
+      _csrfToken = json.token || null;
+      _serverAvailable = true;
     } else {
-      // localStorage vide (autre navigateur / nouvel appareil) → charger depuis le serveur
-      data = { ...DEFAULTS };
-      try {
-        const ctrl = new AbortController();
-        const tid  = setTimeout(() => ctrl.abort(), 5000);
-        const res  = await fetch('cms-data.json', { signal: ctrl.signal });
-        clearTimeout(tid);
-        if (res.ok) {
-          const raw = await res.json();
-          if (raw && typeof raw === 'object') {
-            const clean = sanitizeData(raw);
-            data = { ...DEFAULTS, ...clean };
-            if (clean['_projects'])    data['_projects']    = clean['_projects'];
-            if (clean['_temoignages']) data['_temoignages'] = clean['_temoignages'];
-            // Restaurer les chemins photos serveur dans localStorage
-            Object.keys(raw).forEach(k => {
-              if (k.startsWith('nb_cms_photo_') && typeof raw[k] === 'string' && raw[k].startsWith('uploads/')) {
-                try { localStorage.setItem(k, raw[k]); } catch (_) {}
-              }
-            });
-            // Mettre en cache pour les accès suivants
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
-            showToast('✓ Données chargées depuis le serveur');
-          }
+      _serverAvailable = false;
+    }
+  } catch (_) {
+    _serverAvailable = false;
+  }
+
+  try {
+    data = { ...DEFAULTS };
+    // 1. Toujours essayer le serveur en priorité (source de vérité pour la sync cross-navigateur)
+    let serverOk = false;
+    try {
+      const ctrl = new AbortController();
+      const tid  = setTimeout(() => ctrl.abort(), 5000);
+      const res  = await fetch('cms-data.json', { signal: ctrl.signal, cache: 'no-cache' });
+      clearTimeout(tid);
+      if (res.ok) {
+        const raw = await res.json();
+        if (raw && typeof raw === 'object') {
+          const clean = sanitizeData(raw);
+          data = { ...DEFAULTS, ...clean };
+          if (clean['_projects'])    data['_projects']    = clean['_projects'];
+          if (clean['_temoignages']) data['_temoignages'] = clean['_temoignages'];
+          if (clean['_faq']) data['_faq'] = clean['_faq'];
+          // Restaurer les chemins photos serveur dans localStorage
+          Object.keys(raw).forEach(k => {
+            if (k.startsWith('nb_cms_photo_') && typeof raw[k] === 'string' && raw[k].startsWith('uploads/')) {
+              try { localStorage.setItem(k, raw[k]); } catch (_) {}
+            }
+          });
+          // Mettre en cache pour les accès suivants
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+          serverOk = true;
         }
-      } catch (e) { /* serveur indisponible ou cms-data.json absent */ }
+      }
+    } catch (_) {}
+    // 2. Serveur indisponible ou échec → fallback localStorage
+    if (!serverOk) {
+      loadFromLocalStorage();
     }
   } catch (e) {
-    /* Données non disponibles — fallback sur DEFAULTS */
+    console.warn('[Admin] Impossible de charger les données, réinitialisation.', e);
     data = { ...DEFAULTS };
   }
 }
@@ -416,11 +571,9 @@ async function saveData() {
 }
 
 async function saveToCmsJson() {
-  const apiKey = getApiKey();
-  if (!apiKey) {
-    showToast('⚠️ Entrez votre clé API dans Réglages pour sauvegarder sur le serveur');
-    return;
-  }
+  // Si le serveur est déjà connu indisponible, ne pas perdre de temps
+  if (_serverAvailable === false) return;
+
   try {
     // Inclure les chemins photos serveur dans le payload (jamais les base64)
     const payload = { ...data };
@@ -431,11 +584,43 @@ async function saveToCmsJson() {
       if (val && val.startsWith('uploads/')) payload[key] = val;
     }
 
+    // Rafraîchir le token CSRF avant de sauvegarder
+    await _refreshCsrfToken();
+
+    const headers = { 'Content-Type': 'application/json' };
+    if (_csrfToken) headers['X-Csrf-Token'] = _csrfToken;
     const res = await fetch(NB_API_BASE + '/save-cms.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Api-Key': apiKey },
+      headers: headers,
       body: JSON.stringify(payload),
+      credentials: 'same-origin',
     });
+    if (!res.ok) {
+      // Si 403 CSRF, rafraîchir le token et réessayer une fois
+      if (res.status === 403 && _csrfToken) {
+        await _refreshCsrfToken();
+        if (_csrfToken) {
+          headers['X-Csrf-Token'] = _csrfToken;
+          const retry = await fetch(NB_API_BASE + '/save-cms.php', {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify(payload),
+            credentials: 'same-origin',
+          });
+          if (retry.ok) {
+            const retryJson = await retry.json();
+            if (retryJson.success) {
+              clearBase64FromStorage();
+              showToast('✓ Sauvegardé sur le serveur — stockage libéré !');
+              updateStorageBar();
+              return;
+            }
+          }
+        }
+      }
+      _serverAvailable = false;
+      return;
+    }
     const json = await res.json();
     if (res.ok && json.success) {
       // Succès serveur → supprimer les base64 du localStorage (libère de la place)
@@ -446,6 +631,7 @@ async function saveToCmsJson() {
       showToast('⚠️ ' + (json.error || 'Erreur serveur'));
     }
   } catch (e) {
+    _serverAvailable = false;
     showToast('⚠️ Serveur indisponible — modifications visibles sur ce navigateur uniquement');
   }
 }
@@ -476,7 +662,12 @@ function updateStorageBar() {
   }
   const kb  = Math.round(total / 1024);
   const pct = Math.min(100, Math.round(kb / 5120 * 100));
-  el.style.width      = pct + '%';
+  // Nouvelle barre : transform (aucun layout). Ancienne page admin : width.
+  if (el.dataset.scaled === '1') {
+    el.style.transform = 'scaleX(' + (pct / 100) + ')';
+  } else {
+    el.style.width = pct + '%';
+  }
   el.style.background = pct > 80 ? '#e55' : pct > 50 ? '#e90' : '#4c4';
   txt.textContent = kb > 0
     ? kb + ' KB utilisés / ~5 MB'
@@ -505,6 +696,7 @@ function fillAllFields() {
   });
   renderProjects();
   renderTemoignages();
+  renderFaq();
   refreshDispoPreview();
 }
 
@@ -555,13 +747,13 @@ function refreshDispoPreview() {
   const preview = document.getElementById('dispoPreview');
   if (!preview) return;
   const status = data['dispo.status'] || 'available';
-  const month  = data['dispo.month']  || 'Bientôt';
+  const month  = (data['dispo.month'] || 'Bientôt').replace(/[<>"'&]/g, '');
   const slots  = parseInt(data['dispo.slots'], 10) || 0;
   if (status === 'full') {
-    preview.innerHTML = '🔴 <strong>Complet</strong> — Aucun créneau disponible';
+    preview.textContent = '🔴 Complet — Aucun créneau disponible';
   } else {
     const label = slots > 0 ? ` — ${slots} créneau${slots > 1 ? 'x' : ''} restant${slots > 1 ? 's' : ''}` : '';
-    preview.innerHTML = `🟢 Disponible · <strong>${month}</strong>${label}`;
+    preview.textContent = `🟢 Disponible · ${month}${label}`;
   }
 }
 
@@ -679,6 +871,10 @@ function initReset() {
     overlay?.classList.remove('show');
     resetData();
   });
+  // Escape ferme le modal (audit admin a11y)
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') overlay?.classList.remove('show');
+  });
 }
 
 /* ── PHOTOS & MÉDIAS ── */
@@ -757,12 +953,10 @@ function initPhotoUploads() {
           localStorage.setItem(cfg.storageKey, serverUrl);
           preview.src = serverUrl;
           markModified();
+          // Sauvegarder dans cms-data.json pour le site public
+          try { await saveToCmsJson(); } catch (_) {}
           showToast('✓ Photo enregistrée sur le serveur !');
-        } else if (!getApiKey()) {
-          // Pas de clé API → afficher erreur claire au lieu de stocker la base64
-          showToast('⚠️ Configurez votre clé API dans Réglages pour uploader les images');
         } else {
-          // Clé API présente mais serveur indisponible
           showToast('⚠️ Impossible d\'uploader sur le serveur. Vérifiez votre connexion.');
         }
       } catch (err) {
@@ -795,10 +989,24 @@ function initImport() {
         const clean = sanitizeData(raw);
         data = { ...DEFAULTS, ...clean };
         if (clean['_projects']) data['_projects'] = clean['_projects'];
+        if (clean['_temoignages']) data['_temoignages'] = clean['_temoignages'];
+        if (clean['_faq']) data['_faq'] = clean['_faq'];
+        // Sauvegarder immédiatement en localStorage
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (saveErr) {
+          console.warn('[Import] localStorage plein:', saveErr);
+        }
         fillAllFields();
+        updateStorageBar();
         markModified();
         updateStatus('modified');
-        showToast('JSON importé avec succès !');
+        // Sauvegarder sur le serveur pour que le site public puisse afficher les données
+        saveToCmsJson().then(() => {
+          showToast('JSON importé et sauvegardé sur le serveur !');
+        }).catch(() => {
+          showToast('JSON importé (sauvegarde serveur en attente).');
+        });
       } catch (err) {
         showToast('Erreur : fichier JSON invalide');
       }
@@ -986,12 +1194,21 @@ function _extFromDataUrl(dataUrl) {
 /**
  * Nom de fichier lisible à partir d'une clé localStorage photo
  * ex: "nb_cms_photo_project_p3_mock2" → "p3_mock2.jpg"
+ * Supporte les Data URLs et les chemins serveur (uploads/...)
  */
-function _photoKeyToFilename(key, dataUrl) {
-  // Extraire la partie après "nb_cms_photo_project_"
+function _photoKeyToFilename(key, val) {
   const suffix = key.replace(/^nb_cms_photo_project_/, '') || key;
-  const ext    = _extFromDataUrl(dataUrl);
-  return suffix + ext;
+  if (val && val.startsWith('data:image/')) {
+    return suffix + _extFromDataUrl(val);
+  }
+  // Chemin serveur : extraire l'extension du nom de fichier
+  if (val && val.startsWith('uploads/')) {
+    const parts = val.split('/');
+    const fname = parts[parts.length - 1] || '';
+    const dotIdx = fname.lastIndexOf('.');
+    if (dotIdx > 0) return suffix + fname.slice(dotIdx);
+  }
+  return suffix + '.jpg';
 }
 
 function initExportImages() {
@@ -1003,31 +1220,33 @@ function initExportImages() {
 
     // 1. Scanner localStorage pour toutes les clés photo projet
     const photoPrefix = 'nb_cms_photo_project_';
-    const files = [];
+    const base64Files = [];  // images en data:image/
+    const serverFiles = [];  // images en uploads/ (à fetch)
 
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (!key || !key.startsWith(photoPrefix)) continue;
+      if (!key || !key.startsWith(photoPrefix) || key.endsWith('_mock_count')) continue;
 
       const val = localStorage.getItem(key);
-      if (!val || !val.startsWith('data:image/')) continue;
+      if (!val) continue;
 
-      const filename = _photoKeyToFilename(key, val);
-      try {
-        const bytes = _dataUrlToBytes(val);
-        files.push({ name: filename, data: bytes });
-      } catch (_) {
-        // image corrompue — on skip
+      if (val.startsWith('data:image/')) {
+        const filename = _photoKeyToFilename(key, val);
+        try {
+          const bytes = _dataUrlToBytes(val);
+          base64Files.push({ name: filename, data: bytes });
+        } catch (_) { /* image corrompue — on skip */ }
+      } else if (val.startsWith('uploads/')) {
+        const filename = _photoKeyToFilename(key, val);
+        serverFiles.push({ key, name: filename, url: val });
       }
     }
 
-    if (files.length === 0) {
+    const totalFound = base64Files.length + serverFiles.length;
+    if (totalFound === 0) {
       showToast('Aucune image projet trouvée dans le stockage local.');
       return;
     }
-
-    // Trier par nom pour un ordre lisible
-    files.sort((a, b) => a.name.localeCompare(b.name));
 
     // Feedback visuel pendant la création du ZIP
     const origLabel = btn.querySelector('.sb-item-label');
@@ -1040,7 +1259,45 @@ function initExportImages() {
     await new Promise(r => setTimeout(r, 30));
 
     try {
-      const zipBytes = _createZip(files);
+      // 2. Fetch les images serveur en batch
+      const serverBytes = [];
+      if (serverFiles.length > 0) {
+        if (origLabel) origLabel.textContent = `Téléchargement ${serverFiles.length} image(s)…`;
+        const BATCH = 5;
+        for (let i = 0; i < serverFiles.length; i += BATCH) {
+          const batch = serverFiles.slice(i, i + BATCH);
+          const results = await Promise.allSettled(
+            batch.map(async (sf) => {
+              const res = await fetch(sf.url);
+              if (!res.ok) throw new Error(res.status);
+              const blob = await res.blob();
+              const ab = await blob.arrayBuffer();
+              return { name: sf.name, data: new Uint8Array(ab) };
+            })
+          );
+          for (const r of results) {
+            if (r.status === 'fulfilled') serverBytes.push(r.value);
+          }
+          if (i + BATCH < serverFiles.length) {
+            if (origLabel) origLabel.textContent = `Téléchargement ${Math.min(i + BATCH, serverFiles.length)}/${serverFiles.length}…`;
+            await new Promise(r => setTimeout(r, 200));
+          }
+        }
+      }
+
+      // 3. Fusionner base64 + serveur
+      const allFiles = [...base64Files, ...serverBytes];
+      allFiles.sort((a, b) => a.name.localeCompare(b.name));
+
+      if (allFiles.length === 0) {
+        showToast('Impossible de récupérer les images serveur.');
+        return;
+      }
+
+      if (origLabel) origLabel.textContent = 'Création ZIP…';
+      await new Promise(r => setTimeout(r, 20));
+
+      const zipBytes = _createZip(allFiles);
       const blob = new Blob([zipBytes], { type: 'application/zip' });
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
@@ -1049,10 +1306,10 @@ function initExportImages() {
       a.download = `images-projets-${today}.zip`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`${files.length} image${files.length > 1 ? 's' : ''} téléchargée${files.length > 1 ? 's' : ''} en ZIP !`);
+      showToast(`${allFiles.length} image${allFiles.length > 1 ? 's' : ''} téléchargée${allFiles.length > 1 ? 's' : ''} en ZIP !`);
     } catch (err) {
       showToast('Erreur lors de la création du ZIP.');
-      /* export images error — silent */
+      console.error('[ExportImages]', err);
     } finally {
       if (origLabel) origLabel.textContent = origText;
       btn.style.opacity = '';
@@ -1079,7 +1336,7 @@ async function _readZip(arrayBuffer) {
   for (let i = len - 22; i >= len - maxSearch && i >= 0; i--) {
     if (view.getUint32(i, true) === 0x06054b50) { eocdOffset = i; break; }
   }
-  if (eocdOffset === -1) throw new Error('EOCD introuvable — ZIP invalide');
+  if (eocdOffset === -1) throw new Error('EOCD introuvable — fichier invalide ou pas un ZIP');
 
   const cdCount  = view.getUint16(eocdOffset + 8,  true);
   const cdOffset = view.getUint32(eocdOffset + 16, true);
@@ -1088,6 +1345,7 @@ async function _readZip(arrayBuffer) {
   let pos = cdOffset;
 
   for (let i = 0; i < cdCount; i++) {
+    if (pos + 46 > len) break;
     if (view.getUint32(pos, true) !== 0x02014b50) break;
 
     const method      = view.getUint16(pos + 10, true);
@@ -1106,6 +1364,7 @@ async function _readZip(arrayBuffer) {
     if (!/\.(jpe?g|png|webp|gif)$/i.test(name)) continue;
 
     // Lire les données depuis le local file header
+    if (localOffset + 30 > len) continue;
     const lhNameLen  = view.getUint16(localOffset + 26, true);
     const lhExtraLen = view.getUint16(localOffset + 28, true);
     const dataStart  = localOffset + 30 + lhNameLen + lhExtraLen;
@@ -1115,28 +1374,35 @@ async function _readZip(arrayBuffer) {
     if (method === 0) {
       fileData = compData;
     } else if (method === 8) {
-      if (typeof DecompressionStream === 'undefined') continue;
-      const ds     = new DecompressionStream('deflate-raw');
-      const writer = ds.writable.getWriter();
-      const reader = ds.readable.getReader();
-      writer.write(compData);
-      writer.close();
-      const chunks = [];
-      let total = 0;
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value);
-        total += value.length;
+      // DEFLATE — DecompressionStream avec fallback graceful
+      try {
+        if (typeof DecompressionStream === 'undefined') continue;
+        const ds     = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        const reader = ds.readable.getReader();
+        writer.write(compData).catch(() => {});
+        writer.close();
+        const chunks = [];
+        let total = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          total += value.length;
+        }
+        fileData = new Uint8Array(total);
+        let off = 0;
+        for (const c of chunks) { fileData.set(c, off); off += c.length; }
+      } catch (_) {
+        continue; // décompression échouée → ignorer cette image
       }
-      fileData = new Uint8Array(total);
-      let off = 0;
-      for (const c of chunks) { fileData.set(c, off); off += c.length; }
     } else {
       continue; // méthode non supportée
     }
 
-    files.push({ name, data: fileData });
+    if (fileData && fileData.length > 0) {
+      files.push({ name, data: fileData });
+    }
   }
   return files;
 }
@@ -1169,7 +1435,12 @@ function _mimeFromFilename(filename) {
  */
 function _filenameToStorageKey(filename) {
   const base = filename.split('/').pop().replace(/\.[^.]+$/, '');
-  return 'nb_cms_photo_project_' + base;
+  // Mapping : le hero n'a PAS de suffixe, le showcase garde _showcase, les mocks gardent _mockN
+  // "p1_hero.jpg"    → "nb_cms_photo_project_p1"
+  // "p1_showcase.jpg" → "nb_cms_photo_project_p1_showcase"
+  // "p1_mock1.jpg"    → "nb_cms_photo_project_p1_mock1"
+  const cleaned = base.replace(/_hero$/i, '');
+  return 'nb_cms_photo_project_' + cleaned;
 }
 
 /**
@@ -1232,29 +1503,20 @@ function initImportImages() {
 
         try {
           // Recompresser via canvas (max 1400px, 0.82 JPEG)
-          // — même traitement que l'upload manuel, garantit de rester sous le quota localStorage
           const dataUrl = await _compressImageBytesForStorage(entry.data, mime);
           if (!dataUrl) { failed++; continue; }
 
-          // Tenter l'upload serveur en priorité
+          // Upload serveur avec fallback localStorage en dev local
           const serverUrl = await uploadImageToServer(key, dataUrl);
-          const finalSrc  = serverUrl || dataUrl;
+          const storageValue = serverUrl || dataUrl;
 
           try {
-            localStorage.setItem(key, finalSrc);
-          } catch (storageErr) {
-            if (storageErr.name === 'QuotaExceededError' || storageErr.name === 'NS_ERROR_DOM_QUOTA_REACHED') {
-              // Si on a l'URL serveur (courte), réessayer avec elle seule
-              if (serverUrl) {
-                try { localStorage.setItem(key, serverUrl); } catch (_) { quotaHit = true; failed++; continue; }
-              } else {
-                quotaHit = true;
-                failed++;
-                continue;
-              }
-            } else {
-              throw storageErr;
-            }
+            localStorage.setItem(key, storageValue);
+          } catch (_) {
+            // Quota localStorage dépassé (images trop grosses en base64)
+            quotaHit = true;
+            failed++;
+            continue;
           }
           imported++;
 
@@ -1269,7 +1531,7 @@ function initImportImages() {
             }
           }
         } catch (entryErr) {
-          /* import images entry error — skip */
+          console.warn('[ImportImages] échec entrée', entry.name, entryErr);
           failed++;
         }
       }
@@ -1292,23 +1554,123 @@ function initImportImages() {
         }
       });
 
-      const modeLabel = getApiKey() ? 'sur le serveur' : 'en local';
+      const modeLabel = imported > 0 ? 'sur le serveur' : 'en local';
       if (quotaHit) {
-        showToast(`⚠️ Stockage local plein — ${imported} image${imported > 1 ? 's' : ''} importée${imported > 1 ? 's' : ''}, ${failed} ignorée${failed > 1 ? 's' : ''}. Configure ta clé API pour stocker sur le serveur.`);
+        showToast(`⚠️ Stockage local plein — ${imported} image${imported > 1 ? 's' : ''} importée${imported > 1 ? 's' : ''}, ${failed} ignorée${failed > 1 ? 's' : ''}. Connecte-toi au serveur pour stocker les images.`);
       } else if (failed > 0) {
         showToast(`${imported} image${imported > 1 ? 's' : ''} importée${imported > 1 ? 's' : ''} ${modeLabel}, ${failed} échouée${failed > 1 ? 's' : ''}.`);
       } else {
         showToast(`✓ ${imported} image${imported > 1 ? 's' : ''} importée${imported > 1 ? 's' : ''} ${modeLabel}.`);
       }
 
+      // Sauvegarder les URLs serveur dans cms-data.json pour le site public
+      if (imported > 0) {
+        try { await saveToCmsJson(); } catch (_) {}
+      }
+
     } catch (err) {
-      showToast('Erreur lors de la lecture du ZIP.');
-      /* import images error — silent */
+      console.error('[ImportImages]', err);
+      showToast('Erreur ZIP : ' + (err.message || 'fichier invalide ou corrompu'));
     } finally {
       setStatus(origText);
       setLoading(false);
     }
   });
+}
+
+/* ══════════════════════════════════════════════════════
+   SYNC IMAGES → CMS-DATA.JSON
+   Parcourt localStorage, upload les images base64 vers
+   le serveur, puis sauvegarde TOUTES les URLs dans
+   cms-data.json pour que le site public les affiche.
+   ══════════════════════════════════════════════════════ */
+async function syncImagesToServer() {
+  if (_serverAvailable === false) {
+    console.warn('[SyncImages] Serveur indisponible, sync annulée.');
+    return;
+  }
+
+  const PHOTO_PREFIX = 'nb_cms_photo_project_';
+  const toUpload = [];   // clés base64 à uploader
+  const serverUrls = {}; // clés déjà serveur → juste sauvegarder
+
+  // 1. Collecter les images depuis localStorage
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key) continue;
+    if (key.endsWith('_mock_count')) continue;
+    if (!(key.startsWith(PHOTO_PREFIX) || key === 'nb_cms_photo_hero' || key === 'nb_cms_photo_about')) continue;
+    const val = localStorage.getItem(key);
+    if (!val) continue;
+    if (val.startsWith('data:image/')) {
+      toUpload.push(key);
+    } else if (val.startsWith('uploads/')) {
+      serverUrls[key] = val;
+    }
+  }
+
+  // 2. Lire cms-data.json actuel
+  let cmsData = {};
+  try {
+    const cmsRes = await fetch('cms-data.json?v=' + Date.now(), { cache: 'no-store' });
+    if (cmsRes.ok) cmsData = await cmsRes.json();
+  } catch (_) {}
+
+  let cmsUpdated = false;
+
+  // 3. Sauvegarder les URLs serveur déjà connues
+  for (const [k, v] of Object.entries(serverUrls)) {
+    if (cmsData[k] !== v) { cmsData[k] = v; cmsUpdated = true; }
+  }
+
+  if (toUpload.length === 0) {
+    if (cmsUpdated) await saveToCmsJson();
+    console.log(`[SyncImages] Rien à upload (${Object.keys(serverUrls).length} déjà serveur).`);
+    return;
+  }
+
+  console.log(`[SyncImages] ${toUpload.length} image(s) base64 à uploader...`);
+
+  // 4. Upload par batch de 3 avec delay entre chaque
+  const BATCH_SIZE = 3;
+  const DELAY_MS = 1500; // 1.5s entre chaque batch
+  let uploaded = 0, failed = 0;
+
+  for (let i = 0; i < toUpload.length; i += BATCH_SIZE) {
+    const batch = toUpload.slice(i, i + BATCH_SIZE);
+    const results = await Promise.allSettled(
+      batch.map(async (key) => {
+        const val = localStorage.getItem(key);
+        if (!val) return null;
+        const url = await uploadImageToServer(key, val);
+        return { key, url };
+      })
+    );
+    for (const r of results) {
+      if (r.status === 'fulfilled' && r.value?.url) {
+        localStorage.setItem(r.value.key, r.value.url);
+        cmsData[r.value.key] = r.value.url;
+        uploaded++;
+      } else {
+        failed++;
+      }
+    }
+    cmsUpdated = true;
+    // Delay entre les batches (sauf dernier)
+    if (i + BATCH_SIZE < toUpload.length) {
+      await new Promise(r => setTimeout(r, DELAY_MS));
+    }
+  }
+
+  // 5. Sauvegarder
+  if (cmsUpdated) {
+    try {
+      await saveToCmsJson();
+      console.log(`[SyncImages] Terminé: ${uploaded} uploadées, ${failed} échouées, ${Object.keys(serverUrls).length} déjà serveur.`);
+    } catch (e) {
+      console.warn('[SyncImages] Erreur sauvegarde:', e.message);
+    }
+  }
 }
 
 /* ── PROJETS ── */
@@ -1486,6 +1848,136 @@ function createTemoignageCard(t, idx) {
   return card;
 }
 
+/* ══════════════════════════════════════════════
+   FAQ — CRUD
+══════════════════════════════════════════════ */
+function getFaq() {
+  const arr = data['_faq'];
+  if (Array.isArray(arr) && arr.length) return arr;
+  return DEFAULTS['_faq'].map(q => ({ ...q }));
+}
+
+function saveFaq(arr) {
+  data['_faq'] = arr;
+  markModified();
+}
+
+function renderFaq() {
+  const list = document.getElementById('faqList');
+  if (!list) return;
+  const faqs = getFaq();
+  list.innerHTML = '';
+  faqs.forEach((q, idx) => list.appendChild(createFaqCard(q, idx)));
+}
+
+function createFaqCard(q, idx) {
+  const card = document.createElement('div');
+  card.className = 'project-edit-card' + (q.active ? '' : ' pec-inactive');
+  card.dataset.id = q.id;
+
+  const head = document.createElement('div');
+  head.className = 'pec-head';
+  const headLeft = document.createElement('div');
+  headLeft.className = 'pec-head-left';
+  const numEl = document.createElement('div');
+  numEl.className = 'pec-num';
+  numEl.textContent = String(idx + 1).padStart(2, '0');
+  const titleEl = document.createElement('div');
+  titleEl.className = 'pec-title';
+  titleEl.textContent = q.q || 'Nouvelle question';
+  const statusBadge = document.createElement('span');
+  statusBadge.className = 'pec-status-badge' + (q.active ? ' pec-status-active' : ' pec-status-inactive');
+  statusBadge.textContent = q.active ? 'Actif' : 'Inactif';
+  headLeft.appendChild(numEl);
+  headLeft.appendChild(titleEl);
+  headLeft.appendChild(statusBadge);
+  const headRight = document.createElement('div');
+  headRight.className = 'pec-head-right';
+  const toggleBtn = document.createElement('button');
+  toggleBtn.type = 'button';
+  toggleBtn.className = 'btn-toggle-active';
+  toggleBtn.title = q.active ? 'Désactiver' : 'Activer';
+  toggleBtn.setAttribute('aria-label', q.active ? 'Désactiver cette question' : 'Activer cette question');
+  toggleBtn.innerHTML = q.active
+    ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
+    : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+  toggleBtn.addEventListener('click', () => {
+    const arr = getFaq();
+    const item = arr.find(x => x.id === q.id);
+    if (item) { item.active = !item.active; saveFaq(arr); renderFaq(); }
+  });
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'pec-del';
+  delBtn.title = 'Supprimer';
+  delBtn.setAttribute('aria-label', 'Supprimer cette question');
+  delBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>`;
+  delBtn.addEventListener('click', () => {
+    const arr = getFaq().filter(x => x.id !== q.id);
+    saveFaq(arr);
+    renderFaq();
+    showToast('Question supprimée');
+  });
+  headRight.appendChild(toggleBtn);
+  headRight.appendChild(delBtn);
+  head.appendChild(headLeft);
+  head.appendChild(headRight);
+  card.appendChild(head);
+
+  const body = document.createElement('div');
+  body.className = 'pec-body open';
+  head.style.cursor = 'pointer';
+  head.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    body.classList.toggle('open');
+  });
+
+  function makeFaqField(labelText, fieldKey, placeholder, isTextarea, maxLen) {
+    const wrap = document.createElement('div');
+    wrap.className = 'field-wrap' + (isTextarea ? ' full' : '');
+    const lbl = document.createElement('label');
+    lbl.className = 'field-label';
+    const fid = 'ff_' + q.id.replace(/[^a-z0-9]/gi, '_') + '_' + fieldKey;
+    lbl.htmlFor = fid;
+    lbl.textContent = labelText;
+    const input = isTextarea ? document.createElement('textarea') : document.createElement('input');
+    input.id = fid;
+    input.className = 'field-input' + (isTextarea ? ' field-textarea' : '');
+    input.placeholder = placeholder;
+    input.value = q[fieldKey] || '';
+    if (maxLen) input.maxLength = maxLen;
+    if (!isTextarea) input.type = 'text';
+    input.addEventListener('input', () => {
+      const arr = getFaq();
+      const item = arr.find(x => x.id === q.id);
+      if (item) { item[fieldKey] = input.value; saveFaq(arr); }
+      if (fieldKey === 'q') titleEl.textContent = input.value || 'Nouvelle question';
+    });
+    wrap.appendChild(lbl);
+    wrap.appendChild(input);
+    return wrap;
+  }
+
+  body.appendChild(makeFaqField('Question', 'q', 'Votre question ?', false, 200));
+  body.appendChild(makeFaqField('Réponse', 'a', 'La réponse honnête...', true, 1000));
+  card.appendChild(body);
+  return card;
+}
+
+function initAddFaq() {
+  const btn = document.getElementById('addFaq');
+  btn?.addEventListener('click', () => {
+    const arr = getFaq();
+    const newId = 'q' + Date.now();
+    arr.push({ id: newId, q: 'Nouvelle question ?', a: '', active: true });
+    saveFaq(arr);
+    renderFaq();
+    const cards = document.querySelectorAll('#faqList .project-edit-card');
+    cards[cards.length - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Question ajoutée');
+  });
+}
+
 const PROJ_HERO_CLASS = { logo:'pv-dark', '3d':'pv-gray', ia:'pv-dark', print:'pv-light', wide:'pv-dark', ai3d:'pv-gray' };
 
 function makePhotoZone(storageKey, labelText, proj, aspectRatio, onDelete) {
@@ -1601,9 +2093,11 @@ function makePhotoZone(storageKey, labelText, proj, aspectRatio, onDelete) {
         localStorage.setItem(storageKey, serverUrl);
         setState(serverUrl);
         markModified();
+        // Sauvegarder dans cms-data.json pour le site public
+        try { await saveToCmsJson(); } catch (_) {}
         showToast('✓ Image enregistrée sur le serveur !');
-      } else if (!getApiKey()) {
-        showToast('⚠️ Configurez votre clé API dans Réglages pour uploader les images');
+      } else if (!navigator.onLine) {
+        showToast('⚠️ Hors ligne — images stockées localement');
       } else {
         showToast('⚠️ Impossible d\'uploader sur le serveur. Vérifiez votre connexion.');
       }
@@ -1835,7 +2329,7 @@ function createProjectCard(proj, idx) {
   // Type de visuel
   const heroTypeSelect = document.createElement('select');
   heroTypeSelect.className = 'field-input proj-field'; heroTypeSelect.dataset.field = 'heroType';
-  [['logo','Logo NB (fond noir)'],['3d','Cube 3D (fond gris)'],['ia','Grille IA (fond noir)'],['print','Carte de visite (fond blanc)'],['wide','Brand System Wide (fond noir)'],['ai3d','AI+3D (fond gris)']].forEach(([val, lbl]) => {
+  [['logo','Logo NB (fond noir)'],['3d','Cube 3D (fond gris)'],['ia','Grille IA (fond noir)'],['print','Carte de visite (fond blanc)'],['wide','Tableau de marque (fond noir)'],['ai3d','AI+3D (fond gris)']].forEach(([val, lbl]) => {
     const opt = document.createElement('option');
     opt.value = val; opt.textContent = lbl;
     if (proj.heroType === val) opt.selected = true;
@@ -2063,9 +2557,11 @@ async function fetchSubmissions() {
   try {
     const controller = new AbortController();
     const tid = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(NB_API_BASE + '/submissions.php', {
-      headers: { 'X-Api-Key': getApiKey() },
+    const res = await fetch(NB_API_BASE + '/submissions.php?_t=' + Date.now(), {
+      headers: {},
       signal: controller.signal,
+      credentials: 'same-origin',
+      cache: 'no-store',
     });
     clearTimeout(tid);
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -2088,9 +2584,14 @@ async function fetchSubmissions() {
 // Mise à jour statut — API cPanel en priorité
 async function apiUpdateStatus(id, status) {
   try {
+    await _refreshCsrfToken();
     const res = await fetch(NB_API_BASE + '/update-status.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Api-Key': getApiKey() },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(_csrfToken ? { 'X-Csrf-Token': _csrfToken } : {})
+      },
+      credentials: 'same-origin',
       body: JSON.stringify({ id, status }),
     });
     return res.ok;
@@ -2100,9 +2601,14 @@ async function apiUpdateStatus(id, status) {
 // Suppression — API cPanel en priorité
 async function apiDeleteSubmission(id) {
   try {
+    await _refreshCsrfToken();
     const res = await fetch(NB_API_BASE + '/delete-submission.php', {
       method: 'DELETE',
-      headers: { 'Content-Type': 'application/json', 'X-Api-Key': getApiKey() },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(_csrfToken ? { 'X-Csrf-Token': _csrfToken } : {})
+      },
+      credentials: 'same-origin',
       body: JSON.stringify({ id }),
     });
     return res.ok;
@@ -2133,9 +2639,11 @@ async function fetchFileList(subId) {
   try {
     const controller = new AbortController();
     const tid = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(NB_API_BASE + '/files.php?id=' + encodeURIComponent(subId), {
-      headers: { 'X-Api-Key': getApiKey() },
+    const res = await fetch(NB_API_BASE + '/files.php?id=' + encodeURIComponent(subId) + '&_t=' + Date.now(), {
+      headers: {},
       signal: controller.signal,
+      credentials: 'same-origin',
+      cache: 'no-store',
     });
     clearTimeout(tid);
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -2253,6 +2761,12 @@ function initDemandes() {
       typeEl.textContent = 'Projet : ' + sub.project_type;
       body.appendChild(typeEl);
     }
+    if (sub.budget || sub.deadline) {
+      const briefEl = document.createElement('div');
+      briefEl.className = 'dem-card-type';
+      briefEl.textContent = [sub.budget && 'Budget : ' + sub.budget, sub.deadline && 'Délai : ' + sub.deadline].filter(Boolean).join(' · ');
+      body.appendChild(briefEl);
+    }
 
     const msgEl = document.createElement('div');
     msgEl.className = 'dem-card-msg';
@@ -2307,8 +2821,8 @@ function initDemandes() {
               try {
                 const res = await fetch(
                   NB_API_BASE + '/download.php?id=' + encodeURIComponent(sub.id) +
-                  '&file=' + encodeURIComponent(f.name),
-                  { headers: { 'X-Api-Key': getApiKey() } }
+                  '&file=' + encodeURIComponent(f.name) + '&_t=' + Date.now(),
+                  { credentials: 'same-origin', cache: 'no-store' }
                 );
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const blob = await res.blob();
@@ -2453,7 +2967,7 @@ function initDemandes() {
   // Export CSV (UTF-8 BOM pour Excel)
   document.getElementById('exportDemandesCSV')?.addEventListener('click', () => {
     const subs    = _allSubs.length ? _allSubs : getLocalSubmissions();
-    const headers = ['id', 'date', 'status', 'name', 'email', 'company', 'project_type', 'message', 'files_count', 'transfer_link'];
+    const headers = ['id', 'date', 'status', 'name', 'email', 'company', 'project_type', 'budget', 'deadline', 'message', 'files_count', 'transfer_link'];
     const rows    = [
       headers.join(';'),
       ...subs.map(s => headers.map(h => {
@@ -2473,34 +2987,122 @@ function initDemandes() {
   loadAndRender();
 }
 
-/* ── INIT ── */
-/* ── CLÉ API : champ de saisie dans le panneau admin ── */
-function initApiKeyField() {
-  const input  = document.getElementById('adminApiKeyInput');
-  const saveBtn = document.getElementById('adminApiKeySave');
-  const status  = document.getElementById('adminApiKeyStatus');
-  if (!input || !saveBtn) return;
+/* ── ESTIMATIONS ── */
 
-  // Pré-remplir si déjà sauvegardée
-  const existing = getApiKey();
-  if (existing) {
-    input.value = existing;
-    if (status) status.textContent = '✓ Clé configurée — uploads vers serveur actifs';
+function initEstimations() {
+  const listEl   = document.getElementById('estimationsList');
+  const emptyEl  = document.getElementById('estimationsEmpty');
+  const srcEl    = document.getElementById('estSource');
+  const refreshBtn = document.getElementById('refreshEstimations');
+  const exportBtn  = document.getElementById('exportEstimationsJSON');
+  let   _est = [];
+
+  const fmtDate = (v) => {
+    const d = new Date(v);
+    return isNaN(d) ? (v || '') :
+      d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }) +
+      ' · ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  };
+
+  function buildEstCard(e) {
+    const card = document.createElement('div');
+    card.className = 'dem-card';
+
+    const head = document.createElement('div');
+    head.className = 'dem-card-head';
+    const info = document.createElement('div');
+    info.className = 'dem-card-info';
+    const name = document.createElement('div');
+    name.className = 'dem-card-name';
+    name.textContent = e.prestation || 'Estimation';
+    const meta = document.createElement('div');
+    meta.className = 'dem-card-meta';
+    meta.textContent = (e.email || '') + (e.phone ? ' · ' + e.phone : '');
+    info.appendChild(name); info.appendChild(meta);
+
+    const right = document.createElement('div');
+    right.className = 'dem-card-right';
+    const date = document.createElement('div');
+    date.className = 'dem-card-date';
+    date.textContent = fmtDate(e.created_at);
+    right.appendChild(date);
+    head.appendChild(info); head.appendChild(right);
+
+    const body = document.createElement('div');
+    body.className = 'dem-card-body';
+    [['Secteur', e.secteur], ['Urgence', e.urgence], ['Complexité', e.complexite],
+     ['Supports', e.supports], ['Existant', e.existant], ['Source', e.source]]
+      .filter(r => r[1])
+      .forEach(([label, val]) => {
+        const el = document.createElement('div');
+        el.className = 'dem-card-type';
+        el.textContent = label + ' : ' + val;
+        body.appendChild(el);
+      });
+    if (Array.isArray(e.options) && e.options.length) {
+      const opt = document.createElement('div');
+      opt.className = 'dem-card-type';
+      opt.textContent = 'Options : ' + e.options
+        .map(o => typeof o === 'string' ? o : (o && o.label ? o.label : ''))
+        .filter(Boolean).join(', ');
+      body.appendChild(opt);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'dem-card-actions';
+    const reply = document.createElement('a');
+    reply.className = 'dem-btn dem-btn--reply';
+    reply.href = 'mailto:' + (e.email || '') + '?subject=' + encodeURIComponent('Votre estimation — Nero Blanka Design');
+    reply.textContent = 'Répondre';
+    actions.appendChild(reply);
+
+    card.appendChild(head); card.appendChild(body); card.appendChild(actions);
+    return card;
   }
 
-  saveBtn.addEventListener('click', () => {
-    const val = input.value.trim();
-    if (!val) {
-      localStorage.removeItem(API_KEY_STORAGE);
-      if (status) status.textContent = 'Clé supprimée — fallback stockage local';
-      showToast('Clé API supprimée');
-      return;
+  function renderEst() {
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    if (!_est.length) { if (emptyEl) emptyEl.style.display = 'flex'; return; }
+    if (emptyEl) emptyEl.style.display = 'none';
+    _est.forEach(e => listEl.appendChild(buildEstCard(e)));
+  }
+
+  async function loadEstimations() {
+    if (srcEl) srcEl.textContent = '…';
+    try {
+      const res = await fetch(NB_API_BASE + '/estimations-data.php?_t=' + Date.now(), {
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      if (!json.success || !Array.isArray(json.data)) throw new Error('Invalid response');
+      _est = json.data;
+      if (srcEl) srcEl.textContent = '● Connecté (' + _est.length + ')';
+    } catch (_) {
+      _est = [];
+      if (srcEl) srcEl.textContent = '○ Indisponible';
     }
-    localStorage.setItem(API_KEY_STORAGE, val);
-    if (status) status.textContent = '✓ Clé enregistrée — les prochains uploads iront sur le serveur';
-    showToast('✓ Clé API enregistrée !');
+    renderEst();
+  }
+
+  refreshBtn?.addEventListener('click', loadEstimations);
+  exportBtn?.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(_est, null, 2)], { type: 'application/json' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = 'neroblanka-estimations-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
   });
+
+  loadEstimations();
 }
+
+/* ── INIT ── */
 
 document.addEventListener('DOMContentLoaded', async () => {
   await loadData();
@@ -2517,22 +3119,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   initImportImages();
   initAddProject();
   initAddTemoignage();
+  initAddFaq();
   initPreview();
   initCharCounters();
   initDemandes();
+  initEstimations();
   initAnalytics();
-  initCvLeads();
-  initApiKeyField();
   updateStatus('saved');
+
+  // ── Auto-sync images base64 → serveur (non-bloquant) ──
+  if (_serverAvailable !== false) {
+    syncImagesToServer().catch(() => {});
+  }
 
   // Afficher l'utilisation du localStorage au démarrage
   updateStorageBar();
 
-  // Si la clé API est déjà configurée, nettoyer immédiatement les base64 en cache
-  if (getApiKey()) {
-    const freed = clearBase64FromStorage();
-    if (freed > 0) { updateStorageBar(); showToast(`✓ ${freed} image(s) base64 supprimées du cache — stockage libéré !`); }
-  }
+  // Nettoyer les images base64 en cache (les chemins serveur sont suffisants)
+  const freed = clearBase64FromStorage();
+  if (freed > 0) { updateStorageBar(); showToast(`✓ ${freed} image(s) base64 supprimées du cache — stockage libéré !`); }
 
   // Bouton libérer le stockage
   const clearBtn = document.getElementById('clearStorageBtn');
@@ -2727,9 +3332,11 @@ function initAnalytics() {
     try {
       const controller = new AbortController();
       const tid = setTimeout(() => controller.abort(), 7000);
-      const res = await fetch(NB_API_BASE + '/analytics-data.php?period=' + encodeURIComponent(period), {
-        headers: { 'X-Api-Key': getApiKey() },
+      const res = await fetch(NB_API_BASE + '/analytics-data.php?period=' + encodeURIComponent(period) + '&_t=' + Date.now(), {
+        headers: {},
         signal: controller.signal,
+        credentials: 'same-origin',
+        cache: 'no-store',
       });
       clearTimeout(tid);
 
@@ -2752,8 +3359,13 @@ function initAnalytics() {
       const noData = json.stats.views === 0;
       if (empty) empty.style.display = noData ? 'flex' : 'none';
 
-    } catch (_) {
-      // API indisponible (dev local, pas de MySQL)
+    } catch (err) {
+      // API indisponible : distinguer 401 (session expirée) de 500 (DB en panne)
+      const msg = String((err && err.message) || '');
+      const isAuth = msg.includes('401');
+      const hint = isAuth
+        ? 'Session expirée — reconnectez-vous via login.html'
+        : 'Base MySQL injoignable — vérifiez DB_HOST/DB_USER/DB_PASS dans .env.php (cPanel > MySQL) et que la table `analytics` existe (schema.sql)';
       ['anlViews','anlSessions','anlDuration','anlMobile'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = '—';
@@ -2762,9 +3374,13 @@ function initAnalytics() {
         const el = document.getElementById(id);
         if (el) el.innerHTML = '<div class="anl-no-data">API indisponible</div>';
       });
-      if (anlSource) anlSource.textContent = 'localStorage uniquement';
+      if (anlSource) anlSource.textContent = 'erreur';
       const empty = document.getElementById('anlEmpty');
-      if (empty) empty.style.display = 'flex';
+      if (empty) {
+        empty.style.display = 'flex';
+        const sub = empty.querySelector('.anl-empty-sub');
+        if (sub) sub.innerHTML = 'Diagnostic : <code>' + hint.replace(/</g, '&lt;') + '</code>';
+      }
     }
   }
 
@@ -2797,80 +3413,125 @@ function initAnalytics() {
   }
 }
 
-/* ══════════════════════════════════════════════════════════
-   LEADS CV — Section 13
-   ══════════════════════════════════════════════════════════ */
-function initCvLeads() {
-  const tableEl  = document.getElementById('cvleadsTable');
-  const tbodyEl  = document.getElementById('cvleadsTbody');
-  const emptyEl  = document.getElementById('cvleadsEmpty');
-  const srcEl    = document.getElementById('cvleadsSource');
-  const badgeEl  = document.getElementById('cvleadsBadge');
-  const exportBtn = document.getElementById('exportCvLeadsCSV');
-  let   leads    = [];
+/* ══════════════════════════════════════════════════════
+   GESTION DU MOT DE PASSE ADMIN
+   Permet de changer le mot de passe depuis l'interface
+   ══════════════════════════════════════════════════════ */
+function initPasswordManager() {
+  const form = document.getElementById('passwordForm');
+  if (!form) return;
 
-  async function loadLeads() {
-    const apiKey = localStorage.getItem('nb_api_key') || '';
-    try {
-      const res  = await fetch('api/cv-leads.php', { headers: { 'X-Api-Key': apiKey } });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.error);
-      leads = data.leads || [];
-      if (srcEl) srcEl.textContent = '● Connecté (MySQL)';
-    } catch (e) {
-      leads = [];
-      if (srcEl) srcEl.textContent = '✗ ' + (e.message || 'Erreur');
-    }
-    render();
-  }
+  const currentPwd = document.getElementById('currentPassword');
+  const newPwd = document.getElementById('newPassword');
+  const confirmPwd = document.getElementById('confirmPassword');
+  const strengthEl = document.getElementById('passwordStrength');
+  const errorEl = document.getElementById('passwordError');
+  const successEl = document.getElementById('passwordSuccess');
+  const submitBtn = document.getElementById('passwordSubmitBtn');
+  const spinner = document.getElementById('passwordSpinner');
 
-  function render() {
-    if (!leads.length) {
-      if (tableEl) tableEl.style.display = 'none';
-      if (emptyEl) emptyEl.style.display = '';
-      if (badgeEl) badgeEl.style.display = 'none';
+  // ── Indicateur de force du mot de passe ─────────────
+  function checkPasswordStrength(pwd) {
+    if (!pwd) {
+      strengthEl.textContent = '';
       return;
     }
-    if (emptyEl) emptyEl.style.display = 'none';
-    if (tableEl) tableEl.style.display = '';
-    if (badgeEl) { badgeEl.textContent = leads.length; badgeEl.style.display = ''; }
 
-    tbodyEl.innerHTML = leads.map((l, i) => `
-      <tr style="border-bottom:1px solid #f5f5f5">
-        <td style="padding:10px 12px;color:#bbb;font-size:11px">${leads.length - i}</td>
-        <td style="padding:10px 12px;font-weight:600">${escHtml(l.email)}</td>
-        <td style="padding:10px 12px;color:#999;font-size:12px">${fmtDate(l.created_at)}</td>
-      </tr>`).join('');
+    let score = 0;
+    if (pwd.length >= 12) score++;
+    if (pwd.length >= 16) score++;
+    if (/[a-z]/.test(pwd) && /[A-Z]/.test(pwd)) score++;
+    if (/\d/.test(pwd)) score++;
+    if (/[^a-zA-Z0-9]/.test(pwd)) score++;
+
+    const levels = [
+      { text: 'Très faible', color: '#888780' },
+      { text: 'Faible', color: '#888780' },
+      { text: 'Moyen', color: '#888780' },
+      { text: 'Fort', color: '#888780' },
+      { text: 'Très fort', color: '#888780' }
+    ];
+
+    const level = levels[Math.min(score, levels.length - 1)];
+    strengthEl.textContent = `Force : ${level.text}`;
+    strengthEl.style.color = level.color;
   }
 
-  function escHtml(s) {
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
+  if (newPwd) newPwd.addEventListener('input', () => checkPasswordStrength(newPwd.value));
 
-  function fmtDate(dt) {
-    if (!dt) return '—';
-    const d = new Date(dt.replace(' ', 'T'));
-    return d.toLocaleDateString('fr-FR', { day:'2-digit', month:'short', year:'numeric' })
-         + ' ' + d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
-  }
-
-  if (exportBtn) {
-    exportBtn.addEventListener('click', () => {
-      if (!leads.length) return;
-      const rows = [['#','Email','Date'], ...leads.map((l,i) => [leads.length-i, l.email, l.created_at])];
-      const csv  = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\r\n');
-      const url  = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
-      const a    = document.createElement('a');
-      a.href     = url;
-      a.download = 'neroblanka-leads-cv-' + new Date().toISOString().slice(0,10) + '.csv';
-      a.click();
-      URL.revokeObjectURL(url);
+  // ── Masquer les messages lors de la saisie ─────────────
+  [currentPwd, newPwd, confirmPwd].forEach(input => {
+    if (input) input.addEventListener('input', () => {
+      errorEl.style.display = 'none';
+      successEl.style.display = 'none';
     });
-  }
+  });
 
-  // Charger au clic sur la section
-  const navItem = document.querySelector('[data-section="cvleads"]');
-  if (navItem) {
-    navItem.addEventListener('click', () => { loadLeads(); });
-  }
+  // ── Soumission du formulaire ─────────────
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Validation côté client
+    if (newPwd.value !== confirmPwd.value) {
+      errorEl.textContent = 'Les mots de passe ne correspondent pas';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    if (newPwd.value.length < 12) {
+      errorEl.textContent = 'Le nouveau mot de passe doit contenir au moins 12 caractères';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    // Désactiver le bouton et afficher le spinner
+    submitBtn.disabled = true;
+    spinner.style.display = 'inline';
+
+    try {
+      // Jeton CSRF obligatoire côté serveur (HMAC de session, TTL 5 min)
+      await _refreshCsrfToken();
+      const response = await fetch('api/change-password.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(_csrfToken ? { 'X-Csrf-Token': _csrfToken } : {})
+        },
+        body: JSON.stringify({
+          current_password: currentPwd.value,
+          new_password: newPwd.value,
+          confirm_password: confirmPwd.value
+        })
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        // Succès
+        successEl.textContent = result.message || 'Mot de passe modifié avec succès';
+        successEl.style.display = 'block';
+        form.reset();
+        strengthEl.textContent = '';
+
+        // Déconnecter après 2 secondes
+        setTimeout(() => {
+          sessionStorage.removeItem('nb_admin_session');
+          window.location.replace('login.html?changed=1');
+        }, 2000);
+      } else {
+        // Erreur
+        errorEl.textContent = result.error || 'Erreur lors du changement de mot de passe';
+        errorEl.style.display = 'block';
+      }
+    } catch (err) {
+      errorEl.textContent = 'Erreur de connexion au serveur';
+      errorEl.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
+      spinner.style.display = 'none';
+    }
+  });
 }
+
+// Initialiser le gestionnaire de mot de passe
+initPasswordManager();

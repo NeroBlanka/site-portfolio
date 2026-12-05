@@ -1,13 +1,23 @@
-# ── API — Protection accès direct ────────────────────────
-Options -Indexes
+# ═══════════════════════════════════════════════════════════
+# API — aucune réponse ne doit être mise en cache
+# Les endpoints admin renvoient des données privées (demandes,
+# pièces jointes, statistiques). Un cache partagé ne doit jamais
+# stocker ni resservir une réponse authentifiée (fuite PII).
+# ═══════════════════════════════════════════════════════════
+<IfModule mod_expires.c>
+    ExpiresActive Off
+</IfModule>
 
-# Bloquer l'accès direct à config.php et rate_limit.php
-<FilesMatch "^(config|rate_limit)\.php$">
-  Require all denied
-</FilesMatch>
-
-# En-têtes de sécurité pour toutes les réponses API
 <IfModule mod_headers.c>
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options        "DENY"
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "Thu, 01 Jan 1970 00:00:00 GMT"
+    Header always set Vary "Cookie, Origin"
+
+    # Exception : sitemap public, cache court autorisé.
+    <Files "sitemap-gen.php">
+        Header always set Cache-Control "public, max-age=3600"
+        Header always unset Pragma
+        Header always unset Expires
+    </Files>
 </IfModule>

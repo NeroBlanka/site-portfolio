@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin · Nero Blanka Design</title>
+<meta name="description" content="Interface d'administration privée de Nero Blanka Design.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/admin.html">
+<link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/admin.html">
 
 <!-- ───────────────────────────────────────
      SÉCURITÉ — En-têtes HTTP via meta (admin)
@@ -12,17 +15,15 @@
      L'iframe preview pointe sur 'self' (index.html même domaine)
 ─────────────────────────────────────── -->
 
-<!-- CSP Admin — 'unsafe-inline' nécessaire car admin.js/cms.js utilisent element.style
-     frame-ancestors ne fonctionne que via HTTP header (ignoré en meta) — voir SECURITY_AUDIT.md
-     Cloudflare analytics autorisé pour l'hébergeur -->
+<!-- CSP Admin — Stricte : aucun service externe autorisé -->
 <meta http-equiv="Content-Security-Policy" content="
-  default-src 'self';
-  script-src  'self' https://static.cloudflareinsights.com;
+  default-src 'none';
+  script-src  'self';
   style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src    'self' https://fonts.gstatic.com;
   img-src     'self' data:;
   frame-src   'self';
-  connect-src 'self' https://cloudflareinsights.com;
+  connect-src 'self';
   object-src  'none';
   base-uri    'self';
   form-action 'self';
@@ -36,10 +37,86 @@
   payment=(),
   usb=()
 ">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/admin.css?v=9">
+<link rel="stylesheet" href="css/admin.css?v=11">
+<style>
+  :root {
+    --nero: #0a0a0a;
+    --blanka: #ffffff;
+    --gris: #888780;
+    --perle: #e8e7e2;
+    --bg-light: #f6f5f3;
+    --border: rgba(10,10,10,0.06);
+    --accent: #888780;
+  }
+  /* ═══ ANIMATIONS NERO BLANKA — canonical, single copy ═══ */
+  @keyframes nb-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes nb-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes nb-scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nb-line-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .nb-reveal {
+    opacity: 0;
+  }
+  .nb-reveal.nb-visible {
+    opacity: 1;
+    animation: nb-fade-up .45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .nb-reveal-1 { animation-delay: .06s; }
+  .nb-reveal-2 { animation-delay: .12s; }
+  .nb-reveal-3 { animation-delay: .18s; }
+  .nb-reveal-4 { animation-delay: .24s; }
+  .nb-card-hover {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+  .nb-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(10, 10, 10, 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nb-reveal { opacity: 1; animation: none; }
+    .nb-card-hover { transition: none; }
+    .nb-card-hover:hover { transform: none; box-shadow: none; }
+  }
+
+/* ── LANGUAGE SWITCHER ── */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7); font-family: var(--font); font-size: 10px;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 20px; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; flex-shrink: 0;
+}
+.lang-switch:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3); }
+.lang-switch .lang-current { color: #fff; }
+.lang-switch.is-en { background: rgba(172,45,0,0.15); border-color: rgba(172,45,0,0.3); }
+.lang-switch.is-en:hover { background: rgba(172,45,0,0.25); }
+.lang-switch.is-en .lang-current { color: #ac2d00; }
+.lang-switch-mobile {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6); font-family: var(--font); font-size: 11px;
+  font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  padding: 10px 16px; border-radius: 4px; cursor: pointer; width: 100%;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; margin-bottom: 8px;
+}
+.lang-switch-mobile:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.lang-switch-mobile .lang-current { color: #fff; font-weight: 800; }
+[data-i18n] { transition: opacity 0.15s ease; }
+</style>
+<link rel="preload" href="fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-variable.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 </head>
 <body>
 <!-- ═══════════════════════════════════════════
@@ -50,20 +127,18 @@
   <!-- En-tête -->
   <div class="sidebar-header">
     <div class="sb-logo">
-      <svg viewBox="0 0 115 92" fill="currentColor">
-        <path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z M82.16,8.23c1.16,0,2.32,0.12,3.44,0.35C86.47,8.75,87.32,9,88.14,9.3c1.54,0.57,2.99,1.36,4.32,2.36c1.3,0.98,2.46,2.14,3.44,3.44c1.54,2.06,2.58,4.36,3.09,6.87c0.19,0.92,0.3,1.85,0.33,2.77l0.02,0.66c0,0.99-0.08,1.97-0.25,2.93c-0.03,0.16-0.06,0.33-0.1,0.5c-0.34,1.67-0.92,3.28-1.74,4.77c-0.28,0.52-0.59,1.01-0.91,1.48c-0.14,0.21-0.29,0.42-0.44,0.62c-0.93,1.24-2.02,2.34-3.23,3.28l-0.05,0.05c-0.06,0.04-0.11,0.09-0.15,0.11c-1.83,1.37-3.87,2.35-6.06,2.9c-0.29,0.07-0.54,0.13-0.8,0.18c-1.12,0.23-2.27,0.35-3.44,0.35H60.96L36.11,8.23H82.16z"/>
-      </svg>
+      <svg viewBox="0 0 115 92" fill="#ffffff" style="width:28px;height:auto;display:block;flex-shrink:0;"><path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z M82.16,8.23c1.16,0,2.32,0.12,3.44,0.35C86.47,8.75,87.32,9,88.14,9.3c1.54,0.57,2.99,1.36,4.32,2.36c1.3,0.98,2.46,2.14,3.44,3.44c1.54,2.06,2.58,4.36,3.09,6.87c0.19,0.92,0.3,1.85,0.33,2.77l0.02,0.66c0,0.99-0.08,1.97-0.25,2.93c-0.03,0.16-0.06,0.33-0.1,0.5c-0.34,1.67-0.92,3.28-1.74,4.77c-0.28,0.52-0.59,1.01-0.91,1.48c-0.14,0.21-0.29,0.42-0.44,0.62c-0.93,1.24-2.02,2.34-3.23,3.28l-0.05,0.05c-0.06,0.04-0.11,0.09-0.15,0.11c-1.83,1.37-3.87,2.35-6.06,2.9c-0.29,0.07-0.54,0.13-0.8,0.18c-1.12,0.23-2.27,0.35-3.44,0.35H60.96L36.11,8.23H82.16z M106.55,58.89c-0.03,0.53-0.06,1-0.12,1.45c-0.14,1.31-0.38,2.64-0.71,3.94c-0.32,1.25-0.73,2.47-1.22,3.65c-0.46,1.12-1.01,2.23-1.62,3.31c-0.67,1.16-1.41,2.25-2.21,3.26c-0.4,0.51-0.79,0.97-1.19,1.42c-0.71,0.79-1.48,1.56-2.3,2.28c-0.49,0.43-1,0.85-1.51,1.24c-0.99,0.76-2.05,1.46-3.14,2.09c-0.94,0.53-1.92,1.01-2.9,1.43c-1.3,0.55-2.66,1.01-4.05,1.36c-1.01,0.25-2.06,0.45-3.12,0.59c-1.2,0.16-2.44,0.24-3.67,0.24h-0.17c-1.66-0.01-3.31-0.17-4.91-0.47c-0.67-0.12-1.36-0.27-2.04-0.45c-2.43-0.64-4.77-1.62-6.95-2.9c-1.48-0.87-2.87-1.87-4.14-2.98L21.29,24.06v32.7H8.24V8.23h17.7L56.75,50.8h25.42c0.41,0,0.79-0.01,1.16-0.03c0.82-0.03,1.65-0.11,2.47-0.23c1.83-0.26,3.62-0.72,5.33-1.37c0.63-0.24,1.27-0.5,1.93-0.82c1.58-0.75,3.08-1.66,4.47-2.72c0.84-0.63,1.65-1.33,2.42-2.09c0.13-0.13,0.25-0.25,0.37-0.37c0.49-0.5,0.97-1.03,1.42-1.57c0.4,0.57,0.78,1.18,1.15,1.82c1.26,2.18,2.21,4.52,2.84,6.95c0.33,1.31,0.57,2.63,0.71,3.95c0.11,1,0.16,2.01,0.16,3.01C106.6,57.85,106.58,58.38,106.55,58.89z"/></svg>
     </div>
     <div class="sb-brand">
       <span class="sb-name">Nero Blanka Design</span>
       <span class="sb-role">Admin Panel · CMS</span>
     </div>
-    <button class="sb-logout" id="sbLogout" title="Se déconnecter" aria-label="Se déconnecter">
+    <button type="button" class="sb-logout" id="sbLogout" title="Se déconnecter" aria-label="Se déconnecter">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
       </svg>
     </button>
-    <button class="sb-collapse" id="sidebarCollapse" title="Réduire">
+    <button type="button" class="sb-collapse" id="sidebarCollapse" title="Réduire">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
   </div>
@@ -109,7 +184,7 @@
         <span class="sb-item-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
         </span>
-        <span class="sb-item-label">Services & Tarifs</span>
+        <span class="sb-item-label">Services &amp; Tarifs</span>
         <span class="sb-item-tag">05</span>
       </a>
 
@@ -129,26 +204,26 @@
         <span class="sb-item-tag">07</span>
       </a>
 
-      <a href="#" class="sb-item" data-section="temoignages" role="button" aria-current="false" aria-label="Section Témoignages (10)">
+      <a href="#" class="sb-item" data-section="temoignages" role="button" aria-current="false" aria-label="Section Témoignages (08)">
         <span class="sb-item-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
         </span>
         <span class="sb-item-label">Témoignages</span>
-        <span class="sb-item-tag">10</span>
+        <span class="sb-item-tag">08</span>
       </a>
       <a href="#" class="sb-item" data-section="photos" role="button" aria-current="false" aria-label="Section Photos et Médias (09)">
         <span class="sb-item-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
         </span>
-        <span class="sb-item-label">Photos & Médias</span>
+        <span class="sb-item-label">Photos &amp; Médias</span>
         <span class="sb-item-tag">09</span>
       </a>
-      <a href="#" class="sb-item" data-section="couleurs" role="button" aria-current="false" aria-label="Section Couleurs et SEO (08)">
+      <a href="#" class="sb-item" data-section="couleurs" role="button" aria-current="false" aria-label="Section Couleurs et SEO (10)">
         <span class="sb-item-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/><circle cx="6.5" cy="11.5" r="1.5"/><circle cx="9.5" cy="7.5" r="1.5"/><circle cx="14.5" cy="7.5" r="1.5"/><circle cx="17.5" cy="11.5" r="1.5"/></svg>
         </span>
-        <span class="sb-item-label">Couleurs & SEO</span>
-        <span class="sb-item-tag">08</span>
+        <span class="sb-item-label">Couleurs &amp; SEO</span>
+        <span class="sb-item-tag">10</span>
       </a>
     </div>
 
@@ -161,26 +236,54 @@
         <span class="sb-item-badge" id="demandesBadge" style="display:none">0</span>
       </a>
 
-      <a href="#" class="sb-item" data-section="analytics" role="button" aria-current="false" aria-label="Analyse du trafic (12)">
+      <a href="#" class="sb-item" data-section="estimations" role="button" aria-current="false" aria-label="Estimations (12)">
         <span class="sb-item-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="15.01"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
         </span>
-        <span class="sb-item-label">Trafic & Analytics</span>
+        <span class="sb-item-label">Estimations</span>
         <span class="sb-item-tag">12</span>
       </a>
 
-      <a href="#" class="sb-item" data-section="cvleads" role="button" aria-current="false" aria-label="Leads CV (13)">
+      <a href="#" class="sb-item" data-section="analytics" role="button" aria-current="false" aria-label="Analyse du trafic (13)">
         <span class="sb-item-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </span>
-        <span class="sb-item-label">Leads CV</span>
+        <span class="sb-item-label">Trafic &amp; Analytics</span>
         <span class="sb-item-tag">13</span>
-        <span class="sb-item-badge" id="cvleadsBadge" style="display:none">0</span>
+      </a>
+
+      <a href="#" class="sb-item" data-section="password" role="button" aria-current="false" aria-label="Sécurité et mot de passe (14)">
+        <span class="sb-item-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </span>
+        <span class="sb-item-label">Sécurité</span>
+        <span class="sb-item-tag">14</span>
+      </a>
+      <a href="#" class="sb-item" data-section="references" role="button" aria-current="false" aria-label="Références clients (15)">
+        <span class="sb-item-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </span>
+        <span class="sb-item-label">Références</span>
+        <span class="sb-item-tag">15</span>
+      </a>
+      <a href="#" class="sb-item" data-section="probleme" role="button" aria-current="false" aria-label="Section Problème (16)">
+        <span class="sb-item-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </span>
+        <span class="sb-item-label">Problème</span>
+        <span class="sb-item-tag">16</span>
+      </a>
+      <a href="#" class="sb-item" data-section="faq" role="button" aria-current="false" aria-label="Questions fréquentes (17)">
+        <span class="sb-item-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <span class="sb-item-label">FAQ</span>
+        <span class="sb-item-tag">17</span>
       </a>
 
     <div class="sb-nav-group sb-nav-actions">
       <div class="sb-group-label">Actions</div>
-      <a href="index.html" target="_blank" class="sb-item sb-item-action">
+      <a href="/" target="_blank" rel="noopener noreferrer" class="sb-item sb-item-action">
         <span class="sb-item-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </span>
@@ -213,21 +316,11 @@
       </label>
       <input type="file" id="importImagesInput" accept=".zip" style="display:none" aria-label="Importer un fichier ZIP d'images">
 
-      <!-- Clé API serveur -->
-      <div class="sb-api-key-block">
-        <div class="sb-api-key-label">Clé API serveur</div>
-        <div class="sb-api-key-row">
-          <input type="password" id="adminApiKeyInput" placeholder="Coller votre clé API ici…" autocomplete="off" spellcheck="false">
-          <button type="button" id="adminApiKeySave">OK</button>
-        </div>
-        <div class="sb-api-key-status" id="adminApiKeyStatus">Non configurée — images stockées localement</div>
-      </div>
-
       <!-- Stockage localStorage -->
       <div class="sb-api-key-block" style="margin-top:12px">
         <div class="sb-api-key-label">Stockage navigateur</div>
         <div style="background:#1a1a1a;border-radius:4px;height:6px;overflow:hidden;margin:6px 0">
-          <div id="storageBar" style="height:100%;width:0%;background:#4c4;transition:width .4s"></div>
+          <div id="storageBar" data-scaled="1" style="height:100%;width:100%;background:#4c4;transform:scaleX(0);transform-origin:left;transition:transform .4s"></div>
         </div>
         <div id="storageBarText" style="font-size:10px;color:#666;margin-bottom:8px">Calcul…</div>
         <button type="button" id="clearStorageBtn" style="width:100%;padding:6px;background:#1a1a1a;border:1px solid #333;border-radius:4px;color:#aaa;font-size:11px;cursor:pointer">
@@ -260,7 +353,7 @@
   <!-- TOPBAR -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="topbar-toggle" id="sidebarToggle" title="Menu">
+      <button type="button" class="topbar-toggle" id="sidebarToggle" title="Menu">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <div class="topbar-breadcrumb">
@@ -276,11 +369,11 @@
       </div>
     </div>
     <div class="topbar-right">
-      <button class="btn-preview-toggle" id="previewToggle" title="Afficher/Masquer la prévisualisation">
+      <button type="button" class="btn-preview-toggle" id="previewToggle" title="Afficher/Masquer la prévisualisation">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         Aperçu
       </button>
-      <button class="btn-save" id="saveBtn">
+      <button type="button" class="btn-save" id="saveBtn">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         Appliquer
       </button>
@@ -313,39 +406,35 @@
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Ligne eyebrow <span class="field-hint">petite ligne au-dessus du titre</span></label>
-                <input type="text" class="field-input" data-key="hero.eyebrow" placeholder="Basé à Suidania, Algérie · Disponible pour projets freelance">
+                <label class="field-label" for="f_hero_eyebrow">Ligne eyebrow <span class="field-hint">petite ligne au-dessus du titre</span></label><input id="f_hero_eyebrow" type="text" class="field-input" data-key="hero.eyebrow" placeholder="Basé à Souidania, Algérie · Disponible pour projets freelance">
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap">
-                <label class="field-label">Titre — Ligne 1 <span class="field-badge white">blanc</span></label>
-                <input type="text" class="field-input" data-key="hero.title1" placeholder="Design qui">
+                <label class="field-label" for="f_hero_title1">Titre — Ligne 1 <span class="field-badge white">blanc</span></label><input id="f_hero_title1" type="text" class="field-input" data-key="hero.title1" placeholder="Design qui">
               </div>
               <div class="field-wrap">
-                <label class="field-label">Titre — Ligne 2 <span class="field-badge">estompé</span></label>
-                <input type="text" class="field-input" data-key="hero.title2" placeholder="marque.">
+                <label class="field-label" for="f_hero_title2">Titre — Ligne 2 <span class="field-badge">estompé</span></label><input id="f_hero_title2" type="text" class="field-input" data-key="hero.title2" placeholder="marque.">
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Sous-titre / Description</label>
-                <textarea class="field-input field-textarea" data-key="hero.subtitle" rows="2" maxlength="400" placeholder="Studio freelance spécialisé en identité visuelle…"></textarea>
+                <label class="field-label" for="f_hero_subtitle">Sous-titre / Description</label><textarea id="f_hero_subtitle" class="field-input field-textarea" data-key="hero.subtitle" rows="2" maxlength="400" placeholder="Studio freelance spécialisé en identité visuelle…"></textarea>
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap">
-                <label class="field-label">Bouton principal (CTA 1)</label>
+                <label class="field-label" for="f_hero_cta1">Bouton principal (CTA 1)</label>
                 <div class="input-with-tag">
                   <span class="itag">→</span>
-                  <input type="text" class="field-input" data-key="hero.cta1" placeholder="Voir les projets">
+                  <input id="f_hero_cta1" type="text" class="field-input" data-key="hero.cta1" placeholder="Voir les projets">
                 </div>
               </div>
               <div class="field-wrap">
-                <label class="field-label">Bouton secondaire (CTA 2)</label>
+                <label class="field-label" for="f_hero_cta2">Bouton secondaire (CTA 2)</label>
                 <div class="input-with-tag">
                   <span class="itag">→</span>
-                  <input type="text" class="field-input" data-key="hero.cta2" placeholder="Prendre contact">
+                  <input id="f_hero_cta2" type="text" class="field-input" data-key="hero.cta2" placeholder="Prendre contact">
                 </div>
               </div>
             </div>
@@ -360,13 +449,13 @@
             <div class="stats-grid">
               <div class="stat-edit-card">
                 <div class="sec-label">Stat 01</div>
-                <input type="text" class="field-input stat-num-input" data-key="hero.stat1num" placeholder="5+">
-                <input type="text" class="field-input" data-key="hero.stat1lbl" placeholder="Années d'exp.">
+                <input type="text" class="field-input stat-num-input" data-key="hero.stat1num" placeholder="15">
+                <input type="text" class="field-input" data-key="hero.stat1lbl" placeholder="Projets publiés">
               </div>
               <div class="stat-edit-card">
                 <div class="sec-label">Stat 02</div>
-                <input type="text" class="field-input stat-num-input" data-key="hero.stat2num" placeholder="60+">
-                <input type="text" class="field-input" data-key="hero.stat2lbl" placeholder="Projets réalisés">
+                <input type="text" class="field-input stat-num-input" data-key="hero.stat2num" placeholder="6+">
+                <input type="text" class="field-input" data-key="hero.stat2lbl" placeholder="Années d'exp.">
               </div>
               <div class="stat-edit-card">
                 <div class="sec-label">Stat 03</div>
@@ -384,16 +473,13 @@
             </div>
             <div class="field-row tri">
               <div class="field-wrap">
-                <label class="field-label">Tag 1</label>
-                <input type="text" class="field-input" data-key="hero.tag1" placeholder="Design graphique · 5 ans">
+                <label class="field-label" for="f_hero_tag1">Tag 1</label><input id="f_hero_tag1" type="text" class="field-input" data-key="hero.tag1" placeholder="Design graphique · 5 ans">
               </div>
               <div class="field-wrap">
-                <label class="field-label">Tag 2</label>
-                <input type="text" class="field-input" data-key="hero.tag2" placeholder="Design 3D · 4 ans">
+                <label class="field-label" for="f_hero_tag2">Tag 2</label><input id="f_hero_tag2" type="text" class="field-input" data-key="hero.tag2" placeholder="Design 3D · 4 ans">
               </div>
               <div class="field-wrap">
-                <label class="field-label">Tag 3</label>
-                <input type="text" class="field-input" data-key="hero.tag3" placeholder="IA générative · 3 ans">
+                <label class="field-label" for="f_hero_tag3">Tag 3</label><input id="f_hero_tag3" type="text" class="field-input" data-key="hero.tag3" placeholder="IA générative · 3 ans">
               </div>
             </div>
           </div>
@@ -421,20 +507,17 @@
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Titre de la section</label>
-                <input type="text" class="field-input" data-key="about.title" placeholder="Nadir Allek — Fondateur du studio">
+                <label class="field-label" for="f_about_title">Titre de la section</label><input id="f_about_title" type="text" class="field-input" data-key="about.title" placeholder="Nadir Allek — Fondateur du studio">
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Paragraphe 1</label>
-                <textarea class="field-input field-textarea" data-key="about.p1" rows="3" placeholder="Studio freelance à la croisée du design classique intemporel…"></textarea>
+                <label class="field-label" for="f_about_p1">Paragraphe 1</label><textarea id="f_about_p1" class="field-input field-textarea" data-key="about.p1" rows="3" placeholder="Studio freelance à la croisée du design classique intemporel…"></textarea>
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Paragraphe 2</label>
-                <textarea class="field-input field-textarea" data-key="about.p2" rows="3" placeholder="Deux mots, deux couleurs, une philosophie entière…"></textarea>
+                <label class="field-label" for="f_about_p2">Paragraphe 2</label><textarea id="f_about_p2" class="field-input field-textarea" data-key="about.p2" rows="3" placeholder="Deux mots, deux couleurs, une philosophie entière…">philosophie entière…"></textarea>
               </div>
             </div>
           </div>
@@ -448,7 +531,7 @@
               <div class="pillar-edit-card">
                 <div class="pec-num">01</div>
                 <div class="pec-fields">
-                  <input type="text" class="field-input" data-key="pillar0.title" placeholder="Contraste comme langage">
+                  <input id="f_pillar0_title" type="text" class="field-input" data-key="pillar0.title" placeholder="Contraste comme langage">
                   <textarea class="field-input field-textarea" data-key="pillar0.text" rows="2" placeholder="Le noir et le blanc sont les deux notes fondamentales…"></textarea>
                 </div>
               </div>
@@ -488,8 +571,7 @@
           <div class="section-block">
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Titre de la section</label>
-                <input type="text" class="field-input" data-key="exp.sectionTitle" placeholder="Trois disciplines, une vision cohérente">
+                <label class="field-label" for="f_exp_sectiontitle">Titre de la section</label><input id="f_exp_sectiontitle" type="text" class="field-input" data-key="exp.sectionTitle" placeholder="Trois disciplines, une vision cohérente">
               </div>
             </div>
           </div>
@@ -502,24 +584,20 @@
               </div>
               <div class="field-row">
                 <div class="field-wrap">
-                  <label class="field-label">Titre</label>
-                  <input type="text" class="field-input" data-key="exp1.title" placeholder="Design Graphique">
+                  <label class="field-label" for="f_exp1_title">Titre</label><input id="f_exp1_title" type="text" class="field-input" data-key="exp1.title" placeholder="Design Graphique">
                 </div>
                 <div class="field-wrap narrow">
-                  <label class="field-label">Années</label>
-                  <input type="number" class="field-input" data-key="exp1.years" placeholder="5" min="0" max="50">
+                  <label class="field-label" for="f_exp1_years">Années</label><input id="f_exp1_years" type="number" class="field-input" data-key="exp1.years" placeholder="5" min="0" max="50">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Description</label>
-                  <textarea class="field-input field-textarea" data-key="exp1.desc" rows="2" placeholder="Identité visuelle, typographie, mise en page…"></textarea>
+                  <label class="field-label" for="f_exp1_desc">Description</label><textarea id="f_exp1_desc" class="field-input field-textarea" data-key="exp1.desc" rows="2" placeholder="Identité visuelle, typographie, mise en page…"></textarea>
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Tags <span class="field-hint">séparés par des virgules</span></label>
-                  <input type="text" class="field-input" data-key="exp1.tags" placeholder="Branding, Logo, Print, Charte">
+                  <label class="field-label" for="f_exp1_tags">Tags <span class="field-hint">séparés par des virgules</span></label><input id="f_exp1_tags" type="text" class="field-input" data-key="exp1.tags" placeholder="Branding, Logo, Print, Charte">
                 </div>
               </div>
             </div>
@@ -531,24 +609,20 @@
               </div>
               <div class="field-row">
                 <div class="field-wrap">
-                  <label class="field-label">Titre</label>
-                  <input type="text" class="field-input" data-key="exp2.title" placeholder="Design 3D">
+                  <label class="field-label" for="f_exp2_title">Titre</label><input id="f_exp2_title" type="text" class="field-input" data-key="exp2.title" placeholder="Design 3D">
                 </div>
                 <div class="field-wrap narrow">
-                  <label class="field-label">Années</label>
-                  <input type="number" class="field-input" data-key="exp2.years" placeholder="4" min="0" max="50">
+                  <label class="field-label" for="f_exp2_years">Années</label><input id="f_exp2_years" type="number" class="field-input" data-key="exp2.years" placeholder="4" min="0" max="50">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Description</label>
-                  <textarea class="field-input field-textarea" data-key="exp2.desc" rows="2" placeholder="Modélisation, rendu, visualisation 3D…"></textarea>
+                  <label class="field-label" for="f_exp2_desc">Description</label><textarea id="f_exp2_desc" class="field-input field-textarea" data-key="exp2.desc" rows="2" placeholder="Modélisation, rendu, visualisation 3D…"></textarea>
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Tags <span class="field-hint">séparés par des virgules</span></label>
-                  <input type="text" class="field-input" data-key="exp2.tags" placeholder="Modélisation, Rendu, Motion">
+                  <label class="field-label" for="f_exp2_tags">Tags <span class="field-hint">séparés par des virgules</span></label><input id="f_exp2_tags" type="text" class="field-input" data-key="exp2.tags" placeholder="Modélisation, Rendu, Motion">
                 </div>
               </div>
             </div>
@@ -560,24 +634,20 @@
               </div>
               <div class="field-row">
                 <div class="field-wrap">
-                  <label class="field-label">Titre</label>
-                  <input type="text" class="field-input" data-key="exp3.title" placeholder="IA Générative">
+                  <label class="field-label" for="f_exp3_title">Titre</label><input id="f_exp3_title" type="text" class="field-input" data-key="exp3.title" placeholder="IA Générative">
                 </div>
                 <div class="field-wrap narrow">
-                  <label class="field-label">Années</label>
-                  <input type="number" class="field-input" data-key="exp3.years" placeholder="3" min="0" max="50">
+                  <label class="field-label" for="f_exp3_years">Années</label><input id="f_exp3_years" type="number" class="field-input" data-key="exp3.years" placeholder="3" min="0" max="50">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Description</label>
-                  <textarea class="field-input field-textarea" data-key="exp3.desc" rows="2" placeholder="Spécialiste en création par IA…"></textarea>
+                  <label class="field-label" for="f_exp3_desc">Description</label><textarea id="f_exp3_desc" class="field-input field-textarea" data-key="exp3.desc" rows="2" placeholder="Spécialiste en création par IA…"></textarea>
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Tags <span class="field-hint">séparés par des virgules</span></label>
-                  <input type="text" class="field-input" data-key="exp3.tags" placeholder="Midjourney, Stable Diffusion, Workflow">
+                  <label class="field-label" for="f_exp3_tags">Tags <span class="field-hint">séparés par des virgules</span></label><input id="f_exp3_tags" type="text" class="field-input" data-key="exp3.tags" placeholder="Midjourney, Stable Diffusion, Workflow">
                 </div>
               </div>
             </div>
@@ -597,7 +667,7 @@
             </div>
           </div>
           <div class="panel-head-right">
-            <button class="btn-add" id="addProject">
+            <button type="button" class="btn-add" id="addProject">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               Ajouter un projet
             </button>
@@ -617,7 +687,7 @@
           <div class="panel-head-left">
             <div class="panel-num">05</div>
             <div>
-              <div class="panel-title">Services & Tarifs</div>
+              <div class="panel-title">Services &amp; Tarifs</div>
               <div class="panel-sub">3 offres · Titre, description, prestations incluses, prix</div>
             </div>
           </div>
@@ -631,14 +701,12 @@
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Titre de la section</label>
-                <input type="text" class="field-input" data-key="services.sectionTitle" placeholder="Nos offres & Tarifs">
+                <label class="field-label" for="f_services_sectiontitle">Titre de la section</label><input id="f_services_sectiontitle" type="text" class="field-input" data-key="services.sectionTitle" placeholder="Nos offres &amp; Tarifs">
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Sous-titre</label>
-                <input type="text" class="field-input" data-key="services.sectionSub" placeholder="Des prestations sur-mesure pour votre marque">
+                <label class="field-label" for="f_services_sectionsub">Sous-titre</label><input id="f_services_sectionsub" type="text" class="field-input" data-key="services.sectionSub" placeholder="Des prestations sur-mesure pour votre marque">
               </div>
             </div>
           </div>
@@ -654,34 +722,28 @@
               </div>
               <div class="field-row">
                 <div class="field-wrap">
-                  <label class="field-label">Domaine / Catégorie</label>
-                  <input type="text" class="field-input" data-key="svc1.domain" placeholder="Design Graphique">
+                  <label class="field-label" for="f_svc1_domain">Domaine / Catégorie</label><input id="f_svc1_domain" type="text" class="field-input" data-key="svc1.domain" placeholder="Design Graphique">
                 </div>
                 <div class="field-wrap">
-                  <label class="field-label">Titre de l'offre</label>
-                  <input type="text" class="field-input" data-key="svc1.title" placeholder="Identité Visuelle">
+                  <label class="field-label" for="f_svc1_title">Titre de l'offre</label><input id="f_svc1_title" type="text" class="field-input" data-key="svc1.title" placeholder="Identité Visuelle">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Description</label>
-                  <textarea class="field-input field-textarea" data-key="svc1.desc" rows="2" placeholder="Conception complète de votre identité de marque…"></textarea>
+                  <label class="field-label" for="f_svc1_desc">Description</label><textarea id="f_svc1_desc" class="field-input field-textarea" data-key="svc1.desc" rows="2" placeholder="Conception complète de votre identité de marque…"></textarea>
                 </div>
               </div>
               <div class="price-row">
                 <div class="field-wrap narrow">
-                  <label class="field-label">Mention</label>
-                  <input type="text" class="field-input" data-key="svc1.priceMention" placeholder="À partir de">
+                  <label class="field-label" for="f_svc1_pricemention">Mention</label><input id="f_svc1_pricemention" type="text" class="field-input" data-key="svc1.priceMention" placeholder="À partir de">
                 </div>
                 <div class="field-wrap">
-                  <label class="field-label">Tarif</label>
-                  <input type="text" class="field-input price-input" data-key="svc1.price" placeholder="80 000 DA">
+                  <label class="field-label" for="f_svc1_price">Tarif</label><input id="f_svc1_price" type="text" class="field-input price-input" data-key="svc1.price" placeholder="110 000 DA">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Prestations incluses <span class="field-hint">une par ligne</span></label>
-                  <textarea class="field-input field-textarea" data-key="svc1.items" rows="5" placeholder="Logotype + variations&#10;Charte graphique complète&#10;Déclinaisons print & digital&#10;Fichiers sources (AI, PDF, PNG)&#10;Guide d'utilisation"></textarea>
+                  <label class="field-label" for="f_svc1_items">Prestations incluses <span class="field-hint">une par ligne</span></label><textarea id="f_svc1_items" class="field-input field-textarea" data-key="svc1.items" rows="5" placeholder="Logotype + variations&#10;Charte graphique complète&#10;Déclinaisons print &amp; digital&#10;Fichiers sources (AI, PDF, PNG)&#10;Guide d'utilisation"></textarea>
                 </div>
               </div>
             </div>
@@ -696,34 +758,28 @@
               </div>
               <div class="field-row">
                 <div class="field-wrap">
-                  <label class="field-label">Domaine / Catégorie</label>
-                  <input type="text" class="field-input" data-key="svc2.domain" placeholder="Pack Complet">
+                  <label class="field-label" for="f_svc2_domain">Domaine / Catégorie</label><input id="f_svc2_domain" type="text" class="field-input" data-key="svc2.domain" placeholder="Pack Complet">
                 </div>
                 <div class="field-wrap">
-                  <label class="field-label">Titre de l'offre</label>
-                  <input type="text" class="field-input" data-key="svc2.title" placeholder="Brand System Complet">
+                  <label class="field-label" for="f_svc2_title">Titre de l'offre</label><input id="f_svc2_title" type="text" class="field-input" data-key="svc2.title" placeholder="Dispositifs System Complet">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Description</label>
-                  <textarea class="field-input field-textarea" data-key="svc2.desc" rows="2" placeholder="L'offre tout-en-un…"></textarea>
+                  <label class="field-label" for="f_svc2_desc">Description</label><textarea id="f_svc2_desc" class="field-input field-textarea" data-key="svc2.desc" rows="2" placeholder="L'offre tout-en-un…"></textarea>
                 </div>
               </div>
               <div class="price-row">
                 <div class="field-wrap narrow">
-                  <label class="field-label">Mention</label>
-                  <input type="text" class="field-input" data-key="svc2.priceMention" placeholder="À partir de">
+                  <label class="field-label" for="f_svc2_pricemention">Mention</label><input id="f_svc2_pricemention" type="text" class="field-input" data-key="svc2.priceMention" placeholder="À partir de">
                 </div>
                 <div class="field-wrap">
-                  <label class="field-label">Tarif</label>
-                  <input type="text" class="field-input price-input" data-key="svc2.price" placeholder="158 000 DA">
+                  <label class="field-label" for="f_svc2_price">Tarif</label><input id="f_svc2_price" type="text" class="field-input price-input" data-key="svc2.price" placeholder="120 000 DA">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Prestations incluses <span class="field-hint">une par ligne</span></label>
-                  <textarea class="field-input field-textarea" data-key="svc2.items" rows="6" placeholder="Identité visuelle complète&#10;Mockups & rendus 3D&#10;Visuels IA personnalisés&#10;Supports print & digital&#10;Templates réseaux sociaux&#10;Suivi 30 jours inclus"></textarea>
+                  <label class="field-label" for="f_svc2_items">Prestations incluses <span class="field-hint">une par ligne</span></label><textarea id="f_svc2_items" class="field-input field-textarea" data-key="svc2.items" rows="6" placeholder="Identité visuelle complète&#10;Mockups &amp; rendus 3D&#10;Visuels IA personnalisés&#10;Supports print &amp; digital&#10;Templates réseaux sociaux&#10;Suivi 30 jours inclus"></textarea>
                 </div>
               </div>
             </div>
@@ -738,34 +794,28 @@
               </div>
               <div class="field-row">
                 <div class="field-wrap">
-                  <label class="field-label">Domaine / Catégorie</label>
-                  <input type="text" class="field-input" data-key="svc3.domain" placeholder="Sur mesure">
+                  <label class="field-label" for="f_svc3_domain">Domaine / Catégorie</label><input id="f_svc3_domain" type="text" class="field-input" data-key="svc3.domain" placeholder="Sur mesure">
                 </div>
                 <div class="field-wrap">
-                  <label class="field-label">Titre de l'offre</label>
-                  <input type="text" class="field-input" data-key="svc3.title" placeholder="Prestation Unitaire">
+                  <label class="field-label" for="f_svc3_title">Titre de l'offre</label><input id="f_svc3_title" type="text" class="field-input" data-key="svc3.title" placeholder="Prestation Unitaire">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Description</label>
-                  <textarea class="field-input field-textarea" data-key="svc3.desc" rows="2" placeholder="Besoin d'une prestation spécifique ?…"></textarea>
+                  <label class="field-label" for="f_svc3_desc">Description</label><textarea id="f_svc3_desc" class="field-input field-textarea" data-key="svc3.desc" rows="2" placeholder="Besoin d'une prestation spécifique ?…"></textarea>
                 </div>
               </div>
               <div class="price-row">
                 <div class="field-wrap narrow">
-                  <label class="field-label">Mention</label>
-                  <input type="text" class="field-input" data-key="svc3.priceMention" placeholder="Sur devis">
+                  <label class="field-label" for="f_svc3_pricemention">Mention</label><input id="f_svc3_pricemention" type="text" class="field-input" data-key="svc3.priceMention" placeholder="Sur devis">
                 </div>
                 <div class="field-wrap">
-                  <label class="field-label">Tarif</label>
-                  <input type="text" class="field-input price-input" data-key="svc3.price" placeholder="Personnalisé">
+                  <label class="field-label" for="f_svc3_price">Tarif</label><input id="f_svc3_price" type="text" class="field-input price-input" data-key="svc3.price" placeholder="Personnalisé">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field-wrap full">
-                  <label class="field-label">Prestations incluses <span class="field-hint">une par ligne</span></label>
-                  <textarea class="field-input field-textarea" data-key="svc3.items" rows="5" placeholder="Design 3D · À partir de 35 000 DA&#10;Création IA · À partir de 25 000 DA&#10;Refonte logo · À partir de 40 000 DA&#10;Social media kit · 18 000 DA&#10;Devis gratuit sous 24h"></textarea>
+                  <label class="field-label" for="f_svc3_items">Prestations incluses <span class="field-hint">une par ligne</span></label><textarea id="f_svc3_items" class="field-input field-textarea" data-key="svc3.items" rows="5" placeholder="Design 3D · À partir de 35 000 DA&#10;Création IA · À partir de 25 000 DA&#10;Refonte logo · À partir de 40 000 DA&#10;Social media kit · 18 000 DA&#10;Devis gratuit sous 24h"></textarea>
                 </div>
               </div>
             </div>
@@ -794,14 +844,12 @@
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Titre de la section</label>
-                <input type="text" class="field-input" data-key="contact.title" placeholder="Démarrons votre projet">
+                <label class="field-label" for="f_contact_title">Titre de la section</label><input id="f_contact_title" type="text" class="field-input" data-key="contact.title" placeholder="Démarrons votre projet">
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Texte d'introduction</label>
-                <textarea class="field-input field-textarea" data-key="contact.intro" rows="2" placeholder="Envoyez-moi votre brief ou vos questions…"></textarea>
+                <label class="field-label" for="f_contact_intro">Texte d'introduction</label><textarea id="f_contact_intro" class="field-input field-textarea" data-key="contact.intro" rows="2" placeholder="Envoyez-moi votre brief ou vos questions…">ef ou vos questions…"></textarea>
               </div>
             </div>
           </div>
@@ -818,7 +866,7 @@
                 </div>
                 <div class="cic-content">
                   <div class="cic-label">Email</div>
-                  <input type="email" class="field-input" data-key="contact.email" placeholder="contact@neroblanka.com">
+                  <input id="f_contact_email" type="email" class="field-input" data-key="contact.email" placeholder="contact@neroblanka.com">
                 </div>
               </div>
               <div class="contact-info-card">
@@ -836,7 +884,7 @@
                 </div>
                 <div class="cic-content">
                   <div class="cic-label">Téléphone</div>
-                  <input type="tel" class="field-input" data-key="contact.phone" placeholder="+213 00 000 000">
+                  <input type="tel" class="field-input" data-key="contact.phone" placeholder="+213 560 159 836">
                 </div>
               </div>
               <div class="contact-info-card">
@@ -845,7 +893,7 @@
                 </div>
                 <div class="cic-content">
                   <div class="cic-label">Localisation</div>
-                  <input type="text" class="field-input" data-key="contact.location" placeholder="Suidania, Algérie · Remote disponible">
+                  <input type="text" class="field-input" data-key="contact.location" placeholder="Souidania, Algérie · Remote disponible">
                 </div>
               </div>
             </div>
@@ -858,12 +906,10 @@
             </div>
             <div class="field-row">
               <div class="field-wrap">
-                <label class="field-label">Disponibilité</label>
-                <input type="text" class="field-input" data-key="contact.availability" placeholder="Projets freelance · Mars 2026">
+                <label class="field-label" for="f_contact_availability">Disponibilité</label><input id="f_contact_availability" type="text" class="field-input" data-key="contact.availability" placeholder="Projets freelance · Mars 2026">
               </div>
               <div class="field-wrap">
-                <label class="field-label">Délais</label>
-                <input type="text" class="field-input" data-key="contact.delays" placeholder="15 jours ouvrés · Projets sur mesure">
+                <label class="field-label" for="f_contact_delays">Délais</label><input id="f_contact_delays" type="text" class="field-input" data-key="contact.delays" placeholder="Jours ouvrables · Planning sur devis">
               </div>
             </div>
           </div>
@@ -886,49 +932,43 @@
           <div class="section-block">
             <div class="field-row">
               <div class="field-wrap">
-                <label class="field-label">Nom du studio <span class="field-badge white">gras</span></label>
-                <input type="text" class="field-input" data-key="footer.brand" placeholder="Nero Blanka">
+                <label class="field-label" for="f_footer_brand">Nom du studio <span class="field-badge white">gras</span></label><input id="f_footer_brand" type="text" class="field-input" data-key="footer.brand" placeholder="Nero Blanka">
               </div>
               <div class="field-wrap">
-                <label class="field-label">Suffixe <span class="field-badge">estompé</span></label>
-                <input type="text" class="field-input" data-key="footer.brandSuffix" placeholder="Design">
+                <label class="field-label" for="f_footer_brandsuffix">Suffixe <span class="field-badge">estompé</span></label><input id="f_footer_brandsuffix" type="text" class="field-input" data-key="footer.brandSuffix" placeholder="Design">
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Sous-titre</label>
-                <input type="text" class="field-input" data-key="footer.sub" placeholder="Studio freelance · Nadir Allek">
+                <label class="field-label" for="f_footer_sub">Sous-titre</label><input id="f_footer_sub" type="text" class="field-input" data-key="footer.sub" placeholder="Retail &amp; Brand Experience Design Studio · Nadir Allek">
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Texte copyright</label>
-                <input type="text" class="field-input" data-key="footer.copy" placeholder="© 2026 Nero Blanka Design · Nadir Allek · Tous droits réservés">
+                <label class="field-label" for="f_footer_copy">Texte copyright</label><input id="f_footer_copy" type="text" class="field-input" data-key="footer.copy" placeholder="© 2026 Nero Blanka Design · Nadir Allek · Tous droits réservés">
               </div>
             </div>
             <div class="field-row">
               <div class="field-wrap full">
-                <label class="field-label">Ligne expertise</label>
-                <input type="text" class="field-input" data-key="footer.expertise" placeholder="Design graphique · 3D · IA générative">
+                <label class="field-label" for="f_footer_expertise">Ligne expertise</label><input id="f_footer_expertise" type="text" class="field-input" data-key="footer.expertise" placeholder="Design graphique · 3D · IA générative">
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ══════════════════ 08 · COULEURS & SEO ══════════════════ -->
-      <!-- ══════════════════ 10 · TÉMOIGNAGES ══════════════════ -->
+      <!-- ══════════════════ 08 · TÉMOIGNAGES ══════════════════ -->
       <div class="panel" id="panel-temoignages">
         <div class="panel-head">
           <div class="panel-head-left">
-            <div class="panel-num">10</div>
+            <div class="panel-num">08</div>
             <div>
               <div class="panel-title">Témoignages</div>
               <div class="panel-sub">Avis clients · Activer, modifier, supprimer</div>
             </div>
           </div>
           <div class="panel-head-right">
-            <button class="btn-add" id="addTemoignage">
+            <button type="button" class="btn-add" id="addTemoignage">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               Ajouter un avis
             </button>
@@ -942,12 +982,95 @@
         </div>
       </div>
 
+      <!-- ══════════════════ 09 · PHOTOS &amp; MÉDIAS ══════════════════ -->
+      <div class="panel" id="panel-photos">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-num">09</div>
+            <div>
+              <div class="panel-title">Photos &amp; Médias</div>
+              <div class="panel-sub">Photo Hero · Photo À propos · Textes des overlays</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+
+          <!-- Photo Hero -->
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">◆</span>
+              <span class="sblock-title">Photo Hero</span>
+              <span class="sblock-hint">Visible dans la section d'accueil</span>
+            </div>
+            <div class="photo-upload-card" id="heroPhotoCard">
+              <div class="puc-preview">
+                <img decoding="async" loading="lazy" width="800" height="600" id="heroPhotoPreview" src="images/nadir-allek.jpg" alt="Aperçu Hero">
+                <div class="puc-overlay">
+                  <label for="heroPhotoInput" class="puc-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Changer la photo
+                  </label>
+                  <button type="button" class="puc-reset" id="heroPhotoReset">Réinitialiser</button>
+                </div>
+              </div>
+              <input type="file" id="heroPhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none">
+              <div class="puc-info">JPG · PNG · WEBP · Max 8 Mo · Redimensionné auto à 900px</div>
+            </div>
+            <div class="field-row" style="margin-top:16px">
+              <div class="field-wrap">
+                <label class="field-label" for="f_hero_photo_name">Nom affiché sur la photo</label><input id="f_hero_photo_name" type="text" class="field-input" data-key="hero.photo.name" placeholder="Nadir Allek">
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="f_hero_photo_role">Rôle affiché sur la photo</label><input id="f_hero_photo_role" type="text" class="field-input" data-key="hero.photo.role" placeholder="Fondateur · Nero Blanka Design">
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo About -->
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">◈</span>
+              <span class="sblock-title">Photo À propos</span>
+              <span class="sblock-hint">Section "Qui suis-je"</span>
+            </div>
+            <div class="photo-upload-card" id="aboutPhotoCard">
+              <div class="puc-preview">
+                <img decoding="async" loading="lazy" width="800" height="600" id="aboutPhotoPreview" src="images/nadir-allek.jpg" alt="Aperçu About">
+                <div class="puc-overlay">
+                  <label for="aboutPhotoInput" class="puc-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Changer la photo
+                  </label>
+                  <button type="button" class="puc-reset" id="aboutPhotoReset">Réinitialiser</button>
+                </div>
+              </div>
+              <input type="file" id="aboutPhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none">
+              <div class="puc-info">JPG · PNG · WEBP · Max 8 Mo · Redimensionné auto à 900px</div>
+            </div>
+            <div class="field-row" style="margin-top:16px">
+              <div class="field-wrap">
+                <label class="field-label" for="f_about_photo_year">Année</label><input id="f_about_photo_year" type="text" class="field-input" data-key="about.photo.year" placeholder="2024">
+              </div>
+              <div class="field-wrap">
+                <label class="field-label" for="f_about_photo_caption">Légende</label><input id="f_about_photo_caption" type="text" class="field-input" data-key="about.photo.caption" placeholder="Nadir Allek · Fondateur">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_about_photo_tag">Tag photo</label><input id="f_about_photo_tag" type="text" class="field-input" data-key="about.photo.tag" placeholder="Design · 3D · IA">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
       <div class="panel" id="panel-couleurs">
         <div class="panel-head">
           <div class="panel-head-left">
-            <div class="panel-num">08</div>
+            <div class="panel-num">10</div>
             <div>
-              <div class="panel-title">Couleurs & SEO</div>
+              <div class="panel-title">Couleurs &amp; SEO</div>
               <div class="panel-sub">Palette CSS · Méta-données · Aperçu logo</div>
             </div>
           </div>
@@ -961,19 +1084,16 @@
             </div>
             <div class="field-row">
               <div class="field-wrap" style="flex:0 0 160px">
-                <label class="field-label">Statut</label>
-                <select class="field-input" data-key="dispo.status">
+                <label class="field-label" for="f_dispo_status">Statut</label><select id="f_dispo_status" class="field-input" data-key="dispo.status">
                   <option value="available">🟢 Disponible</option>
                   <option value="full">🔴 Complet</option>
                 </select>
               </div>
               <div class="field-wrap" style="flex:1">
-                <label class="field-label">Mois affiché <span class="field-hint">ex: Avril 2026</span></label>
-                <input type="text" class="field-input" data-key="dispo.month" placeholder="Avril 2026" maxlength="20">
+                <label class="field-label" for="f_dispo_month">Mois affiché <span class="field-hint">ex: Avril 2026</span></label><input id="f_dispo_month" type="text" class="field-input" data-key="dispo.month" placeholder="Avril 2026" maxlength="20">
               </div>
               <div class="field-wrap" style="flex:0 0 140px">
-                <label class="field-label">Créneaux restants</label>
-                <input type="number" class="field-input" data-key="dispo.slots" placeholder="2" min="0" max="99">
+                <label class="field-label" for="f_dispo_slots">Créneaux restants</label><input id="f_dispo_slots" type="number" class="field-input" data-key="dispo.slots" placeholder="2" min="0" max="99">
               </div>
             </div>
             <div class="field-row">
@@ -986,8 +1106,27 @@
 
           <div class="section-block">
             <div class="section-block-head">
+              <span class="sblock-icon">📅</span>
+              <span class="sblock-title">Rendez-vous Cal.com</span>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_cal_brief">Lien Brief Projet · 45 min <span class="field-hint">slug après cal.eu/ — ex: neroblanka/brief-...</span></label>
+                <input id="f_cal_brief" type="text" class="field-input" data-key="cal.brief" placeholder="neroblanka/brief-projet-identite-visuelle-3d-ia-neroblanka" maxlength="120">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_cal_decouverte">Lien Appel Découverte · 20 min <span class="field-hint">slug après cal.eu/ — ex: neroblanka/appel-...</span></label>
+                <input id="f_cal_decouverte" type="text" class="field-input" data-key="cal.decouverte" placeholder="neroblanka/appel-decouverte-gratuit-neroblanka" maxlength="120">
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-block-head">
               <span class="sblock-icon">◈</span>
-              <span class="sblock-title">SEO & Méta-données</span>
+              <span class="sblock-title">SEO &amp; Méta-données</span>
             </div>
             <div class="field-row">
               <div class="field-wrap full">
@@ -1068,7 +1207,7 @@
               <div class="pb-swatch" style="background:#888780;"><span>#888780</span></div>
               <div class="pb-swatch" style="background:#c8c7c0; color:#0a0a0a;"><span>#C8C7C0</span></div>
               <div class="pb-swatch" style="background:#e8e7e2; color:#0a0a0a;"><span>#E8E7E2</span></div>
-              <div class="pb-swatch" style="background:#f5f5f3; color:#0a0a0a;"><span>#F5F5F3</span></div>
+              <div class="pb-swatch" style="background:#f6f5f3; color:#0a0a0a;"><span>#F5F5F3</span></div>
               <div class="pb-swatch" style="background:#ffffff; color:#0a0a0a; border:1px solid #e8e7e2;"><span>Blanka</span></div>
             </div>
           </div>
@@ -1080,104 +1219,12 @@
             </div>
             <div class="logo-preview-row">
               <div class="lpr-dark">
-                <svg viewBox="0 0 115 92" width="72" fill="white">
-                  <path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z M82.16,8.23c1.16,0,2.32,0.12,3.44,0.35C86.47,8.75,87.32,9,88.14,9.3c1.54,0.57,2.99,1.36,4.32,2.36c1.3,0.98,2.46,2.14,3.44,3.44c1.54,2.06,2.58,4.36,3.09,6.87c0.19,0.92,0.3,1.85,0.33,2.77l0.02,0.66c0,0.99-0.08,1.97-0.25,2.93c-0.03,0.16-0.06,0.33-0.1,0.5c-0.34,1.67-0.92,3.28-1.74,4.77c-0.28,0.52-0.59,1.01-0.91,1.48c-0.14,0.21-0.29,0.42-0.44,0.62c-0.93,1.24-2.02,2.34-3.23,3.28l-0.05,0.05c-0.06,0.04-0.11,0.09-0.15,0.11c-1.83,1.37-3.87,2.35-6.06,2.9c-0.29,0.07-0.54,0.13-0.8,0.18c-1.12,0.23-2.27,0.35-3.44,0.35H60.96L36.11,8.23H82.16z"/>
-                </svg>
+                
                 <span>Sur fond sombre</span>
               </div>
               <div class="lpr-light">
-                <svg viewBox="0 0 115 92" width="72" fill="#0a0a0a">
-                  <path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z M82.16,8.23c1.16,0,2.32,0.12,3.44,0.35C86.47,8.75,87.32,9,88.14,9.3c1.54,0.57,2.99,1.36,4.32,2.36c1.3,0.98,2.46,2.14,3.44,3.44c1.54,2.06,2.58,4.36,3.09,6.87c0.19,0.92,0.3,1.85,0.33,2.77l0.02,0.66c0,0.99-0.08,1.97-0.25,2.93c-0.03,0.16-0.06,0.33-0.1,0.5c-0.34,1.67-0.92,3.28-1.74,4.77c-0.28,0.52-0.59,1.01-0.91,1.48c-0.14,0.21-0.29,0.42-0.44,0.62c-0.93,1.24-2.02,2.34-3.23,3.28l-0.05,0.05c-0.06,0.04-0.11,0.09-0.15,0.11c-1.83,1.37-3.87,2.35-6.06,2.9c-0.29,0.07-0.54,0.13-0.8,0.18c-1.12,0.23-2.27,0.35-3.44,0.35H60.96L36.11,8.23H82.16z"/>
-                </svg>
+                
                 <span>Sur fond clair</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- ══════════════════ 09 · PHOTOS & MÉDIAS ══════════════════ -->
-      <div class="panel" id="panel-photos">
-        <div class="panel-head">
-          <div class="panel-head-left">
-            <div class="panel-num">09</div>
-            <div>
-              <div class="panel-title">Photos & Médias</div>
-              <div class="panel-sub">Photo Hero · Photo À propos · Textes des overlays</div>
-            </div>
-          </div>
-        </div>
-        <div class="panel-body">
-
-          <!-- Photo Hero -->
-          <div class="section-block">
-            <div class="section-block-head">
-              <span class="sblock-icon">◆</span>
-              <span class="sblock-title">Photo Hero</span>
-              <span class="sblock-hint">Visible dans la section d'accueil</span>
-            </div>
-            <div class="photo-upload-card" id="heroPhotoCard">
-              <div class="puc-preview">
-                <img id="heroPhotoPreview" src="images/nadir-allek.jpg" alt="Aperçu Hero">
-                <div class="puc-overlay">
-                  <label for="heroPhotoInput" class="puc-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    Changer la photo
-                  </label>
-                  <button type="button" class="puc-reset" id="heroPhotoReset">Réinitialiser</button>
-                </div>
-              </div>
-              <input type="file" id="heroPhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none">
-              <div class="puc-info">JPG · PNG · WEBP · Max 8 Mo · Redimensionné auto à 900px</div>
-            </div>
-            <div class="field-row" style="margin-top:16px">
-              <div class="field-wrap">
-                <label class="field-label">Nom affiché sur la photo</label>
-                <input type="text" class="field-input" data-key="hero.photo.name" placeholder="Nadir Allek">
-              </div>
-              <div class="field-wrap">
-                <label class="field-label">Rôle affiché sur la photo</label>
-                <input type="text" class="field-input" data-key="hero.photo.role" placeholder="Fondateur · Nero Blanka Design">
-              </div>
-            </div>
-          </div>
-
-          <!-- Photo About -->
-          <div class="section-block">
-            <div class="section-block-head">
-              <span class="sblock-icon">◈</span>
-              <span class="sblock-title">Photo À propos</span>
-              <span class="sblock-hint">Section "Qui suis-je"</span>
-            </div>
-            <div class="photo-upload-card" id="aboutPhotoCard">
-              <div class="puc-preview">
-                <img id="aboutPhotoPreview" src="images/nadir-allek.jpg" alt="Aperçu About">
-                <div class="puc-overlay">
-                  <label for="aboutPhotoInput" class="puc-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    Changer la photo
-                  </label>
-                  <button type="button" class="puc-reset" id="aboutPhotoReset">Réinitialiser</button>
-                </div>
-              </div>
-              <input type="file" id="aboutPhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none">
-              <div class="puc-info">JPG · PNG · WEBP · Max 8 Mo · Redimensionné auto à 900px</div>
-            </div>
-            <div class="field-row" style="margin-top:16px">
-              <div class="field-wrap">
-                <label class="field-label">Année</label>
-                <input type="text" class="field-input" data-key="about.photo.year" placeholder="2024">
-              </div>
-              <div class="field-wrap">
-                <label class="field-label">Légende</label>
-                <input type="text" class="field-input" data-key="about.photo.caption" placeholder="Nadir Allek · Fondateur">
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field-wrap full">
-                <label class="field-label">Tag photo</label>
-                <input type="text" class="field-input" data-key="about.photo.tag" placeholder="Design · 3D · IA">
               </div>
             </div>
           </div>
@@ -1196,11 +1243,11 @@
             </div>
           </div>
           <div class="panel-head-right">
-            <button class="dem-export-btn" id="exportDemandesJSON">
+            <button type="button" class="dem-export-btn" id="exportDemandesJSON">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               JSON
             </button>
-            <button class="dem-export-btn" id="exportDemandesCSV">
+            <button type="button" class="dem-export-btn" id="exportDemandesCSV">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               CSV
             </button>
@@ -1209,11 +1256,11 @@
         <div class="panel-body">
           <div class="dem-toolbar">
             <div class="dem-filters">
-              <button class="dem-filter active" data-filter="all">Toutes</button>
-              <button class="dem-filter" data-filter="nouveau">Nouvelles</button>
-              <button class="dem-filter" data-filter="lu">Lues</button>
-              <button class="dem-filter" data-filter="traite">Traitées</button>
-              <button class="dem-filter" data-filter="archive">Archivées</button>
+              <button type="button" class="dem-filter active" data-filter="all">Toutes</button>
+              <button type="button" class="dem-filter" data-filter="nouveau">Nouvelles</button>
+              <button type="button" class="dem-filter" data-filter="lu">Lues</button>
+              <button type="button" class="dem-filter" data-filter="traite">Traitées</button>
+              <button type="button" class="dem-filter" data-filter="archive">Archivées</button>
             </div>
           </div>
 
@@ -1227,22 +1274,53 @@
         </div>
       </div>
 
-      <!-- ══════════════════ 12 · TRAFIC & ANALYTICS ══════════════════ -->
-      <div class="panel" id="panel-analytics">
+      <!-- ══════════════════ 13 · TRAFIC &amp; ANALYTICS ══════════════════ -->
+      <!-- ══════════════════ 12 · ESTIMATIONS ══════════════════ -->
+      <div class="panel" id="panel-estimations">
         <div class="panel-head">
           <div class="panel-head-left">
             <div class="panel-num">12</div>
             <div>
-              <div class="panel-title">Trafic & Analytics</div>
+              <div class="panel-title">Estimations</div>
+              <div class="panel-sub">Estimations envoyées via le calculateur · <span id="estSource" style="opacity:0.5">…</span></div>
+            </div>
+          </div>
+          <div class="panel-head-right">
+            <button type="button" class="dem-export-btn" id="refreshEstimations" title="Recharger la liste">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              Actualiser
+            </button>
+            <button type="button" class="dem-export-btn" id="exportEstimationsJSON">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              JSON
+            </button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="dem-list" id="estimationsList"></div>
+          <div class="dem-empty" id="estimationsEmpty">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="15.01"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+            <p>Aucune estimation pour le moment</p>
+            <p class="dem-empty-sub">Les estimations envoyées via le calculateur apparaîtront ici automatiquement.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-analytics">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-num">13</div>
+            <div>
+              <div class="panel-title">Trafic &amp; Analytics</div>
               <div class="panel-sub">Visiteurs, sources, pages vues · <span id="anlSource" style="opacity:0.5">…</span></div>
             </div>
           </div>
           <div class="panel-head-right">
             <div class="anl-period-btns">
-              <button class="anl-period-btn active" data-period="today">Auj.</button>
-              <button class="anl-period-btn" data-period="7d">7 j</button>
-              <button class="anl-period-btn" data-period="30d">30 j</button>
-              <button class="anl-period-btn" data-period="all">Tout</button>
+              <button type="button" class="anl-period-btn active" data-period="today">Auj.</button>
+              <button type="button" class="anl-period-btn" data-period="7d">7 j</button>
+              <button type="button" class="anl-period-btn" data-period="30d">30 j</button>
+              <button type="button" class="anl-period-btn" data-period="all">Tout</button>
             </div>
           </div>
         </div>
@@ -1315,42 +1393,234 @@
         </div>
       </div>
 
-      <!-- ══════════════════ 13 · LEADS CV ══════════════════ -->
-      <div class="panel" id="panel-cvleads">
+      <!-- ══════════════════ 14 · SÉCURITÉ &amp; MOT DE PASSE ══════════════════ -->
+      <div class="panel" id="panel-password">
         <div class="panel-head">
           <div class="panel-head-left">
-            <div class="panel-num">13</div>
+            <div class="panel-num">14</div>
             <div>
-              <div class="panel-title">Leads CV</div>
-              <div class="panel-sub">Emails collectés via le téléchargement du CV · <span id="cvleadsSource" style="opacity:0.5">…</span></div>
+              <div class="panel-title">Sécurité</div>
+              <div class="panel-sub">Changer le mot de passe admin</div>
             </div>
-          </div>
-          <div class="panel-head-right">
-            <button class="dem-export-btn" id="exportCvLeadsCSV">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              CSV
-            </button>
           </div>
         </div>
         <div class="panel-body">
-          <table class="cvl-table" id="cvleadsTable" style="width:100%;border-collapse:collapse;font-size:13px;display:none">
-            <thead>
-              <tr style="border-bottom:2px solid #f0f0f0;text-align:left">
-                <th style="padding:10px 12px;font-weight:700;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#999">#</th>
-                <th style="padding:10px 12px;font-weight:700;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#999">Email</th>
-                <th style="padding:10px 12px;font-weight:700;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#999">Date</th>
-              </tr>
-            </thead>
-            <tbody id="cvleadsTbody"></tbody>
-          </table>
-          <div class="dem-empty" id="cvleadsEmpty">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-            <p>Aucun lead pour le moment</p>
-            <p class="dem-empty-sub">Les emails saisis lors du téléchargement du CV apparaîtront ici.</p>
+
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">🔒</span>
+              <span class="sblock-title">Changer le mot de passe</span>
+              <span class="sblock-hint">Modifiez le mot de passe utilisé pour accéder à ce panneau</span>
+            </div>
+
+            <form id="passwordForm" autocomplete="off" style="max-width:480px;">
+              <div class="field-row">
+                <div class="field-wrap full">
+                  <label class="field-label" for="currentPassword">Mot de passe actuel</label>
+                  <input type="password" class="field-input" id="currentPassword" autocomplete="current-password" required placeholder="Mot de passe actuel">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-wrap full">
+                  <label class="field-label" for="newPassword">Nouveau mot de passe <span class="field-hint">12 caractères minimum</span></label>
+                  <input type="password" class="field-input" id="newPassword" autocomplete="new-password" required minlength="12" placeholder="Nouveau mot de passe">
+                  <div id="passwordStrength" role="status" style="margin-top:6px;font-size:11px;color:rgba(255,255,255,0.7);"></div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-wrap full">
+                  <label class="field-label" for="confirmPassword">Confirmer le nouveau mot de passe</label>
+                  <input type="password" class="field-input" id="confirmPassword" autocomplete="new-password" required minlength="12" placeholder="Confirmez le mot de passe">
+                </div>
+              </div>
+
+              <div id="passwordError" style="display:none;margin-top:12px;padding:10px 14px;background:rgba(136,135,128,0.1);border:1px solid rgba(136,135,128,0.3);border-radius:6px;color:#0a0a0a;font-size:13px;"></div>
+              <div id="passwordSuccess" style="display:none;margin-top:12px;padding:10px 14px;background:rgba(72,187,120,0.1);border:1px solid rgba(72,187,120,0.3);border-radius:6px;color:#888780;font-size:13px;"></div>
+
+              <div style="margin-top:20px;display:flex;gap:12px;align-items:center;">
+                <button type="submit" class="btn-save" id="passwordSubmitBtn" style="padding:10px 24px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  Changer le mot de passe
+                </button>
+                <span id="passwordSpinner" style="display:none;font-size:12px;color:rgba(255,255,255,0.7);">Modification en cours…</span>
+              </div>
+            </form>
+          </div>
+
+          <div class="section-block" style="margin-top:24px;">
+            <div class="section-block-head">
+              <span class="sblock-icon">ℹ️</span>
+              <span class="sblock-title">Recommandations</span>
+            </div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;max-width:480px;">
+              <p style="margin-bottom:8px;">• Utilisez au moins <strong style="color:#ccc;">12 caractères</strong> avec des lettres, chiffres et symboles</p>
+              <p style="margin-bottom:8px;">• Évitez les informations personnelles (nom, date de naissance…)</p>
+              <p style="margin-bottom:8px;">• Après modification, vous devrez <strong style="color:#ccc;">vous reconnecter</strong></p>
+              <p>• Le mot de passe est stocké de manière sécurisée (bcrypt)</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ═══ PANEL 14: RÉFÉRENCES ═══ -->
+      <div class="panel" id="panel-references">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-num">15</div>
+            <div>
+              <div class="panel-title">Références</div>
+              <div class="panel-sub">Marques qui ont fait confiance au studio</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">🏆</span>
+              <span class="sblock-title">Liste des marques</span>
+              <span class="sblock-hint">Séparez les noms par des virgules</span>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_references_title">Titre de la section</label><input id="f_references_title" type="text" class="field-input" data-key="references.title" placeholder="Des marques nous ont déjà confié leur image">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_references_brands">Marques (séparées par des virgules)</label><input id="f_references_brands" type="text" class="field-input" data-key="references.brands" placeholder="Expensimed, Tayal, SATPA, Lesieur, Douchekom, Schwarzkopf, Afia, Président">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_references_subtitle">Sous-titre</label><input id="f_references_subtitle" type="text" class="field-input" data-key="references.subtitle" placeholder="+60 marques accompagnées depuis 2020 · secteurs startup, PME et industrie">
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- ═══ PANEL 15: PROBLÈME ═══ -->
+      <div class="panel" id="panel-probleme">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-num">16</div>
+            <div>
+              <div class="panel-title">Problème</div>
+              <div class="panel-sub">Section « Le problème » — Accroche, comparaison avant/après</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">⚠️</span>
+              <span class="sblock-title">Texte principal</span>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_probleme_label">Label</label><input id="f_probleme_label" type="text" class="field-input" data-key="probleme.label" placeholder="LE PROBLÈME">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_probleme_title">Titre</label><input id="f_probleme_title" type="text" class="field-input" data-key="probleme.title" placeholder="Votre logo tout seul ne fait pas une marque.">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_probleme_desc">Description</label><textarea id="f_probleme_desc" class="field-input field-textarea" data-key="probleme.desc" rows="3" maxlength="500" placeholder="Un logo sans système, sans stratégie, sans cohérence…"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">❌</span>
+              <span class="sblock-title">Sans stratégie</span>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_probleme_before_title">Titre</label><input id="f_probleme_before_title" type="text" class="field-input" data-key="probleme.before.title" placeholder="SANS STRATÉGIE">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_probleme_before_desc">Description</label><textarea id="f_probleme_before_desc" class="field-input field-textarea" data-key="probleme.before.desc" rows="2" maxlength="300" placeholder="Un logo que personne ne reconnaît…"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">✅</span>
+              <span class="sblock-title">Avec Nero Blanka</span>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_probleme_after_title">Titre</label><input id="f_probleme_after_title" type="text" class="field-input" data-key="probleme.after.title" placeholder="AVEC NERO BLANKA">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_probleme_after_desc">Description</label><textarea id="f_probleme_after_desc" class="field-input field-textarea" data-key="probleme.after.desc" rows="2" maxlength="300" placeholder="Une identité cohérente, reconnue instantanément…"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">🔗</span>
+              <span class="sblock-title">Bouton CTA</span>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_probleme_cta">Texte du bouton</label><input id="f_probleme_cta" type="text" class="field-input" data-key="probleme.cta" placeholder="Construire mon identité →">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL 16: FAQ ═══ -->
+      <div class="panel" id="panel-faq">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-num">17</div>
+            <div>
+              <div class="panel-title">FAQ</div>
+              <div class="panel-sub">Questions fréquentes</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">❓</span>
+              <span class="sblock-title">En-tête</span>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_faq_label">Label</label><input id="f_faq_label" type="text" class="field-input" data-key="faq.label" placeholder="Questions fréquentes">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-wrap full">
+                <label class="field-label" for="f_faq_title">Titre</label><input id="f_faq_title" type="text" class="field-input" data-key="faq.title" placeholder="Tout ce que vous voulez savoir avant de nous contacter.">
+              </div>
+            </div>
+          </div>
+          <div class="section-block">
+            <div class="section-block-head">
+              <span class="sblock-icon">💬</span>
+              <span class="sblock-title">Questions / Réponses</span>
+              <span class="sblock-hint">7 premières questions pré-remplies</span>
+            </div>
+            <div id="faqList"></div>
+            <button type="button" class="btn-add" id="addFaq" style="margin-top:12px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Ajouter une question
+            </button>
+          </div>
+        </div>
+      </div>
     </div><!-- /panels-wrap -->
 
     <!-- ══════════════════ LIVE PREVIEW ══════════════════ -->
@@ -1363,7 +1633,7 @@
         </div>
         <div class="preview-url">neroblanka.com</div>
         <div class="preview-header-right">
-          <button class="preview-reload" id="previewReload" title="Recharger l'aperçu">
+          <button type="button" class="preview-reload" id="previewReload" title="Recharger l’aperçu">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
           </button>
         </div>
@@ -1375,7 +1645,7 @@
 </div><!-- /admin-main -->
 
 <!-- TOAST -->
-<div class="toast" id="toast">
+<div class="toast" id="toast" role="status" aria-live="polite">
   <div class="toast-icon">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
   </div>
@@ -1391,13 +1661,14 @@
     <h3>Réinitialiser toutes les données ?</h3>
     <p>Cette action supprimera toutes vos modifications et restaurera les valeurs d'origine. Irréversible.</p>
     <div class="modal-actions">
-      <button class="btn-modal-cancel" id="modalCancel">Annuler</button>
-      <button class="btn-modal-confirm" id="modalConfirm">Oui, réinitialiser</button>
+      <button type="button" class="btn-modal-cancel" id="modalCancel">Annuler</button>
+      <button type="button" class="btn-modal-confirm" id="modalConfirm">Oui, réinitialiser</button>
     </div>
   </div>
 </div>
 
-<script src="js/admin.js?v=7"></script>
+<script src="js/admin.js?v=27"></script>
 <noscript><p style="padding:24px;color:#fff;background:#111;font-family:monospace">⚠️ JavaScript est requis pour utiliser ce panneau d'administration.</p></noscript>
+<script src="/js/i18n.js?v=11" defer></script>
 </body>
 </html>

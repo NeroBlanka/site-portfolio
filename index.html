@@ -4,13 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- Google Search Console — Remplacez VOTRE_CODE par le code reçu de search.google.com -->
+<!-- Google Search Console : ajouter ici le meta google-site-verification fourni par search.google.com -->
+
+<!-- Google Consent Mode V2 -->
+<script src="js/consent.js" defer></script>
+
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WZ64K5ZX');</script>
-<!-- End Google Tag Manager -->
+<script src="js/gtm.js?v=2" defer></script>
+
+<!-- Plan de mesure GA4 -->
+<script src="js/tracking.js?v=3" defer></script>
+<!-- Google tag (gtag.js) — GA4 G-R931HTNR4F -->
+
 
 <!-- ───────────────────────────────────────
      SÉCURITÉ — En-têtes HTTP via meta
@@ -27,24 +33,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      base-uri      — limite les injections via <base>
      form-action   — les formulaires ne peuvent soumettre qu'en local
 -->
-<!-- CSP — 'unsafe-inline' requis : cms.js/main.js utilisent element.style
-     frame-ancestors ignoré en meta — à définir en HTTP header en production
-     Cloudflare analytics autorisé pour l'hébergeur -->
-<meta http-equiv="Content-Security-Policy" content="
-  default-src 'self';
-  script-src  'self' https://static.cloudflareinsights.com https://app.cal.eu https://www.googletagmanager.com https://cdn.jsdelivr.net;
-  style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;
-  font-src    'self' https://fonts.gstatic.com;
-  img-src     'self' data: https://app.cal.eu https://cal.eu https://www.googletagmanager.com;
-  frame-src   https://app.cal.eu https://cal.eu https://www.googletagmanager.com;
-  connect-src 'self' https://cloudflareinsights.com https://app.cal.eu https://cal.eu https://www.googletagmanager.com https://www.google-analytics.com;
-  object-src  'none';
-  base-uri    'self';
-  form-action 'self';
-">
-
-<!-- Referrer-Policy : ne transmet que l'origine aux liens externes -->
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- CSP, Referrer-Policy, Permissions-Policy → gérés par en-têtes HTTP (.htaccess) -->
 
 <!-- Permissions-Policy : désactive les APIs non utilisées -->
 <meta http-equiv="Permissions-Policy" content="
@@ -54,176 +43,203 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   payment=(),
   usb=()
 ">
-<title>Designer Graphique Freelance Algérie · Identité Visuelle & Branding | Nero Blanka</title>
-<meta name="description" content="Designer graphique freelance senior basé à Alger. Identité visuelle, branding & design 3D livrés en 15 jours — sans les marges d'une agence. Direction créative posée dès le brief. Devis gratuit sous 24h.">
-<meta name="keywords" content="designer graphique freelance algérie, identité visuelle algérie, branding algérie, logo designer alger, design 3D algérie, charte graphique, IA générative design, Nadir Allek, Nero Blanka">
+<title>Design retail Alger : stands, pop stores, PLV — Nero Blanka</title>
+<meta name="description" content="Conception de stands, pop stores, corners et PLV pour marques FMCG et industriels à Alger. Design uniquement — fabrication sur devis séparé.">
 <meta name="author" content="Nadir Allek — Nero Blanka Design">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#0a0a0a">
-<meta name="geo.region" content="DZ-16">
-<meta name="geo.placename" content="Alger, Algérie">
-<meta name="geo.position" content="36.7538;3.0588">
-<meta name="ICBM" content="36.7538, 3.0588">
-<link rel="canonical" href="https://neroblanka.com/">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.neroblanka.com/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs">
+<link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/">
+<link rel="alternate" hreflang="en" href="https://www.neroblanka.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nero Blanka Design">
-<meta property="og:title" content="Designer Graphique Freelance Algérie · Identité Visuelle & Branding | Nero Blanka">
-<meta property="og:description" content="Designer graphique freelance senior, Alger. Identité visuelle, branding & design 3D pour entreprises algériennes et internationales. Livraison en 15 jours, devis gratuit sous 24h.">
-<meta property="og:url" content="https://neroblanka.com/">
-<meta property="og:image" content="https://neroblanka.com/images/og-image.jpg">
+<meta property="og:title" content="Design retail Alger : stands, pop stores, PLV — Nero Blanka">
+<meta property="og:description" content="Conception de stands, pop stores, corners et PLV pour marques FMCG et industriels à Alger. Design uniquement — fabrication sur devis séparé.">
+<meta property="og:url" content="https://www.neroblanka.com/">
+<meta property="og:image" content="https://www.neroblanka.com/images/og-neroblanka.jpg">
+<meta property="og:image:alt" content="Stands, pop stores et PLV conçus par Nero Blanka à Alger">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_DZ">
-<meta property="og:locale:alternate" content="fr_FR">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@neroblanka">
-<meta name="twitter:title" content="Designer Graphique Freelance Algérie · Nero Blanka">
-<meta name="twitter:description" content="Direction artistique senior, contact direct. Designer graphique freelance basé à Alger — identité visuelle & branding livrés en 15 jours.">
-<meta name="twitter:image" content="https://neroblanka.com/images/og-image.jpg">
+<meta name="twitter:title" content="Design retail Alger : stands, pop stores, PLV — Nero Blanka">
+<meta name="twitter:description" content="Conception de stands, pop stores, corners et PLV pour marques FMCG et industriels à Alger. Design uniquement ; fabrication sur devis séparé.">
+<meta name="twitter:image" content="https://www.neroblanka.com/images/og-neroblanka.jpg">
+<meta name="twitter:image:alt" content="Nadir Allek, fondateur de Nero Blanka Design">
 
 <!-- Structured Data JSON-LD -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://www.neroblanka.com/#person","name":"Nadir Allek","url":"https://www.neroblanka.com","image":"https://www.neroblanka.com/images/nadir-allek.jpg","jobTitle":"Designer Graphique & Directeur Artistique","description":"Designer graphique et directeur artistique basé en Algérie. Fondateur de Nero Blanka Design, spécialisé en design retail (stands, pop stores, PLV), visualisation 3D et identités de marque.","address":{"@type":"PostalAddress","streetAddress":"Souidania","addressLocality":"Alger","addressCountry":"DZ"},"email":"contact@neroblanka.com","telephone":"+213560159836","sameAs":["https://www.linkedin.com/in/nadir-allek"],"knowsAbout":["Design Graphique","Branding","Identité visuelle","Design 3D","IA générative","Création de logo","Design print"],"worksFor":{"@type":"Organization","@id":"https://www.neroblanka.com/#organization","name":"Nero Blanka Design","url":"https://www.neroblanka.com"},"hasOccupation":{"@type":"Occupation","name":"Designer Graphique & Directeur Artistique","occupationLocation":{"@type":"City","name":"Alger"},"skills":["Branding","Identité visuelle","Design 3D","IA générative","Logo design","Print design"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://www.neroblanka.com/#organization","name":"Nero Blanka Design","url":"https://www.neroblanka.com","logo":{"@type":"ImageObject","url":"https://www.neroblanka.com/images/logo-512.png","width":512,"height":410},"image":"https://www.neroblanka.com/images/logo-512.png","description":"Studio de design retail basé à Alger. Stands, pop stores, PLV, visualisation 3D et identités de marque pour industriels, marques FMCG et agences.","address":{"@type":"PostalAddress","streetAddress":"Souidania","addressLocality":"Alger","addressRegion":"Alger","postalCode":"16000","addressCountry":"DZ"},"geo":{"@type":"GeoCoordinates","latitude":36.7167,"longitude":2.9833},"email":"contact@neroblanka.com","telephone":"+213560159836","priceRange":"30000-650000 DZD","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},"founder":{"@type":"Person","@id":"https://www.neroblanka.com/#person"},"areaServed":[{"@type":"Country","name":"Algérie"},{"@type":"Country","name":"France"},{"@type":"City","name":"Alger"}],"sameAs":["https://www.instagram.com/neroblanka","https://www.behance.net/neroblanka"]}</script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Nadir Allek",
-  "url": "https://neroblanka.com",
-  "image": "https://neroblanka.com/images/nadir-allek.jpg",
-  "jobTitle": "Designer Graphique Freelance & Directeur Artistique",
-  "description": "Designer graphique freelance senior basé à Alger, spécialisé en identité visuelle, branding, design 3D et IA générative. Direction créative posée dès le brief, livraison en 15 jours.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Suidania, Alger",
-    "addressRegion": "Alger",
-    "addressCountry": "DZ"
-  },
-  "email": "contact@neroblanka.com",
-  "sameAs": ["https://www.neroblanka.com"],
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Nero Blanka Design",
-    "url": "https://neroblanka.com"
-  },
-  "hasOccupation": {
-    "@type": "Occupation",
-    "name": "Designer Graphique Freelance",
-    "skills": "Branding, Identité visuelle, Charte graphique, Logo, Design 3D, IA générative, Print, Direction artistique"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Nero Blanka Design",
-  "url": "https://neroblanka.com",
-  "image": "https://neroblanka.com/images/og-image.jpg",
-  "description": "Designer graphique freelance senior à Alger. Identité visuelle, branding & design 3D pour marques algériennes et internationales — sans les marges d'une agence.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Suidania, Alger",
-    "addressRegion": "Alger",
-    "addressCountry": "DZ"
-  },
-  "email": "contact@neroblanka.com",
-  "priceRange": "80000 DA - 200000 DA",
-  "currenciesAccepted": "DZD, EUR",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Sunday"],
-    "opens": "09:00",
-    "closes": "18:00"
-  },
-  "founder": { "@type": "Person", "name": "Nadir Allek" },
-  "areaServed": ["DZ", "FR", "BE", "MA", "TN", "EU"],
-  "serviceType": ["Design Graphique", "Identité Visuelle", "Branding", "Charte Graphique", "Logo Design", "Design 3D", "IA Générative"],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Prestations de design",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "name": "Identité Visuelle Complète",
-        "description": "Logo, palette, typographie, charte graphique et déclinaisons print & digital",
-        "price": "80000",
-        "priceCurrency": "DZD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Brand System Complet",
-        "description": "Identité visuelle, visualisation 3D, visuels IA et supports multi-canaux",
-        "price": "158000",
-        "priceCurrency": "DZD"
-      }
-    ]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Comment obtenir un devis pour une identité visuelle ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Chez Nero Blanka, chaque projet fait l'objet d'un devis personnalisé gratuit envoyé sous 24h. Vous travaillez directement avec un créatif senior — sans intermédiaire."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quel est le délai de création d'une identité visuelle ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Le délai moyen de livraison est de 15 jours ouvrés. La direction créative est posée dès le brief pour éviter les allers-retours inutiles."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Pourquoi choisir un designer freelance plutôt qu'une agence ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Avec un designer freelance senior, vous travaillez directement avec le créatif — pas de chef de projet intermédiaire, pas de marge d'agence. Résultat : 3 à 5 fois moins cher, livré en 15 jours au lieu de 6 à 8 semaines."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Travaillez-vous uniquement en Algérie ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Basé à Alger, Nadir Allek travaille aussi bien pour des clients en Algérie qu'en France, Belgique, Maroc, Tunisie et au-delà en full remote."
-      }
-    }
-  ]
-}
+{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.neroblanka.com/#website","name":"Nero Blanka Design","url":"https://www.neroblanka.com","publisher":{"@type":"Organization","@id":"https://www.neroblanka.com/#organization"},"inLanguage":"fr-DZ"}
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 115 92'%3E%3Crect width='115' height='92' fill='%230a0a0a'/%3E%3Cpath fill='%23fff' d='M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z'/%3E%3C/svg%3E">
-<!-- P1 FIX : preconnect avant le stylesheet pour que la connexion soit établie avant la requête font -->
-<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=25">
+<!-- LCP image preload (eliminates fetch delay) -->
+<link rel="preload" as="image" href="images/nadir-allek-400.webp" imagesrcset="images/nadir-allek-400.webp 400w, images/nadir-allek-650.webp 650w" imagesizes="(max-width: 768px) 400px, 320px" fetchpriority="high">
+<!-- Fonts self-hosted: preloaded + inlined @font-face (zero render-blocking) -->
+<!-- Size-adjust matches system sans-serif metrics → zero CLS on font-swap -->
+<link rel="preload" href="fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:optional;src:url(fonts/montserrat-latin-variable.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;size-adjust:110%;ascent-override:101%;descent-override:23%;line-gap-override:0%}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:400;font-display:optional;src:url(fonts/montserrat-400-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;size-adjust:110%;ascent-override:101%;descent-override:23%;line-gap-override:0%}
+
+/* ═══ GRAIN TEXTURE OVERLAY ═══ */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.4;
+}
+/* ═══ SUBTLE GRADIENT ACCENTS ═══ */
+.hero::before {
+  background: radial-gradient(circle at 30% 20%, rgba(136,135,128,0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(136,135,128,0.04) 0%, transparent 50%);
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.02) 0%, transparent 50%);
+  pointer-events: none;
+}
+/* ═══ HOVER LIFT ANIMATION ═══ */
+@keyframes subtle-lift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+/* ═══ FOCUS RING IMPROVEMENT ═══ */
+:focus-visible {
+  outline: 2px solid rgba(136,135,128,0.6);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* ── LANGUAGE SWITCHER ── */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7); font-family: var(--font); font-size: 10px;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 20px; cursor: none;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); flex-shrink: 0;
+}
+.lang-switch:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3); }
+.lang-switch .lang-current { color: #fff; }
+.lang-switch.is-en { background: rgba(172,45,0,0.15); border-color: rgba(172,45,0,0.3); }
+.lang-switch.is-en:hover { background: rgba(172,45,0,0.25); }
+.lang-switch.is-en .lang-current { color: #ac2d00; }
+.lang-switch-mobile {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6); font-family: var(--font); font-size: 11px;
+  font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  padding: 10px 16px; border-radius: 4px; cursor: none; width: 100%;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); margin-bottom: 8px;
+}
+.lang-switch-mobile:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.lang-switch-mobile .lang-current { color: #fff; font-weight: 800; }
+/* Transition fluide pour le changement de langue */
+[data-i18n] { transition: opacity 0.15s ease; }
+@media (max-width: 768px) { body::before { display: none; } }
+</style>
+<link rel="dns-prefetch" href="https://app.cal.eu">
+<link rel="dns-prefetch" href="https://static.cloudflareinsights.com">
+<!-- Critical above-the-fold CSS (inlined — eliminates render-blocking) -->
+<style>:root{--nero:#0a0a0a;--blanka:#ffffff;--gris-charbon:#3d3d3a;--gris-moyen:#888780;--gris-clair:#c8c7c0;--gris-perle:#e8e7e2;--gris-nuage:#f0f0ee;--blanc-casse:#f7f7f5;--blanc-chaud:#fafaf8;--font:'Montserrat',sans-serif;--nav-h:64px;--ease:cubic-bezier(0.25,0.46,0.45,0.94);--z-base:10;--z-overlay:20;--z-modal:30;--z-nav:100;--z-cursor:9999;--pj-radius:14px;--pj-radius-sm:8px;--pj-bg:#f6f5f3;--pj-surface:#ffffff;--pj-border:rgba(0,0,0,0.06);--pj-text:#1a1a1a;--pj-text-secondary:#6b6b6b;--pj-text-muted:#9a9a9a;--pj-shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.04);--pj-shadow-hover:0 4px 12px rgba(0,0,0,0.08),0 12px 40px rgba(0,0,0,0.06)}body{font-family:var(--font);background:var(--pj-bg);color:var(--nero);overflow-x:hidden;line-height:1.6;font-size:16px}.about:focus-visible,.expertises:focus-visible,.projets:focus-visible,.services:focus-visible,.contact:focus-visible,.footer:focus-visible{outline-color:var(--nero)}@media (prefers-reduced-motion:reduce){.reveal{opacity:1 !important;transform:none !important}}.btn-primary{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0a0a0a;font-weight:800;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 24px;min-height:44px;border:none;border-radius:2px;cursor:pointer;transition:opacity 0.2s var(--ease),transform 0.2s var(--ease);text-decoration:none;position:relative}.btn-primary:hover{background:var(--gris-nuage);box-shadow:0 4px 16px rgba(0,0,0,0.18)}.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--blanka);font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 24px;min-height:44px;border:0.5px solid rgba(255,255,255,0.25);border-radius:2px;cursor:pointer;transition:opacity 0.2s var(--ease),transform 0.2s var(--ease)}.btn-secondary:hover{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.05)}.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--nero);font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;min-height:44px;border:0.5px solid var(--gris-perle);border-radius:2px;cursor:pointer;transition:opacity 0.2s var(--ease),transform 0.2s var(--ease)}.btn-outline:hover{border-color:var(--nero);background:var(--nero);color:#fff}.btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--nero);font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 24px;min-height:44px;border:none;border-radius:2px;cursor:pointer;transition:opacity 0.2s var(--ease),transform 0.2s var(--ease);text-decoration:none}.btn-white:hover{background:var(--gris-nuage);box-shadow:0 4px 16px rgba(0,0,0,0.12)}.nav-link{font-size:11.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.85);padding:8px 12px;border-radius:2px;transition:opacity 0.15s;cursor:pointer;white-space:nowrap}.nav-cta{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;padding:9px 18px;background:rgba(255,255,255,0.1);border:0.5px solid rgba(255,255,255,0.15);border-radius:2px;cursor:pointer;flex-shrink:0;transition:opacity 0.15s}.nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}.nav-toggle.open span:nth-child(2){transform:rotate(-45deg) translate(4.5px,-4.5px)}.nav-mobile{display:none;flex-direction:column;gap:0;border-top:0.5px solid rgba(255,255,255,0.06);padding:16px 40px 24px;background:rgba(10,10,10,.98)}.hero-dispo-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:6px 14px;font-size:11px;font-weight:600;letter-spacing:0.5px;color:rgba(255,255,255,0.7);margin-bottom:20px;text-decoration:none;cursor:pointer;transition:opacity 0.2s,transform 0.2s}@keyframes pulse-green{0%,100%{opacity:1}50%{opacity:0.5}}.hero-eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:28px}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}.hero-title{font-size:clamp(52px,7vw,80px);font-weight:900;letter-spacing:-3px;color:#fff;line-height:0.95;margin-bottom:24px}.hero-title em{color:rgba(255,255,255,0.5);font-style:normal}.skill-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 11px;border:0.5px solid rgba(255,255,255,0.15);border-radius:2px;color:rgba(255,255,255,0.6)}@media(max-width:1024px){}@media(max-width:768px){}</style>
+<!-- Full CSS loaded async (non-render-blocking) -->
+<link rel="preload" href="css/style.min.css?v=33" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="css/style.min.css?v=33"></noscript>
+<link rel="stylesheet" href="css/budget-band.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel budget prévoir pour un stand ou un dispositif retail ?","acceptedAnswer":{"@type":"Answer","text":"110 000–180 000 DA pour un stand compact, 180 000–300 000 DA pour un pop store, 120 000–220 000 DA pour une PLV, 180 000–280 000 DA pour identité + retail. Conception uniquement ; fabrication et montage sur devis séparé."}},{"@type":"Question","name":"Combien de propositions sont présentées ?","acceptedAnswer":{"@type":"Answer","text":"Une direction argumentée, pas cinq options. Elle part du parcours visiteur et du rôle du dispositif dans le lancement."}},{"@type":"Question","name":"Quels fichiers sont livrés ?","acceptedAnswer":{"@type":"Answer","text":"Rendus photo-réalistes, plans cotés, notice de fabrication et fichiers print. Les sources 3D sont incluses."}},{"@type":"Question","name":"Qui fabrique et monte le stand ?","acceptedAnswer":{"@type":"Answer","text":"Des fabricants algériens qualifiés, sur devis séparé. Vous restez propriétaire des fichiers et libre du fabricant."}},{"@type":"Question","name":"Travaillez-vous avec des clients hors d'Algérie ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Basé à Alger, en remote pour l'Europe, le Moyen-Orient et l'Afrique."}},{"@type":"Question","name":"Utilisez-vous l'IA ?","acceptedAnswer":{"@type":"Answer","text":"Oui, comme outil d'exploration et de prototypage. La direction artistique et la validation restent humaines."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","@id":"https://www.neroblanka.com/#offers","name":"Offres retail Nero Blanka Design","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Stands d'exposition","description":"Conception et visualisation 3D de stands : structure, parcours, rendus photo-réalistes et plans. Création uniquement ; fabrication et montage sur devis.","url":"https://www.neroblanka.com/tarifs.html#retail","areaServed":{"@type":"Country","name":"Algérie"},"provider":{"@type":"Organization","@id":"https://www.neroblanka.com/#organization"}},"price":"110000","priceCurrency":"DZD","availability":"https://schema.org/InStock"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Dispositifs retail","description":"Pop stores, PLV, unités mobiles et mascottes 3D. Création uniquement ; fabrication et montage sur devis.","url":"https://www.neroblanka.com/tarifs.html#retail","areaServed":{"@type":"Country","name":"Algérie"},"provider":{"@type":"Organization","@id":"https://www.neroblanka.com/#organization"}},"price":"110000","priceCurrency":"DZD","availability":"https://schema.org/InStock"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Identité + retail","description":"Identité de marque complète prolongée dans un premier dispositif physique.","url":"https://www.neroblanka.com/tarifs.html#retail","areaServed":{"@type":"Country","name":"Algérie"},"provider":{"@type":"Organization","@id":"https://www.neroblanka.com/#organization"}},"price":"180000","priceCurrency":"DZD","availability":"https://schema.org/InStock"}]}</script>
+
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","@id":"https://www.neroblanka.com/#service-stands","name":"Stands d'exposition","description":"Conception et visualisation 3D de stands pour salons et foires : rendus photo-réalistes, plans et notice de fabrication.","provider":{"@type":"Organization","@id":"https://www.neroblanka.com/#organization"},"areaServed":{"@type":"Country","name":"Algérie"},"offers":{"@type":"Offer","price":"110000","priceCurrency":"DZD","availability":"https://schema.org/InStock"},"url":"https://www.neroblanka.com/tarifs.html#retail"}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://www.neroblanka.com/#service-dispositifs-retail","name":"Dispositifs retail","description":"Pop stores, PLV, unités mobiles et mascottes 3D : conception et rendus pour le point de vente.","provider":{"@type":"Organization","@id":"https://www.neroblanka.com/#organization"},"areaServed":{"@type":"Country","name":"Algérie"},"offers":{"@type":"Offer","price":"110000","priceCurrency":"DZD","availability":"https://schema.org/InStock"},"url":"https://www.neroblanka.com/tarifs.html#retail"}</script>
+
+
+
+
+
+<link rel="stylesheet" href="css/footer.css?v=2">
+<script src="js/consent-gate.js" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZ64K5ZX"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<!-- BARRE DE PROGRESSION LECTURE -->
-<div id="readProgress" aria-hidden="true"></div>
-
-<!-- BOUTON FLOTTANT RENDEZ-VOUS -->
-<a href="#rendez-vous" class="float-rdv" id="floatRdv" aria-label="Prendre rendez-vous">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-  <span>Prendre RDV</span>
-</a>
-
 <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
-<noscript><style>.nav-logo,.hero-logo-wrap{display:none}</style><p style="text-align:center;padding:2rem;font-family:sans-serif">Ce site requiert JavaScript pour s'afficher correctement.</p></noscript>
+<noscript>
+<style>
+    :root {
+    --nero: #0a0a0a;
+    --blanka: #ffffff;
+    --gris: #888780;
+    --perle: #e8e7e2;
+    --bg-light: #f6f5f3;
+    --border: rgba(10,10,10,0.06);
+    --accent: #888780;
+  }.nav-logo,.hero-logo-wrap{display:none!important}
+  /* ═══ ANIMATIONS NERO BLANKA — canonical, single copy ═══ */
+  @keyframes nb-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes nb-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes nb-scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nb-line-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .nb-reveal {
+    opacity: 0;
+  }
+  .nb-reveal.nb-visible {
+    opacity: 1;
+    animation: nb-fade-up .45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .nb-reveal-1 { animation-delay: .06s; }
+  .nb-reveal-2 { animation-delay: .12s; }
+  .nb-reveal-3 { animation-delay: .18s; }
+  .nb-reveal-4 { animation-delay: .24s; }
+  .nb-card-hover {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+  .nb-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(10, 10, 10, 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nb-reveal { opacity: 1; animation: none; }
+    .nb-card-hover { transition: none; }
+    .nb-card-hover:hover { transform: none; box-shadow: none; }
+  }
+</style>
+<div style="max-width:640px;margin:0 auto;padding:3rem 1.5rem;font-family:system-ui,sans-serif;color:#fff;background:#0a0a0a;min-height:100vh;text-align:center">
+  <p style="font-size:1.5rem;font-weight:700;margin-bottom:1rem">Nero Blanka Design</p>
+  <p style="color:#888;margin-bottom:2rem">Designer graphique &amp; branding senior — Nadir Allek</p>
+  <p style="margin-bottom:2rem">Ce site requiert JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</p>
+  <a href="mailto:contact@neroblanka.com" style="display:inline-block;padding:0.75rem 1.5rem;background:#fff;color:#0a0a0a;text-decoration:none;border-radius:6px;font-weight:600">Contactez-nous →</a>
+</div>
+</noscript>
 
 <!-- SVG LOGO PATH — Nero Blanka (path complet 3 sous-chemins) -->
 <template id="T">
@@ -231,77 +247,83 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </template>
 
 <!-- CURSOR CUSTOM -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursorFollower"></div>
-
 <!-- NAV -->
+<header>
 <nav class="nav" id="mainNav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-brand">
-      <div class="nav-logo" data-logo="#ffffff"></div>
+    <a href="/" class="nav-brand" aria-label="Nero Blanka Design — accueil">
+      <div class="nav-logo"><img src="images/nero-blanka-logo-white.svg" width="34" height="27" alt="" aria-hidden="true" style="width:34px;height:auto;display:block"></div>
       <div class="nav-brand-text">Nero Blanka <span>Design</span></div>
     </a>
     <div class="nav-links">
-      <a href="#expertises" class="nav-link">Expertises</a>
-      <a href="#projets" class="nav-link">Projets</a>
-      <a href="#processus" class="nav-link">Processus</a>
-      <a href="#rendez-vous" class="nav-link">Rendez-vous</a>
-      <a href="#contact" class="nav-link">Contact</a>
+      <a href="services.html" class="nav-link" data-i18n="nav.services">Services</a>
+      <a href="about.html" class="nav-link" data-i18n="nav.about">À propos</a>
+      <a href="tarifs.html" class="nav-link" data-i18n="nav.tarifs">Tarifs</a>
+      <a href="estimation-prix.html" class="nav-link" data-i18n="nav.budget">Budget</a>
+      <a href="projets.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+      <a href="blog/" class="nav-link" data-i18n="nav.blog">Blog</a>
+      <a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a>
     </div>
-    <a href="#contact" class="nav-cta">Démarrer un projet</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <button type="button" class="lang-switch" id="langSwitch" aria-label="Switch language" title="Passer en anglais">
+      <span class="lang-current">FR</span>
+    </button>
+    <a href="contact.html" class="nav-cta" data-i18n="nav.cta">Construire ma marque →</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
       <span></span><span></span>
     </button>
   </div>
   <div class="nav-mobile" id="navMobile">
-    <a href="#expertises" class="nav-mobile-link">Expertises</a>
-    <a href="#projets" class="nav-mobile-link">Projets</a>
-    <a href="#processus" class="nav-mobile-link">Processus</a>
-    <a href="#rendez-vous" class="nav-mobile-link">Rendez-vous</a>
-    <a href="#contact" class="nav-mobile-link">Contact</a>
-    <a href="#contact" class="nav-mobile-cta">Démarrer un projet →</a>
+    <button type="button" class="lang-switch-mobile" id="langSwitchMobile" aria-label="Switch to English">
+      <span class="lang-current">FR</span> → <span>EN</span>
+    </button>
+    <a href="services.html" class="nav-mobile-link">Services</a>
+    <a href="about.html" class="nav-mobile-link">À propos</a>
+    <a href="tarifs.html" class="nav-mobile-link">Tarifs</a>
+    <a href="estimation-prix.html" class="nav-mobile-link">Budget</a>
+    <a href="projets.html" class="nav-mobile-link">Projets</a>
+    <a href="blog/" class="nav-mobile-link">Blog</a>
+    <a href="contact.html" class="nav-mobile-link">Contact</a>
+    <a href="contact.html" class="nav-mobile-cta">Construire ma marque →</a>
   </div>
 </nav>
+</header>
 
 <!-- HERO -->
-<section class="hero" id="hero" tabindex="-1">
-<span id="main-content" aria-hidden="true"></span>
-  <div class="hero-bg-text">NB</div>
+<main id="main-content">
+<section class="hero" id="hero">
   <div class="hero-inner">
     <div class="hero-content">
-      <a href="#rendez-vous" class="hero-dispo-badge">
-        <span class="hero-dispo-dot"></span>
-        Disponible · <strong>Avril 2026</strong> — 2 créneaux restants
-      </a>
+      <p class="hero-dispo-badge">
+        <span class="hero-dispo-dot" aria-hidden="true"></span>
+        Réponse sous 24 h ouvrées
+      </p>
       <div class="hero-eyebrow">
         <span class="hero-dot"></span>
-        Designer graphique freelance · Algérie & Remote
+        RETAIL &amp; BRAND EXPERIENCE DESIGN — ALGER
       </div>
-      <h1 class="hero-title">
-        Du contraste<br>
-        <em>naît la clarté.</em>
+      <h1 class="hero-title hero-title-long">
+        Stands, pop stores et PLV <br><em>pour FMCG et industriels — validés en 3D avant la découpe.</em>
       </h1>
-      <p class="hero-subtitle">Identité visuelle & branding senior —<br>sans les marges d'une agence, sans les allers-retours.</p>
+      <p class="hero-lead">
+        Stands, pop stores et PLV conçus et rendus en 3D avant le premier coup de scie. Un interlocuteur unique, des plans que votre fabricant peut chiffrer sans interprétation, et un devis clair sous 48 h ouvrées. Conception uniquement — fabrication et montage sur devis séparé.
+      </p>
       <div class="hero-skills">
-        <span class="skill-tag">Design graphique · 5 ans</span>
-        <span class="skill-tag">Design 3D · 4 ans</span>
-        <span class="skill-tag">IA générative · 3 ans</span>
+        <span class="skill-tag">Direction artistique 3D · Plans de fabrication · Suivi de production</span>
       </div>
       <div class="hero-actions">
-        <a href="#contact" class="btn-primary">Démarrer un projet →</a>
-        <a href="#projets" class="btn-secondary">Voir les projets</a>
-      </div>
-      <div class="hero-links">
-        <a href="about.html" class="hero-link">À propos →</a>
-        <a href="about.html" class="hero-link">Télécharger mon CV ↓</a>
+        <a href="#rendez-vous" class="btn-white">Réserver un appel de 20 min</a>
+        <a href="projets.html" class="btn-secondary">Voir les 39 projets publiés</a>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-photo-wrap">
-        <img src="images/nadir-allek.jpg" alt="Nadir Allek — Designer graphique freelance senior, Alger, Algérie" class="hero-photo" draggable="false" width="740" height="1024" loading="eager">
+        <picture>
+          <source type="image/webp" srcset="images/nadir-allek-400.webp 400w, images/nadir-allek-650.webp 650w" sizes="(max-width: 768px) 400px, 320px">
+          <img decoding="async" src="images/nadir-allek.jpg" alt="Portrait de Nadir Allek, designer et directeur artistique" class="hero-photo" draggable="false" width="400" height="553" loading="eager" fetchpriority="high" sizes="(max-width: 768px) 400px, 320px">
+        </picture>
         <div class="hero-photo-overlay">
           <div class="hero-photo-name">Nadir Allek</div>
-          <div class="hero-photo-role">Fondateur · Nero Blanka Design</div>
+          <div class="hero-photo-role">Designer &amp; Art Director · Nero Blanka</div>
         </div>
         <div class="hero-photo-corner tl"></div>
         <div class="hero-photo-corner tr"></div>
@@ -309,28 +331,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="hero-photo-corner br"></div>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="stat-num">5+</div>
-          <div class="stat-lbl">Années d'exp.</div>
-        </div>
+        <div class="hero-stat"><div class="stat-num">39</div><div class="stat-lbl">Projets publiés</div></div>
         <div class="hero-stat-sep"></div>
-        <div class="hero-stat">
-          <div class="stat-num">60+</div>
-          <div class="stat-lbl">Marques livrées</div>
-        </div>
-        <div class="hero-stat-sep"></div>
-        <div class="hero-stat">
-          <div class="stat-num">15j</div>
-          <div class="stat-lbl">Délai moyen</div>
-        </div>
+        <div class="hero-stat"><div class="stat-num">7+</div><div class="stat-lbl">Années d'exp.</div></div>
       </div>
     </div>
   </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
-  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
 </section>
+
 
 <!-- BRAND IDENTITY STRIP -->
 <section class="strip" aria-hidden="true">
@@ -343,7 +352,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="strip-dot">·</span>
     <span>Branding</span>
     <span class="strip-dot">·</span>
-    <span>Print & Digital</span>
+    <span>Print &amp; Digital</span>
     <span class="strip-dot">·</span>
     <span>Motion Design</span>
     <span class="strip-dot">·</span>
@@ -353,12 +362,119 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+
+<!-- BUDGET BAND -->
+<section class="budget-band" aria-labelledby="budgetBandTitle">
+  <div class="container budget-band-inner">
+    <div class="budget-band-copy">
+      <p class="section-label budget-band-label">Budget</p>
+      <h2 class="budget-band-title" id="budgetBandTitle">Combien coûte votre dispositif ?</h2>
+      <p class="budget-band-lead">Sept questions, une fourchette en dinars, tout de suite. Le devis confirme ensuite le périmètre et le planning.</p>
+    </div>
+    <div class="budget-band-side">
+      <ul class="budget-band-tags">
+        <li>Stand &amp; pop store</li>
+        <li>PLV &amp; présentoir</li>
+        <li>Identité &amp; charte</li>
+      </ul>
+      <a href="estimation-prix.html" class="budget-band-cta" data-budget-popup>Estimer mon budget →</a>
+      <p class="budget-band-note">Gratuit · sans engagement · réponse sous 24 h ouvrées</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- RÉFÉRENCES CLIENTS -->
+<section class="references" style="padding:3rem 0;border-bottom:1px solid rgba(10,10,10,0.06);">
+  <div class="container">
+    <p style="text-align:center;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;color:#5a5a54;margin-bottom:1.5rem;">39 projets publiés · 34 produits chez Ubik Communication</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2rem;opacity:0.85;">
+      <div style="text-align:center;">
+        <span style="font-size:1.1rem;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;display:block;">Expensimed</span>
+        <span style="font-size:0.65rem;color:#888780;text-transform:uppercase;letter-spacing:0.08em;">Identité visuelle · En agence · Ubik</span>
+      </div>
+      <div style="text-align:center;">
+        <span style="font-size:1.1rem;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;display:block;">Tayal</span>
+        <span style="font-size:0.65rem;color:#888780;text-transform:uppercase;letter-spacing:0.08em;">Stand 3D · Concept · En agence · Ubik</span>
+      </div>
+      <div style="text-align:center;">
+        <span style="font-size:1.1rem;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;display:block;">SATPA</span>
+        <span style="font-size:0.65rem;color:#888780;text-transform:uppercase;letter-spacing:0.08em;">Stand 3D · En agence · Ubik</span>
+      </div>
+      <div style="text-align:center;">
+        <span style="font-size:1.1rem;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;display:block;">Lesieur</span>
+        <span style="font-size:0.65rem;color:#888780;text-transform:uppercase;letter-spacing:0.08em;">Direction artistique · En agence · Ubik</span>
+      </div>
+      <div style="text-align:center;">
+        <span style="font-size:1.1rem;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;display:block;">Douchekom</span>
+        <span style="font-size:0.65rem;color:#888780;text-transform:uppercase;letter-spacing:0.08em;">Identité visuelle · En agence · Ubik</span>
+      </div>
+      <div style="text-align:center;">
+        <span style="font-size:1.1rem;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;display:block;">Schwarzkopf</span>
+        <span style="font-size:0.65rem;color:#888780;text-transform:uppercase;letter-spacing:0.08em;">Campagne print · Concept · En agence · Ubik</span>
+      </div>
+      <div style="text-align:center;">
+        <span style="font-size:1.1rem;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;display:block;">Afia</span>
+        <span style="font-size:0.65rem;color:#888780;text-transform:uppercase;letter-spacing:0.08em;">Design 3D · En agence · Ubik</span>
+      </div>
+      <div style="text-align:center;">
+        <span style="font-size:1.1rem;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;display:block;">Président</span>
+        <span style="font-size:0.65rem;color:#888780;text-transform:uppercase;letter-spacing:0.08em;">Mascotte 3D · En agence · Ubik</span>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:1.5rem;font-size:0.85rem;color:#5a5a54;">39 projets publiés · 34 réalisés en agence (Ubik) · 3 en freelance · 2 studio Nero Blanka</p>
+    <p style="text-align:center;margin-top:0.5rem;font-size:0.8rem;color:#6b6b64;">Références réalisées au sein de l'agence Ubik Communication, sauf mention « freelance ».</p>
+  </div>
+</section>
+
+
+<!-- SECTION PROBLÈME — Orientée retail -->
+<section class="pain-section" style="padding: 100px 0; background: #fff;">
+  <div class="container" style="text-align: left;">
+    <div class="section-label" data-i18n="pain.label">01 · Le problème</div>
+    <h2 class="section-title" style="font-size: clamp(24px, 3vw, 36px); text-align: left; max-width: 760px; margin: 0 0 24px;">
+      Ce qui fait rater un stand n'est presque jamais le budget.
+    </h2>
+    <p style="font-size: 16px; color: #5a5a54; line-height: 1.8; max-width: 640px; margin: 0 0 48px;">
+      Un dispositif retail se juge à trois mètres, en allée, un jour de forte affluence — pas sur un rendu 3D. Voici les cinq décisions qui se prennent <strong>avant</strong> la fabrication, et qui déterminent ce que le visiteur retient.
+    </p>
+    <div class="problem-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; max-width: 920px; margin: 0 auto;">
+      <div style="padding: 28px; background: #f6f5f3; border-radius: 12px; text-align: left;">
+        <p style="font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #0a0a0a; margin-bottom: 12px;">❌ Ce qu'on voit sur le terrain</p>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="font-size: 14px; color: #5a5a54; line-height: 1.8; padding: 4px 0;">• Le stand est beau sur le rendu 3D. En allée, ni zone d'accroche, ni produit en situation, ni raison de s'arrêter.</li>
+          <li style="font-size: 14px; color: #5a5a54; line-height: 1.8; padding: 4px 0;">• Le concept est validé, puis le fabricant réinterprète les plans. Le rendu final ne ressemble plus au rendu 3D.</li>
+          <li style="font-size: 14px; color: #5a5a54; line-height: 1.8; padding: 4px 0;">• La PLV est validée sur PDF. En rayon, elle ne tient pas la saison : support trop fin, languette qui casse, format incompatible avec le mobilier.</li>
+          <li style="font-size: 14px; color: #5a5a54; line-height: 1.8; padding: 4px 0;">• L'identité reste en PDF, jamais appliquée en magasin ; le logo est posé tel quel sur un support de quatre mètres.</li>
+          <li style="font-size: 14px; color: #5a5a54; line-height: 1.8; padding: 4px 0;">• Le chiffrage arrive après les plans, et tout le monde redessine.</li>
+        </ul>
+      </div>
+      <div style="padding: 28px; background: #0a0a0a; border-radius: 12px; text-align: left;">
+        <p style="font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 12px;">✅ Ce qu'on construit</p>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; padding: 4px 0;">• Une accroche lisible à 5 mètres, un produit mis en scène à hauteur de main, un parcours visiteur en trois temps : voir, comprendre, entrer.</li>
+          <li style="font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; padding: 4px 0;">• Un dossier technique livré avec le concept : cotes, matières, fixations, contraintes de montage. L'imprimeur et le menuisier travaillent sur le même document.</li>
+          <li style="font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; padding: 4px 0;">• Format, grammage et système de fixation choisis avec le planogramme du magasin, pas après.</li>
+          <li style="font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; padding: 4px 0;">• Une identité déclinée aux échelles du retail : hiérarchie de lecture, contraste, signalétique, cadrage photo.</li>
+          <li style="font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; padding: 4px 0;">• Le périmètre conception / fabrication / impression / montage est posé dès le devis, <strong>chaque poste séparément</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="max-width: 760px; margin: 40px auto 0; font-size: 14px; color: #5a5a54; line-height: 1.8; text-align: left;">
+      La conception est notre métier. La fabrication, l'impression grand format, le transport et le montage font systématiquement l'objet d'un devis séparé. Nos 39 projets documentés sont en accès libre ; 34 ont été produits chez Ubik Communication. Tayal et Schwarzkopf Gliss sont des concepts, étiquetés <strong>CONCEPT</strong>.
+    </p>
+    <div style="text-align: center; margin-top: 32px;">
+      <a href="contact.html" class="btn-primary cta-hover">Demander un diagnostic →</a>
+    </div>
+  </div>
+</section>
+
 <!-- EXPERTISES -->
 <section class="expertises" id="expertises">
   <div class="container">
     <div class="section-header">
-      <div class="section-label">01 · Expertises</div>
-      <h2 class="section-title">Tout ce dont une marque<br>a besoin pour s'imposer.</h2>
+      <div class="section-label" data-i18n="expertises.label">02 · Expertises</div>
+      <h2 class="section-title">3 domaines d’expertise. 1 seule priorité : la qualité. <br>Une obsession : votre image.</h2>
     </div>
     <div class="exp-grid">
       <div class="exp-card exp-light">
@@ -372,11 +488,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
         <div class="exp-years-wrap">
-          <span class="exp-years">5</span>
+          <span class="exp-years">7</span>
           <span class="exp-ylab">ans d'expérience</span>
         </div>
-        <h3 class="exp-title">Design Graphique</h3>
-        <p class="exp-desc">Logo, charte graphique, système visuel. Conçus pour être reconnaissables instantanément — dans n'importe quel marché.</p>
+        <h3 class="exp-title">Design Graphique &amp; Branding</h3>
+        <p class="exp-desc">Logo, charte graphique, système visuel complet. Conçus pour être reconnaissables instantanément — du badge au panneau d'affichage, du print au digital.</p>
         <div class="exp-tags">
           <span class="exp-tag">Branding</span>
           <span class="exp-tag">Logo</span>
@@ -385,10 +501,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <div class="exp-card exp-dark">
+      <div class="exp-card exp-light">
         <div class="exp-top">
-          <div class="exp-num" style="color:rgba(255,255,255,0.2)">02</div>
-          <div class="exp-icon" style="background:rgba(255,255,255,0.08)">
+          <div class="exp-num">02</div>
+          <div class="exp-icon">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
               <path d="M10 3L17 7V13L10 17L3 13V7L10 3Z" stroke="white" stroke-width="1.2" fill="none"/>
               <path d="M10 3V17M3 7L17 13M17 7L3 13" stroke="white" stroke-width="0.6" opacity="0.4"/>
@@ -396,16 +512,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
         <div class="exp-years-wrap">
-          <span class="exp-years" style="color:#fff">4</span>
-          <span class="exp-ylab" style="color:rgba(255,255,255,0.55)">ans d'expérience</span>
+          <span class="exp-years">6</span>
+          <span class="exp-ylab">ans d'expérience</span>
         </div>
-        <h3 class="exp-title" style="color:#fff">Design 3D</h3>
-        <!-- GUIDE color-contrast: 0.65 ≈ 5.5:1 sur fond sombre (min 4.5:1) -->
-        <p class="exp-desc" style="color:rgba(255,255,255,0.65)">Votre marque mise en scène avec des visuels 3D qui vendent le projet avant même qu'il parte en production.</p>
+        <h3 class="exp-title">Design 3D &amp; Scénographie</h3>
+        <p class="exp-desc">Des visuels 3D si réalistes que vos prospects signent avant même la construction.
+      Chaque rendu est une étude, pas un coup d’essai.</p>
         <div class="exp-tags">
-          <span class="exp-tag" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.55)">Modélisation</span>
-          <span class="exp-tag" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.55)">Rendu</span>
-          <span class="exp-tag" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.55)">Motion</span>
+          <span class="exp-tag">Modélisation</span>
+          <span class="exp-tag">Rendu</span>
+          <span class="exp-tag">Motion</span>
         </div>
       </div>
 
@@ -423,53 +539,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
         <div class="exp-years-wrap">
-          <span class="exp-years">3</span>
+          <span class="exp-years">5</span>
           <span class="exp-ylab">ans d'expérience</span>
         </div>
-        <h3 class="exp-title">IA Générative</h3>
-        <p class="exp-desc">Flux 2 Pro, Midjourney, Kling 3.1 — intégrés dans un workflow de production pour des visuels impossibles à créer autrement, avec une direction artistique rigoureuse.</p>
+        <h3 class="exp-title">Direction Artistique Augmentée</h3>
+        <p class="exp-desc">L'IA comme outil de précision, pas de productivité.
+      On explore des directions impossibles à dessiner à la main, puis on sélectionne celle qui correspond à votre vision. Zéro compromis.</p>
         <div class="exp-tags">
-          <span class="exp-tag">Flux 2 Pro</span>
-          <span class="exp-tag">Midjourney</span>
-          <span class="exp-tag">Kling 3.1</span>
+          <span class="exp-tag">Exploration</span>
+          <span class="exp-tag">Prototypage</span>
+          <span class="exp-tag">Direction artistique</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+
 <!-- PROJETS -->
 <section class="projets" id="projets">
   <div class="container">
     <div class="section-header">
-      <div class="section-label">02 · Portfolio</div>
-      <h2 class="section-title">Des marques construites<br><em style="color:#888;font-style:normal">pour durer.</em></h2>
+      <div class="section-label" data-i18n="projects.label">03 · Portfolio</div>
+      <h2 class="section-title">Ils n’ont pas demandé un logo. <br><em style="color:#5a5a54;font-style:normal">Ils sont repartis avec une identité qui travaille pour eux 24h/24.</em></h2>
     </div>
     <div class="projets-filter">
-      <button class="filter-btn active" data-filter="all">Tous</button>
-      <button class="filter-btn" data-filter="branding">Branding</button>
-      <button class="filter-btn" data-filter="3d">3D</button>
-      <button class="filter-btn" data-filter="ia">IA</button>
-      <button class="filter-btn" data-filter="print">Print</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous</button>
+      <button type="button" class="filter-btn" data-filter="branding" aria-pressed="false">Branding</button>
+      <button type="button" class="filter-btn" data-filter="3d" aria-pressed="false">3D</button>
+      <button type="button" class="filter-btn" data-filter="ia" aria-pressed="false">IA</button>
+      <button type="button" class="filter-btn" data-filter="packaging" aria-pressed="false">Packaging</button>
     </div>
     <div class="projets-grid" id="projetsGrid">
 
-      <article class="projet-card" data-category="branding" data-id="001" tabindex="0" role="article">
+      <article class="projet-card" data-category="branding" data-id="p1" tabindex="0" role="article">
+        <a href="projets/expensimed-charte-graphique.html" style="text-decoration:none;color:inherit;">
         <div class="projet-visual pv-dark">
           <div class="projet-logo-display" data-logo="#ffffff"></div>
           <div class="projet-category-badge">Branding</div>
         </div>
         <div class="projet-info">
           <div class="projet-num">001</div>
-          <h3 class="projet-title">Identité Visuelle Complète</h3>
-          <p class="projet-desc">Logotype, palette chromatique, typographie et système visuel complet — conçus pour être reconnaissables instantanément, du badge au panneau d'affichage.</p>
+          <h3 class="projet-title">Charte graphique médicale — Expensimed : une identité crédible</h3><p class="projet-credit" style="display:inline-block;margin:10px 0 12px;padding:5px 11px;border-radius:999px;background:#f1f0ec;color:#4f4f4a;font-size:11px;font-weight:600;letter-spacing:0.01em;">Projet réalisé au sein de l&#x27;agence Ubik Communication</p>
+          <p style="display:inline-block;margin:0 0 12px 6px;padding:5px 11px;border-radius:999px;background:#0a0a0a;color:#fff;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">Concept — non produit</p>
+          <p class="projet-desc">Création de la charte graphique Expensimed : identité visuelle structurée pour le secteur médical. Logo, palette, typographie et…</p>
           <div class="projet-tags">
-            <span>Logo</span><span>Charte</span><span>Print</span>
+            <span>Logo</span><span>Charte</span><span>Étude de cas</span>
           </div>
         </div>
+        </a>
       </article>
 
-      <article class="projet-card" data-category="3d" data-id="002" tabindex="0" role="article">
+      <article class="projet-card" data-category="3d" data-id="p2" tabindex="0" role="article">
+        <a href="projets/tayal-stand-100m2.html" style="text-decoration:none;color:inherit;">
         <div class="projet-visual pv-gray">
           <div class="projet-3d-visual">
             <div class="cube-3d">
@@ -485,15 +607,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="projet-info">
           <div class="projet-num">002</div>
-          <h3 class="projet-title">Visualisation de Marque 3D</h3>
-          <p class="projet-desc">Rendus 3D photoréalistes et mockups produit qui vendent l'identité de marque avant même la mise en production — éclairages, matériaux, mise en scène.</p>
+          <h3 class="projet-title">Stand foire 100 m² — Tayal : toute la chaîne textile dans un seul espace</h3><p class="projet-credit" style="display:inline-block;margin:10px 0 12px;padding:5px 11px;border-radius:999px;background:#f1f0ec;color:#4f4f4a;font-size:11px;font-weight:600;letter-spacing:0.01em;">Projet réalisé au sein de l&#x27;agence Ubik Communication</p>
+          <p class="projet-desc">Visualisation 3D photo-réaliste d'un stand d'exposition 100 m² pour Tayal S.P.A — Industries Textiles Algériennes. Scénographie…</p>
           <div class="projet-tags">
-            <span>Modélisation</span><span>Rendu</span><span>Mockup</span>
+            <span>Modélisation</span><span>Rendu</span><span>Étude de cas</span>
           </div>
         </div>
+        </a>
       </article>
 
-      <article class="projet-card" data-category="ia" data-id="003" tabindex="0" role="article">
+      <article class="projet-card" data-category="ia" data-id="p3" tabindex="0" role="article">
+        <a href="projets/satpa-stand-multi-marques.html" style="text-decoration:none;color:inherit;">
         <div class="projet-visual pv-dark">
           <div class="projet-ia-visual">
             <div class="ia-grid">
@@ -506,15 +630,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="projet-info">
           <div class="projet-num">003</div>
-          <h3 class="projet-title">Direction Artistique IA</h3>
-          <p class="projet-desc">Séries de visuels générés par IA avec une direction artistique rigoureuse — chaque image reste alignée sur la charte et l'identité de la marque.</p>
+          <h3 class="projet-title">Stand multi-marques — SATPA : scénographie alimentaire en 3D</h3><p class="projet-credit" style="display:inline-block;margin:10px 0 12px;padding:5px 11px;border-radius:999px;background:#f1f0ec;color:#4f4f4a;font-size:11px;font-weight:600;letter-spacing:0.01em;">Projet réalisé au sein de l&#x27;agence Ubik Communication</p>
+          <p class="projet-desc">Conception et rendu 3D d'un stand 100 m² pour SATPA — Société Algérienne de Transformation de Produits Alimentaires. Exposition…</p>
           <div class="projet-tags">
             <span>Flux 2 Pro</span><span>Midjourney</span><span>Direction artistique</span>
           </div>
         </div>
+        </a>
       </article>
 
-      <article class="projet-card" data-category="print" data-id="004" tabindex="0" role="article">
+      <article class="projet-card" data-category="print" data-id="p4" role="article" tabindex="0">
+        <a class="projet-card-link" href="projets/lesieur-stand-bi-niveaux.html" aria-label="Voir l'étude de cas identité print et digital">
         <div class="projet-visual pv-light">
           <div class="projet-print-visual">
             <div class="print-card-mock">
@@ -528,19 +654,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="projet-info">
           <div class="projet-num">004</div>
-          <h3 class="projet-title">Supports Print & Digital</h3>
-          <p class="projet-desc">Cartes de visite, letterhead, templates réseaux sociaux — tous les supports de communication unifiés autour d'une identité cohérente du print au pixel.</p>
+          <h3 class="projet-title">Stand bi-niveaux — Lesieur : spectaculaire et fonctionnel</h3><p class="projet-credit" style="display:inline-block;margin:10px 0 12px;padding:5px 11px;border-radius:999px;background:#f1f0ec;color:#4f4f4a;font-size:11px;font-weight:600;letter-spacing:0.01em;">Projet réalisé au sein de l&#x27;agence Ubik Communication</p>
+          <p class="projet-desc">Conception et rendu 3D d'un stand d'exposition sur deux niveaux pour Lesieur Algérie. Espace d'exposition, salon VIP, comptoir…</p>
           <div class="projet-tags">
             <span>Carte de visite</span><span>Letterhead</span><span>Réseaux</span>
           </div>
         </div>
+        </a>
       </article>
 
-      <article class="projet-card projet-card-wide" data-category="branding" data-id="005" tabindex="0" role="article">
+      <article class="projet-card projet-card-wide" data-category="branding" data-id="p5" role="article" tabindex="0">
+        <a class="projet-card-link" href="projets/neroblanka-identite.html" aria-label="Voir l'étude de cas système de design complet">
         <div class="projet-visual pv-dark projet-visual-wide">
           <div class="projet-wide-content">
             <div class="pwc-text">
-              <div class="pwc-label">Projet phare · 2026</div>
+              <div class="pwc-label">Projet interne · 2026</div>
               <div class="pwc-title">Système de<br>Design Complet</div>
               <div class="pwc-desc">De la stratégie de marque au déploiement final — plateforme de marque, design system documenté et livrables prêts à l'emploi sur tous les supports.</div>
             </div>
@@ -598,15 +726,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="projet-info">
           <div class="projet-num">005</div>
-          <h3 class="projet-title">Brand Identity System</h3>
-          <p class="projet-desc">De la stratégie de marque au déploiement final : plateforme de marque, système d'identité complet, design tokens et guides d'utilisation multi-supports.</p>
+          <h3 class="projet-title">Brand Identity System — Nero Blanka : l'offre complète</h3><p class="projet-credit" style="display:inline-block;margin:10px 0 12px;padding:5px 11px;border-radius:999px;background:#f1f0ec;color:#4f4f4a;font-size:11px;font-weight:600;letter-spacing:0.01em;">Projet interne du studio Nero Blanka</p>
+          <p class="projet-desc">Construction complète de l'identité Nero Blanka : du naming à la charte graphique, design system Figma, déclinaisons print &…</p>
           <div class="projet-tags">
             <span>Stratégie</span><span>Charte</span><span>Design System</span><span>Multi-support</span>
           </div>
         </div>
+        </a>
       </article>
 
-      <article class="projet-card" data-category="3d ia" data-id="006" tabindex="0" role="article">
+      <article class="projet-card" data-category="3d ia" data-id="p6" role="article" tabindex="0">
         <div class="projet-visual pv-gray">
           <div class="projet-ai3d-visual">
             <div class="grid-pattern"></div>
@@ -614,114 +743,84 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="projet-category-badge dark">3D + IA</div>
         </div>
+        <a class="projet-card-link" href="projets/douchekom-branding-stand.html" aria-label="Voir l'étude de cas hybride 3D et IA">
         <div class="projet-info">
           <div class="projet-num">006</div>
-          <h3 class="projet-title">Fusion 3D & Intelligence Artificielle</h3>
-          <p class="projet-desc">Hybridation du pipeline 3D et de l'IA générative pour produire des visuels impossibles à réaliser par les méthodes traditionnelles.</p>
+          <h3 class="projet-title">Branding &amp; stand — Douchekom : identité et showroom</h3><p class="projet-credit" style="display:inline-block;margin:10px 0 12px;padding:5px 11px;border-radius:999px;background:#f1f0ec;color:#4f4f4a;font-size:11px;font-weight:600;letter-spacing:0.01em;">Projet réalisé au sein de l&#x27;agence Ubik Communication</p>
+          <p class="projet-desc">Identité visuelle complète et stand d'exposition pour Douchekom — spécialiste cabines de douche sur mesure. Du logo au showroom…</p>
           <div class="projet-tags">
             <span>Blender 3D</span><span>Flux 2 Pro</span><span>Kling 3.1</span>
           </div>
         </div>
+        </a>
       </article>
 
     </div>
     <div class="projets-more">
-      <a href="#contact" class="btn-outline">Voir tous les projets · Demander le dossier</a>
+      <a href="projets.html" class="btn-outline">Voir tous les projets →</a>
+      <a href="portfolio-3d.html" class="btn-outline">Voir les 584 rendus 3D →</a>
+      <a href="#contact" class="btn-outline">Demander un devis</a>
     </div>
   </div>
 </section>
+
 
 <!-- TÉMOIGNAGES -->
 <section class="temoignages" id="temoignages">
   <div class="container">
     <div class="section-header">
-      <div class="section-label">03 · Clients</div>
-      <h2 class="section-title">Ce qu'ils disent —<br><em style="color:#bbb;font-style:normal">après livraison.</em></h2>
+      <div class="section-label" data-i18n="testimonials.label">04 · Preuves</div>
+      <h2 class="section-title">Trois dispositifs, <br><em style="color:#d0d0cc;font-style:normal">trois preuves de terrain.</em></h2>
     </div>
     <div class="temoignages-grid">
 
-      <div class="temoignage-card" itemscope itemtype="https://schema.org/Review">
-        <meta itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
-        <meta itemprop="ratingValue" content="5">
-        <meta itemprop="bestRating" content="5">
-        <meta itemprop="itemReviewed" content="Nero Blanka Design">
-        <div class="temoignage-quote">"</div>
-        <p class="temoignage-text" itemprop="reviewBody">Nadir a su capturer exactement l'essence de notre marque. Notre identité visuelle est maintenant reconnue instantanément par nos clients.</p>
-        <div class="temoignage-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
-          <div class="temoignage-initials">SK</div>
+      <a class="temoignage-card" href="case-study-3.html" style="text-decoration:none;color:inherit;">
+        <div class="temoignage-quote">01</div>
+        <p class="temoignage-text"><strong>Programme Lesieur</strong> — stand bi-niveaux, PLV supermarché et food truck. Trois dispositifs sur trois années, 45 visuels produits.</p>
+        <div class="temoignage-author">
+          <div class="temoignage-initials">LA</div>
           <div>
-            <div class="temoignage-name" itemprop="name">S. Khelil</div>
-            <div class="temoignage-role">Fondateur · Startup Alger</div>
+            <div class="temoignage-name">Lesieur Algérie</div>
+            <div class="temoignage-role">Réalisé au sein de l'agence Ubik Communication</div>
           </div>
         </div>
-      </div>
+      </a>
 
-      <div class="temoignage-card" itemscope itemtype="https://schema.org/Review">
-        <meta itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
-        <meta itemprop="ratingValue" content="5">
-        <meta itemprop="bestRating" content="5">
-        <meta itemprop="itemReviewed" content="Nero Blanka Design">
-        <div class="temoignage-quote">"</div>
-        <p class="temoignage-text" itemprop="reviewBody">Un travail impeccable, livré en 12 jours. Les mockups 3D ont transformé la façon dont nous présentons nos produits. Le ROI a été immédiat.</p>
-        <div class="temoignage-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
-          <div class="temoignage-initials">MB</div>
+      <a class="temoignage-card" href="case-study-2.html" style="text-decoration:none;color:inherit;">
+        <div class="temoignage-quote">02</div>
+        <p class="temoignage-text"><strong>Tayal S.P.A</strong> — concept de stand 100 m² pour la Foire Internationale d'Alger, rendu photo-réaliste.</p>
+        <div class="temoignage-author">
+          <div class="temoignage-initials">TY</div>
           <div>
-            <div class="temoignage-name" itemprop="name">M. Bensalem</div>
-            <div class="temoignage-role">Directeur · Entreprise textile</div>
+            <div class="temoignage-name">Tayal S.P.A</div>
+            <div class="temoignage-role">Concept — non produit · Conçu chez Ubik Communication</div>
           </div>
         </div>
-      </div>
+      </a>
 
-      <div class="temoignage-card" itemscope itemtype="https://schema.org/Review">
-        <meta itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
-        <meta itemprop="ratingValue" content="5">
-        <meta itemprop="bestRating" content="5">
-        <meta itemprop="itemReviewed" content="Nero Blanka Design">
-        <div class="temoignage-quote">"</div>
-        <p class="temoignage-text" itemprop="reviewBody">Professionnalisme, réactivité et créativité. Notre charte graphique est moderne, cohérente, et nos équipes l'adorent. Je recommande sans hésiter.</p>
-        <div class="temoignage-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
-          <div class="temoignage-initials">RA</div>
+      <a class="temoignage-card" href="case-study-4.html" style="text-decoration:none;color:inherit;">
+        <div class="temoignage-quote">03</div>
+        <p class="temoignage-text"><strong>Schwarzkopf Gliss</strong> — concept de pop store d'expérience produit pour une activation retail en grande surface.</p>
+        <div class="temoignage-author">
+          <div class="temoignage-initials">SC</div>
           <div>
-            <div class="temoignage-name">R. Amrani</div>
-            <div class="temoignage-role">CEO · Agence de communication</div>
+            <div class="temoignage-name">Schwarzkopf</div>
+            <div class="temoignage-role">Concept — non produit · Conçu chez Ubik Communication</div>
           </div>
         </div>
-      </div>
+      </a>
 
     </div>
   </div>
 </section>
 
-<!-- ABOUT TEASER -->
-<section class="about-teaser" id="about">
-  <div class="container">
-    <div class="about-teaser-grid">
-      <div class="about-teaser-photo">
-        <img src="images/nadir-allek.jpg" alt="Nadir Allek — Designer & Fondateur" class="about-photo" draggable="false">
-        <div class="about-photo-corner tl"></div>
-        <div class="about-photo-corner tr"></div>
-        <div class="about-photo-corner bl"></div>
-        <div class="about-photo-corner br"></div>
-      </div>
-      <div class="about-teaser-content">
-        <div class="section-label">04 · À propos</div>
-        <h2 class="section-title">Senior chez Ubik.<br><em style="color:#aaa;font-style:normal">Freelance pour le reste.</em></h2>
-        <p class="about-text">Je suis Nadir — designer graphique senior chez <strong>Ubik Communication</strong>, et freelance pour des clients en Algérie, en Europe et au-delà. Ce qui revient dans tous les retours : on n'a pas eu à recommencer.</p>
-        <div class="about-teaser-actions">
-          <a href="about.html" class="btn-primary">En savoir plus →</a>
-          <a href="about.html" class="btn-secondary">Télécharger mon CV ↓</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- PROCESSUS -->
 <section class="processus" id="processus">
   <div class="container">
     <div class="section-header section-header-dark">
-      <div class="section-label" style="color:rgba(255,255,255,0.55)">05 · Méthode</div>
-      <h2 class="section-title" style="color:#fff">La direction est posée <em style="color:rgba(255,255,255,0.2);font-style:normal">avant le premier pixel.</em></h2>
+      <div class="section-label" style="color:rgba(255,255,255,0.55)" data-i18n="process.label">05 · Méthode</div>
+      <h2 class="section-title" style="color:#fff">La méthode qui tient un projet <br><em style="color:rgba(255,255,255,0.5);font-style:normal">de la première esquisse à la livraison.</em></h2>
     </div>
     <div class="processus-grid">
       <div class="processus-step">
@@ -731,8 +830,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
           </svg>
         </div>
-        <h3 class="step-title">Brief & Stratégie</h3>
-        <p class="step-text">Je pose les bonnes questions pour cerner votre positionnement, vos clients, et ce que votre identité doit communiquer. La direction créative est validée avant le moindre pixel.</p>
+        <h3 class="step-title">DIAGNOSTIC</h3>
+        <p class="step-text">Je ne dessine RIEN avant d'avoir compris votre marché. Sans cette étape, je crée un logo beau mais inutile. Je refuse de sauter cette étape.</p>
       </div>
       <div class="processus-step">
         <div class="step-num">02</div>
@@ -741,8 +840,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
           </svg>
         </div>
-        <h3 class="step-title">Recherche & Direction</h3>
-        <p class="step-text">Analyse de vos concurrents, références sectorielles, tendances. Avant de créer, je comprends. C'est pour ça qu'on évite les allers-retours.</p>
+        <h3 class="step-title">STRATÉGIE</h3>
+        <p class="step-text">J'identifie le territoire visuel que personne d'autre n'occupe. Pas de copie. Pas de tendance. Un positionnement que vos concurrents ne peuvent pas reproduire.</p>
       </div>
       <div class="processus-step">
         <div class="step-num">03</div>
@@ -751,8 +850,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
           </svg>
         </div>
-        <h3 class="step-title">Présentation complète</h3>
-        <p class="step-text">Vous recevez une présentation contextualisée — pas un fichier brut. Chaque choix est expliqué. C'est pour ça qu'on valide au premier coup.</p>
+        <h3 class="step-title">CRÉATION</h3>
+        <p class="step-text">Une direction. Fortement argumentée. Contextualisée. Pas quinze propositions au hasard. Une seule, tellement juste qu'elle s'impose d'elle-même.</p>
       </div>
       <div class="processus-step">
         <div class="step-num">04</div>
@@ -761,141 +860,360 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
           </svg>
         </div>
-        <h3 class="step-title">Fichiers finaux & Suivi</h3>
-        <p class="step-text">Tous les formats livrés (web, print, vectoriel). Guide d'utilisation inclus. Je reste disponible si vous avez besoin d'un ajustement après déploiement.</p>
+        <h3 class="step-title">LIVRAISON</h3>
+        <p class="step-text">Fichiers prêts à l'emploi. Guide d'utilisation. Support inclus. Vous récupérez un système visuel qui travaille pour vous.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES & TARIFS -->
+
+<!-- SERVICES &amp; TARIFS -->
 <section class="services" id="services">
   <div class="container">
     <div class="section-header">
-      <div class="section-label">06 · Offres</div>
-      <h2 class="section-title">Direction artistique senior.<br><em style="color:#888;font-style:normal">Sans le circuit agence.</em></h2>
-      <p class="section-subtitle">Vous collaborez directement avec le créatif qui conçoit votre identité — pas un intermédiaire qui la délègue.</p>
+      <div class="section-label" data-i18n="services.label">06 · Offres</div>
+      <h2 class="section-title">3 offres. Un périmètre écrit. Aucun frais caché.</h2>
+      <p class="section-subtitle">Un échange direct avec le créatif et un périmètre clair avant de commencer.<br><span style="color:#5a5a54;font-size:0.9em">Devis gratuit sous 24h. Réponse personnelle.</span></p>
     </div>
-
-    <!-- COMPARATIF AGENCE VS NERO BLANKA -->
-    <div class="versus-bar">
-      <div class="versus-col versus-agency">
-        <div class="versus-label">Agence classique</div>
-        <div class="versus-items">
-          <div class="versus-item bad">6 à 8 semaines de production</div>
-          <div class="versus-item bad">3 à 5 interlocuteurs différents</div>
-          <div class="versus-item bad">Brief interprété par plusieurs équipes</div>
-          <div class="versus-item bad">Révisions en boucle</div>
-        </div>
-      </div>
-      <div class="versus-vs">VS</div>
-      <div class="versus-col versus-nero">
-        <div class="versus-label">Nero Blanka</div>
-        <div class="versus-items">
-          <div class="versus-item good">Livraison en 15 jours ouvrés</div>
-          <div class="versus-item good">1 créatif senior, contact direct</div>
-          <div class="versus-item good">Direction artistique posée dès le brief</div>
-          <div class="versus-item good">Résultats nets, sans allers-retours</div>
-        </div>
-      </div>
-    </div>
-
+    <p style="margin:-0.5rem 0 2rem;font-size:0.95rem;color:#5a5a54;">Marques FMCG et industriels : <a href="agence-retail-fmcg.html" style="font-weight:700;text-decoration:underline;color:#0a0a0a;">Agence retail FMCG</a> · <a href="packaging-algerie.html" style="font-weight:700;text-decoration:underline;color:#0a0a0a;">Packaging en Algérie</a> · <a href="agencement-boutique-alger.html" style="font-weight:700;text-decoration:underline;color:#0a0a0a;">Agencement de boutique</a> · <a href="mascotte-3d-alger.html" style="font-weight:700;text-decoration:underline;color:#0a0a0a;">Mascotte 3D &amp; IA</a></p>
     <div class="services-grid">
       <div class="service-card">
         <div class="service-top">
           <div class="service-num">01</div>
-          <div class="service-domain">Design Graphique</div>
+          <div class="service-domain">Retail</div>
         </div>
-        <h3 class="service-title">Identité Visuelle</h3>
-        <p class="service-desc">Conception complète de votre identité de marque en Algérie : logo, palette chromatique, typographie, charte graphique et déclinaisons print & digital.</p>
+        <h3 class="service-title">Stands d'exposition</h3>
+        <p class="service-desc">Conception et visualisation 3D de stands pour salons et foires : structure, parcours visiteur, rendus photo-réalistes et plans.</p>
         <ul class="service-list">
-          <li>Logotype + variations</li>
-          <li>Charte graphique complète</li>
-          <li>Déclinaisons print & digital</li>
-          <li>Fichiers sources (AI, PDF, PNG)</li>
-          <li>Guide d'utilisation</li>
+          <li>Compact 20–50 m² · 110 000 – 180 000 DA</li>
+          <li>Signature 60–100 m² · 250 000 – 350 000 DA</li>
+          <li>Bi-niveau 100 m²+ · 400 000 – 650 000 DA</li>
+          <li>Rendus photo-réalistes</li>
+          <li>Plans et notice de fabrication</li>
+          <li>Réunion avec le fabricant</li>
         </ul>
         <div class="service-price">
-          <span class="price-from">Délai estimé</span>
-          <span class="price-val">10–15 jours</span>
+          <span class="price-from">À partir de</span>
+          <span class="price-val">110 000 DA</span>
+          <span style="font-size: 11px; color: #5a5a54; display: block; margin-top: 4px;">Création uniquement · fabrication sur devis</span>
         </div>
-        <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;margin-top:20px">Discuter de mon projet</a>
+        <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;margin-top:20px">Présenter mon projet →</a>
+        <p style="margin-top:12px;font-size:12px;text-align:center;"><a href="stand-exposition-alger.html" style="font-weight:700;text-decoration:underline;">Voir la page stands d'exposition →</a> · <a href="plv-alger.html" style="font-weight:700;text-decoration:underline;">Voir la page PLV et présentoirs →</a> · <a href="pop-store-corner-alger.html" style="font-weight:700;text-decoration:underline;">Voir la page pop store →</a></p>
       </div>
 
       <div class="service-card service-card-featured">
-        <div class="service-badge">Le plus demandé</div>
+        <div class="service-badge">Cœur de métier</div>
         <div class="service-top">
-          <div class="service-num" style="color:rgba(255,255,255,0.2)">02</div>
-          <div class="service-domain" style="color:rgba(255,255,255,0.35)">Pack Complet</div>
+          <div class="service-num" style="color:rgba(255,255,255,0.5)">02</div>
+          <div class="service-domain" style="color:rgba(255,255,255,0.55)">Retail</div>
         </div>
-        <h3 class="service-title" style="color:#fff">Brand System Complet</h3>
-        <p class="service-desc" style="color:rgba(255,255,255,0.5)">L'offre tout-en-un : identité visuelle, visualisation 3D et création IA pour une marque cohérente sur tous les fronts.</p>
+        <h3 class="service-title" style="color:#fff">Dispositifs retail</h3>
+        <p class="service-desc" style="color:rgba(255,255,255,0.6)">Pop stores, PLV, unités mobiles et mascottes : les dispositifs qui font exister la marque en point de vente.</p>
         <ul class="service-list service-list-dark">
-          <li>Identité visuelle complète</li>
-          <li>Mockups & rendus 3D</li>
-          <li>Visuels IA personnalisés</li>
-          <li>Supports print & digital</li>
-          <li>Templates réseaux sociaux</li>
-          <li>Suivi 30 jours inclus</li>
+          <li>Pop store / corner · 180 000 – 300 000 DA</li>
+          <li>PLV system · 120 000 – 220 000 DA</li>
+          <li>Mobile retail · 120 000 – 200 000 DA</li>
+          <li>Mascotte 3D + kit · 110 000 – 180 000 DA</li>
+          <li>Rendus et fichiers de production</li>
         </ul>
         <div class="service-price">
-          <span class="price-from" style="color:rgba(255,255,255,0.3)">Délai estimé</span>
-          <span class="price-val" style="color:#fff">15–25 jours</span>
+          <span class="price-from" style="color:rgba(255,255,255,0.5)">À partir de</span>
+          <span class="price-val" style="color:#fff">110 000 DA</span>
+          <span style="font-size: 11px; color: rgba(255,255,255,0.55); display: block; margin-top: 4px;">Création uniquement · fabrication sur devis</span>
         </div>
-        <a href="#contact" class="btn-white" style="width:100%;justify-content:center;margin-top:20px">Démarrer ce projet</a>
+        <a href="#contact" class="btn-white" style="width:100%;justify-content:center;margin-top:20px">Discuter du dispositif →</a>
       </div>
 
       <div class="service-card">
         <div class="service-top">
           <div class="service-num">03</div>
-          <div class="service-domain">Sur mesure</div>
+          <div class="service-domain">Identité</div>
         </div>
-        <h3 class="service-title">Prestation Unitaire</h3>
-        <p class="service-desc">Besoin d'une prestation spécifique ? Design 3D, visuels IA, refonte logo, templates… Discutons-en.</p>
+        <h3 class="service-title">Identité + retail</h3>
+        <p class="service-desc">L'identité de marque complète, prolongée dans un premier dispositif physique : showroom, stand ou packaging.</p>
         <ul class="service-list">
-          <li>Design 3D · Rendu réaliste et impactant</li>
-          <li>Création IA · Visuels sur mesure</li>
-          <li>Refonte logo · Direction artistique complète</li>
-          <li>Social media kit · Templates cohérents</li>
-          <li>Chaque prestation sur devis personnalisé</li>
+          <li>Identité complète (logo, charte, sources)</li>
+          <li>Déclinaisons print et digital</li>
+          <li>1 dispositif retail simple</li>
+          <li>Plans et rendus du dispositif</li>
+          <li>Devis ferme sous 48 h ouvrées</li>
         </ul>
         <div class="service-price">
-          <span class="price-from">Devis gratuit</span>
-          <span class="price-val">Sous 24h</span>
+          <span class="price-from">À partir de</span>
+          <span class="price-val">180 000 DA</span>
+          <span style="font-size: 11px; color: #5a5a54; display: block; margin-top: 4px;">Création uniquement · fabrication du dispositif sur devis</span>
         </div>
-        <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;margin-top:20px">Discutons-en</a>
+        <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;margin-top:20px">Demander un devis →</a>
+      </div>
+    </div>
+  </div>
+
+<aside class="scope-note" aria-label="Volume et délais indicatifs" style="max-width:900px;margin:1.5rem auto;padding:1.25rem 1.5rem;border:1px solid #d8d8d2;border-radius:8px;color:#55554f;font-size:0.9rem;line-height:1.8;"><p data-i18n="scope.pages_note" style="margin:0 0 0.75rem;">Le périmètre (surface, zones, rendus) est donné à titre indicatif : il est précisé dans le devis.</p><p data-i18n="scope.delivery_note" style="margin:0;">Les délais de réalisation sont indicatifs et exprimés en jours ouvrables. Ils dépendent du périmètre, des disponibilités et des validations ; le planning est confirmé dans le devis, sans délai universel.</p></aside>
+    <p style="text-align:center;margin:1.5rem auto 0;font-size:0.9rem;color:#5a5a54;line-height:1.8;">Vous cherchez une identité seule ? <a href="creation-logo-alger.html" style="font-weight:700;text-decoration:underline;">Création de logo</a> · <a href="charte-graphique-prix.html" style="font-weight:700;text-decoration:underline;">Charte graphique</a> · <a href="branding-algerie.html" style="font-weight:700;text-decoration:underline;">Branding</a></p>
+  </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="section-label" data-i18n="about.label">07 · Qui suis-je</div>
+        <h2 class="section-title">Pas une agence. Un designer qui ne décroche pas. <br><span style="color:#5a5a54;font-size:1.1rem;font-weight:400;">Vous travaillez directement avec celui qui crée.</span></h2>
+        <div class="about-brand">
+          <div class="about-brand-name">
+            <span class="brand-nero">Nero</span>
+            <span class="brand-plus">·</span>
+            <span class="brand-blanka">Blanka</span>
+          </div>
+          <div class="about-brand-meaning">
+            <span><em>Noir</em> en espéranto</span>
+            <span><em>Blanc</em> en espéranto</span>
+          </div>
+        </div>
+        <p class="about-text">Je m'appelle Nadir Allek. Designer graphique et directeur artistique basé à Alger. Chaque projet passe par une seule paire d'yeux — la mienne. Pas de junior, pas d'intermédiaire, pas de production à la chaîne. Du brief à la livraison, vous travaillez avec le même créatif.</p>
+        <p class="about-text">Ce que j'apporte par rapport à une agence ? La relation directe. Pas de filtre, pas de relais. Vous dites ce que vous voulez, je crée ce dont vous avez besoin. Et avant de dessiner quoi que ce soit, je comprends votre marché, vos concurrents, vos clients. C'est la vraie différence entre un logo qu'on oublie et une marque qui s'impose.</p>
+      <!-- UBIK EXPERIENCE -->
+      <div style="margin-top:2.5rem;padding:1.5rem;background:rgba(10,10,10,0.03);border-radius:12px;border:1px solid rgba(10,10,10,0.06);">
+        <p style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:#888;margin-bottom:0.75rem;font-weight:700;">Expérience en agence</p>
+        <p style="font-size:0.9rem;color:#5a5a54;line-height:1.7;">Avant Nero Blanka, j'ai forgé mon expérience chez <strong>Ubik Communication</strong> en participant à des projets pour différentes marques. Mon rôle portait sur la conception graphique, la direction artistique, le design 3D et le motion design.</p>
+        <p style="font-size:0.8rem;color:#888;margin-top:0.5rem;line-height:1.6;">Certains projets présentés ici ont été réalisés dans ce cadre, en collaboration avec les équipes de l'agence.</p>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:28px;">
+        <a href="about.html" class="btn-primary" style="display:inline-flex">Découvrir mon parcours →</a>
+        <a href="projets.html" class="btn-outline" style="display:inline-flex">Voir les projets →</a>
+      </div>
+      </div>
+      <div class="about-right">
+        <div class="about-visual">
+          <!-- Photo avec effet N&amp;B → couleur au survol -->
+          <div class="about-photo-wrap">
+            <picture>
+              <source type="image/webp" srcset="images/nadir-allek-400.webp 400w, images/nadir-allek-650.webp 650w, images/nadir-allek.webp 740w" sizes="(max-width: 768px) 400px, 660px">
+              <img decoding="async" src="images/nadir-allek.jpg" alt="Nadir Allek — Designer &amp; Fondateur" class="about-photo" draggable="false" width="740" height="1024" loading="lazy">
+            </picture>
+            <div class="about-photo-label">
+              <span class="about-photo-year">2025</span>
+              <span class="about-photo-caption">Nadir Allek · Fondateur</span>
+            </div>
+            <div class="about-photo-corner tl"></div>
+            <div class="about-photo-corner tr"></div>
+            <div class="about-photo-corner bl"></div>
+            <div class="about-photo-corner br"></div>
+            <div class="about-photo-tag">Design · 3D · IA</div>
+          </div>
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <div class="pillar-num">01</div>
+              <div class="pillar-title">Le contraste comme langage</div>
+              <div class="pillar-text">Le noir et le blanc ne sont pas une palette — ce sont les deux pôles d'un système visuel impossible à confondre.</div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-num">02</div>
+              <div class="pillar-title">L'intemporel par principe</div>
+              <div class="pillar-text">Les marques qui durent ne suivent pas les tendances. Elles créent leur propre territoire visuel.</div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-num">03</div>
+              <div class="pillar-title">L'universel par nature</div>
+              <div class="pillar-text">De l'Algérie au monde, une identité forte traverse les frontières sans perdre une once de son impact.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+
+<!-- FAQ -->
+<section class="faq" id="faq" style="padding:5rem 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" data-i18n="faq.label">08 · Questions fréquentes</div>
+      <h2 class="section-title">Les questions qu'on nous pose le plus <br><em style="color:#5a5a54;font-style:normal">— et les réponses honnêtes.</em></h2>
+    </div>
+    <div style="max-width:720px;margin:0 auto;">
+      <details style="border-bottom:1px solid rgba(10,10,10,0.08);padding:1.2rem 0;">
+        <summary style="cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">Quel budget prévoir pour un stand ou un dispositif retail ?<span style="font-size:1.2rem;color:#5a5a54;">+</span></summary>
+        <p style="margin-top:1rem;color:#666;line-height:1.7;font-size:0.95rem;">110 000–180 000 DA pour un stand compact, 180 000–300 000 DA pour un pop store, 120 000–220 000 DA pour une PLV, 180 000–280 000 DA pour identité + retail. Conception uniquement ; fabrication et montage sur devis séparé.</p>
+      </details>
+      <details style="border-bottom:1px solid rgba(10,10,10,0.08);padding:1.2rem 0;">
+        <summary style="cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">Combien de propositions sont présentées ?<span style="font-size:1.2rem;color:#5a5a54;">+</span></summary>
+        <p style="margin-top:1rem;color:#666;line-height:1.7;font-size:0.95rem;">Une direction argumentée, pas cinq options. Elle part du parcours visiteur et du rôle du dispositif dans le lancement.</p>
+      </details>
+      <details style="border-bottom:1px solid rgba(10,10,10,0.08);padding:1.2rem 0;">
+        <summary style="cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">Quels fichiers sont livrés ?<span style="font-size:1.2rem;color:#5a5a54;">+</span></summary>
+        <p style="margin-top:1rem;color:#666;line-height:1.7;font-size:0.95rem;">Rendus photo-réalistes, plans cotés, notice de fabrication et fichiers print. Les sources 3D sont incluses.</p>
+      </details>
+      <details style="border-bottom:1px solid rgba(10,10,10,0.08);padding:1.2rem 0;">
+        <summary style="cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">Qui fabrique et monte le stand ?<span style="font-size:1.2rem;color:#5a5a54;">+</span></summary>
+        <p style="margin-top:1rem;color:#666;line-height:1.7;font-size:0.95rem;">Des fabricants algériens qualifiés, sur devis séparé. Vous restez propriétaire des fichiers et libre du fabricant.</p>
+      </details>
+      <details style="border-bottom:1px solid rgba(10,10,10,0.08);padding:1.2rem 0;">
+        <summary style="cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">Travaillez-vous avec des clients hors d'Algérie ?<span style="font-size:1.2rem;color:#5a5a54;">+</span></summary>
+        <p style="margin-top:1rem;color:#666;line-height:1.7;font-size:0.95rem;">Oui. Basé à Alger, en remote pour l'Europe, le Moyen-Orient et l'Afrique.</p>
+      </details>
+      <details style="padding:1.2rem 0;">
+        <summary style="cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">Utilisez-vous l'IA ?<span style="font-size:1.2rem;color:#5a5a54;">+</span></summary>
+        <p style="margin-top:1rem;color:#666;line-height:1.7;font-size:0.95rem;">Oui, comme outil d'exploration et de prototypage. La direction artistique et la validation restent humaines.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<!-- RESSOURCES -->
+<section class="ressources nb-reveal" style="padding:6rem 0;background:var(--nero);">
+  <div class="container">
+    <p class="section-label" style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:rgba(255,255,255,0.6);margin-bottom:1.5rem;">Ressources</p>
+    <h2 style="font-size:2.2rem;font-weight:900;color:var(--blanka);margin-bottom:3rem;line-height:1.2;">Des outils <br>pour votre marque.</h2>
+
+    <div class="res-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.5rem;">
+
+      <!-- Calculateur -->
+      <a href="estimation-prix.html" class="res-card nb-reveal nb-reveal-1" data-budget-popup style="display:flex;flex-direction:column;padding:2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;text-decoration:none;color:var(--blanka);transition:background-color .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1);" onmouseover="this.style.transform='translateY(-4px)';this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.transform='';this.style.background='rgba(255,255,255,0.03)'">
+        <div style="width:56px;height:56px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.12);border-radius:12px;margin-bottom:1.5rem;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="3"/><line x1="6" y1="7" x2="18" y2="7"/><line x1="6" y1="11" x2="18" y2="11"/><line x1="6" y1="15" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">Gratuit · 30 secondes</div>
+        <div style="font-weight:800;font-size:1.2rem;letter-spacing:-0.02em;margin-bottom:0.5rem;">Calculateur de budget</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;flex:1;">Estimez votre investissement branding en répondant à 7 questions. Résultat instantané.</div>
+        <div style="margin-top:1.5rem;font-size:0.8rem;font-weight:700;color:rgba(255,255,255,0.8);">Estimer mon budget →</div>
+      </a>
+
+      <!-- Études de cas -->
+      <a href="projets.html" class="res-card nb-reveal nb-reveal-2" style="display:flex;flex-direction:column;padding:2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;text-decoration:none;color:var(--blanka);transition:background-color .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1);" onmouseover="this.style.transform='translateY(-4px)';this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.transform='';this.style.background='rgba(255,255,255,0.03)'">
+        <div style="width:56px;height:56px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.12);border-radius:12px;margin-bottom:1.5rem;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+        <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">Expensimed · Tayal · Lesieur</div>
+        <div style="font-weight:800;font-size:1.2rem;letter-spacing:-0.02em;margin-bottom:0.5rem;">Études de cas</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;flex:1;">Méthodes, livrables et résultats documentés. Découvrez comment chaque projet a transformé une marque.</div>
+        <div style="margin-top:1.5rem;font-size:0.8rem;font-weight:700;color:rgba(255,255,255,0.8);">Voir les projets →</div>
+      </a>
+
+      <!-- Blog -->
+      <a href="blog/" class="res-card nb-reveal nb-reveal-3" style="display:flex;flex-direction:column;padding:2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;text-decoration:none;color:var(--blanka);transition:background-color .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1);" onmouseover="this.style.transform='translateY(-4px)';this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.transform='';this.style.background='rgba(255,255,255,0.03)'">
+        <div style="width:56px;height:56px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.12);border-radius:12px;margin-bottom:1.5rem;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">Prix · Logo vs Marque · Stand 3D</div>
+        <div style="font-weight:800;font-size:1.2rem;letter-spacing:-0.02em;margin-bottom:0.5rem;">Blog Branding</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;flex:1;">Articles sur le prix de l'identité visuelle, la différence entre logo et marque, et les stands d'exposition 3D.</div>
+        <div style="margin-top:1.5rem;font-size:0.8rem;font-weight:700;color:rgba(255,255,255,0.8);">Lire les articles →</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="cta-bg-logo" aria-hidden="true">
+    <svg viewBox="0 0 115 92" fill="#ffffff" style="width:28px;height:auto;display:block;flex-shrink:0;"><path d="M100.7,86.17c1.89-1.44,3.66-3.08,5.24-4.87c0.52-0.59,1.03-1.2,1.51-1.82c0.13-0.17,0.26-0.34,0.39-0.51c0.92-1.24,1.77-2.54,2.52-3.86c0.62-1.09,1.17-2.22,1.66-3.34c0.64-1.46,1.17-2.96,1.6-4.45c0.26-0.9,0.48-1.82,0.67-2.76c0.16-0.78,0.28-1.5,0.38-2.21c0.23-1.63,0.34-3.32,0.34-5c0-0.14,0-0.28,0-0.42c-0.02-1.52-0.13-3.06-0.34-4.57c-0.1-0.71-0.22-1.44-0.38-2.22c-0.5-2.47-1.26-4.9-2.27-7.21c-1.1-2.54-2.5-4.96-4.18-7.21c-0.12-0.16-0.24-0.32-0.36-0.48l-0.03-0.03c-0.41-0.52-0.83-1.04-1.25-1.53c0.06-0.18,0.12-0.36,0.18-0.55c0.42-1.33,0.74-2.7,0.94-4.09c0.17-1.21,0.25-2.43,0.25-3.63c0-1.1-0.07-2.21-0.22-3.32l-0.04-0.3c-0.36-2.52-1.09-4.96-2.19-7.26c-1.21-2.55-2.83-4.87-4.81-6.89c-0.12-0.13-0.25-0.25-0.37-0.37c-1.99-1.95-4.26-3.55-6.74-4.74c-0.06-0.03-0.11-0.05-0.15-0.06c-2.28-1.09-4.73-1.83-7.26-2.19C84.66,0.1,83.52,0.01,82.44,0c-0.1,0-0.18,0-0.27,0H0v65h29.52V49.49l15.85,21.91v0.06l0.14,0.13l9.32,12.87l0.12,0.14c0.66,0.57,1.3,1.1,1.91,1.56c0.05,0.04,0.09,0.07,0.13,0.1c2.23,1.69,4.66,3.11,7.21,4.23c1.7,0.75,3.46,1.37,5.24,1.84c0.71,0.19,1.36,0.34,1.97,0.46c1.23,0.26,2.51,0.46,3.81,0.58l7.12,0l0.03,0c1.18-0.11,2.35-0.29,3.46-0.51c0.5-0.09,1.01-0.2,1.55-0.34c1.93-0.46,3.83-1.1,5.66-1.89c0.48-0.2,0.95-0.41,1.42-0.64c2.03-0.97,3.98-2.15,5.79-3.49c0.1-0.07,0.19-0.14,0.29-0.21l0.08-0.06L100.7,86.17z M82.16,8.23c1.16,0,2.32,0.12,3.44,0.35C86.47,8.75,87.32,9,88.14,9.3c1.54,0.57,2.99,1.36,4.32,2.36c1.3,0.98,2.46,2.14,3.44,3.44c1.54,2.06,2.58,4.36,3.09,6.87c0.19,0.92,0.3,1.85,0.33,2.77l0.02,0.66c0,0.99-0.08,1.97-0.25,2.93c-0.03,0.16-0.06,0.33-0.1,0.5c-0.34,1.67-0.92,3.28-1.74,4.77c-0.28,0.52-0.59,1.01-0.91,1.48c-0.14,0.21-0.29,0.42-0.44,0.62c-0.93,1.24-2.02,2.34-3.23,3.28l-0.05,0.05c-0.06,0.04-0.11,0.09-0.15,0.11c-1.83,1.37-3.87,2.35-6.06,2.9c-0.29,0.07-0.54,0.13-0.8,0.18c-1.12,0.23-2.27,0.35-3.44,0.35H60.96L36.11,8.23H82.16z M106.55,58.89c-0.03,0.53-0.06,1-0.12,1.45c-0.14,1.31-0.38,2.64-0.71,3.94c-0.32,1.25-0.73,2.47-1.22,3.65c-0.46,1.12-1.01,2.23-1.62,3.31c-0.67,1.16-1.41,2.25-2.21,3.26c-0.4,0.51-0.79,0.97-1.19,1.42c-0.71,0.79-1.48,1.56-2.3,2.28c-0.49,0.43-1,0.85-1.51,1.24c-0.99,0.76-2.05,1.46-3.14,2.09c-0.94,0.53-1.92,1.01-2.9,1.43c-1.3,0.55-2.66,1.01-4.05,1.36c-1.01,0.25-2.06,0.45-3.12,0.59c-1.2,0.16-2.44,0.24-3.67,0.24h-0.17c-1.66-0.01-3.31-0.17-4.91-0.47c-0.67-0.12-1.36-0.27-2.04-0.45c-2.43-0.64-4.77-1.62-6.95-2.9c-1.48-0.87-2.87-1.87-4.14-2.98L21.29,24.06v32.7H8.24V8.23h17.7L56.75,50.8h25.42c0.41,0,0.79-0.01,1.16-0.03c0.82-0.03,1.65-0.11,2.47-0.23c1.83-0.26,3.62-0.72,5.33-1.37c0.63-0.24,1.27-0.5,1.93-0.82c1.58-0.75,3.08-1.66,4.47-2.72c0.84-0.63,1.65-1.33,2.42-2.09c0.13-0.13,0.25-0.25,0.37-0.37c0.49-0.5,0.97-1.03,1.42-1.57c0.4,0.57,0.78,1.18,1.15,1.82c1.26,2.18,2.21,4.52,2.84,6.95c0.33,1.31,0.57,2.63,0.71,3.95c0.11,1,0.16,2.01,0.16,3.01C106.6,57.85,106.58,58.38,106.55,58.89z"/></svg>
+  </div>
+  <div class="container">
+
+    <div class="cta-top-bar">
+      <div class="cta-label" data-i18n="cta.label">09 · Collaboration</div>
+      <div class="cta-status">
+        <span class="cta-dot"></span>
+        Disponibilités sur demande
+      </div>
+    </div>
+
+    <div class="cta-inner">
+      <div class="cta-left">
+        <h2 class="cta-title">
+          Un appel gratuit de 20 min <br>
+          <span class="cta-title-ghost">pour répondre à une question :</span><br>
+          <em>est-ce que je peux aider votre marque ?</em>
+        </h2>
+        <p class="cta-text">Si oui, je vous dis comment. Sinon, je vous dis pourquoi.<br>Zéro engagement. Réponse personnelle sous 24 heures.</p>
+        <div class="cta-actions">
+          <a href="#rendez-vous" class="cta-btn-main">Réserver mon appel gratuit →</a>
+          <p style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin-top:0.75rem;">✓ Réponse sous 24h · ✓ Sans engagement · ✓ Périmètre écrit</p>
+          <a href="#contact" class="cta-btn-ghost" style="margin-left:1rem;">Ou envoyer un message</a>
+        </div>
+      </div>
+
+      <div class="cta-right">
+        <div class="cta-card">
+          <div class="cta-logo-zone" data-logo="#ffffff"></div>
+          <div class="cta-divider"></div>
+          <div class="cta-infos">
+            <div class="cta-info-item">
+              <span class="cta-info-label">Disponibilité</span>
+              <span class="cta-info-val">Projets freelance · Disponibilités sur demande</span>
+            </div>
+            <div class="cta-info-item">
+              <span class="cta-info-label">Localisation</span>
+              <span class="cta-info-val">Souidania, Algérie · Remote possible</span>
+            </div>
+            <div class="cta-info-item">
+              <span class="cta-info-label">Délais</span>
+              <span class="cta-info-val">Jours ouvrables · Planning sur devis</span>
+            </div>
+            <div class="cta-info-item">
+              <span class="cta-info-label">Réponse</span>
+              <span class="cta-info-val">Sous 24h · Personnelle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
 <!-- RENDEZ-VOUS -->
 <section class="rdv-section" id="rendez-vous">
   <div class="container">
     <div class="rdv-header">
-      <div class="section-label">07 · Rendez-vous</div>
-      <h2 class="section-title">Parlons de votre projet<br><em style="color:#ccc;font-style:normal">en direct.</em></h2>
-      <p class="rdv-intro">Choisissez un créneau qui vous convient — je vous réponds dans les 24h pour confirmer.</p>
+      <div class="section-label" data-i18n="rdv.label">10 · Rendez-vous</div>
+      <h2 class="section-title">Parlons de votre projet <br><em style="color:#ccc;font-style:normal">en direct.</em></h2>
+      <p class="rdv-intro">Choisissez un créneau pour cadrer votre besoin — je vous réponds dans les 24h pour confirmer.</p>
     </div>
     <div class="rdv-tabs">
-      <button class="rdv-tab rdv-tab--active" data-tab="brief">Brief Projet · 45 min</button>
-      <button class="rdv-tab" data-tab="decouverte">Appel Découverte · 20 min</button>
+      <button type="button" class="rdv-tab rdv-tab--active" data-tab="brief">Brief Projet · 45 min</button>
+      <button type="button" class="rdv-tab" data-tab="decouverte">Appel Découverte · 20 min</button>
     </div>
     <div class="rdv-embed-wrap" id="rdvEmbed">
       <div style="width:100%" id="cal-embed-brief"></div>
+      <noscript>
+        <iframe
+          src="https://app.cal.eu/neroblanka/brief-projet-identite-visuelle-3d-ia-neroblanka?embed=true"
+          style="width:100%;height:600px;border:none;border-radius:12px;"
+          frameborder="0"
+          title="Réserver un appel avec Nadir"
+          loading="lazy"
+        ></iframe>
+      </noscript>
     </div>
-    <p class="rdv-alt">Vous préférez écrire ? <a href="#contact" class="rdv-alt-link">Envoyez un brief par message →</a></p>
+    <p class="rdv-alt">Vous préférez écrire ? <a href="#contact" class="rdv-alt-link">Envoyez un message →</a> ou <a href="https://wa.me/213560159836?text=Bonjour%20Nadir%2C%20j%27ai%20un%20projet%2C%20on%20en%20parle%20%3F" class="rdv-alt-link" target="_blank" rel="noopener">WhatsApp →</a></p>
   </div>
 </section>
+
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="container">
     <div class="contact-grid">
       <div class="contact-left">
-        <div class="section-label">08 · Contact</div>
-        <h2 class="section-title">Parlons de<br><em style="color:#ccc;font-style:normal">votre marque.</em></h2>
-        <p class="contact-intro">Pas de réunion de lancement à 3 personnes. Pas de brief repassé à un junior. Vous me parlez directement — je réponds sous 24h.</p>
+        <div class="section-label" data-i18n="contact.label">11 · Contact</div>
+        <h2 class="section-title">Votre projet vous tient à cœur ? <br><em style="color:#ccc;font-style:normal">Parlons-en.</em></h2>
+        <p class="contact-intro">Remplissez le formulaire. Nadir vous répond personnellement sous 24h.
+      Pas un bot. Pas un commercial. Le designer lui-même.</p>
         <div class="contact-links">
           <a href="mailto:contact@neroblanka.com" class="contact-link">
             <div class="contact-link-icon">
@@ -908,7 +1226,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="cl-val">contact@neroblanka.com</div>
             </div>
           </a>
-          <a href="https://www.neroblanka.com" class="contact-link">
+          <a href="https://www.neroblanka.com" rel="noopener noreferrer" class="contact-link">
             <div class="contact-link-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
@@ -938,16 +1256,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div>
               <div class="cl-label">Localisation</div>
-              <div class="cl-val">Suidania, Algérie · Remote disponible</div>
+              <div class="cl-val">Souidania, Algérie · Remote disponible</div>
             </div>
           </div>
         </div>
       </div>
       <div class="contact-right">
-        <form class="contact-form" id="contactForm">
+        <!-- WebMCP schema — registration des outils pour agents IA -->
+        <script type="application/mcp+json">
+        {
+          "mcpVersion": "2025-03-26",
+          "tools": [
+            {
+              "name": "contact_neroblanka",
+              "description": "Envoyer une demande de devis pour un stand, un pop store, une PLV, un dispositif mobile, une mascotte 3D ou un module identité + retail.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "name":    { "type": "string",  "description": "Prénom et Nom du demandeur" },
+                  "email":   { "type": "string",  "format": "email", "description": "Adresse email de contact" },
+                  "company": { "type": "string",  "description": "Nom de l'entreprise (optionnel)" },
+                  "project_type": { "type": "string", "enum": ["Stand d'exposition","Pop store / corner","PLV / présentoirs","Mobile retail","Mascotte 3D","Identité + retail","Diagnostic retail","Logo / charte / branding","Rendu 3D / visuels","Autre / Sur mesure"], "description": "Type de projet demandé" },
+                  "budget":  { "type": "string",  "enum": ["diag_60_90","110_180","180_300","300_plus","a_definir"], "description": "Budget estimé en Dinars Algériens" },
+                  "deadline":{ "type": "string",  "enum": ["moins_3sem","3_6sem","plus_6sem","flexible"], "description": "Délai souhaité pour le projet" },
+                  "message": { "type": "string",  "description": "Description du projet, objectifs et besoins" },
+                  "transfer_link": { "type": "string", "format": "uri", "description": "Lien SwissTransfer pour fichiers volumineux (optionnel)" }
+                },
+                "required": ["name","email","project_type"]
+              }
+            }
+          ]
+        }
+        </script>
+        <form class="contact-form" id="contactForm"
+              data-mcp-name="contact_neroblanka"
+              data-mcp-description="Envoyer une demande de devis au studio Nero Blanka Design pour un stand, un pop store, une PLV, un dispositif mobile ou un module identité + retail"
+              data-mcp-protocol="https://modelcontextprotocol.io/spec/2025-03-26">
+          <input type="hidden" name="csrf_token" id="csrfToken" value="">
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label" for="contactName">Prénom & Nom *</label>
+              <label class="form-label" for="contactName">Prénom &amp; Nom *</label>
               <input type="text" id="contactName" name="name" class="form-input" placeholder="Jean Dupont" required autocomplete="name">
             </div>
             <div class="form-group">
@@ -962,19 +1310,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="form-group">
             <label class="form-label" for="contactType">Type de projet *</label>
             <select id="contactType" name="project_type" class="form-input form-select" required>
-              <option value="" disabled selected>Sélectionner...</option>
-              <option>Identité visuelle complète</option>
-              <option>Refonte de logo</option>
-              <option>Design 3D</option>
-              <option>Création IA générative</option>
-              <option>Brand System Complet</option>
-              <option>Supports print & digital</option>
-              <option>Autre / Sur mesure</option>
-            </select>
+            <option value="" disabled selected>Sélectionner...</option>
+            <option>Stand d'exposition</option>
+            <option>Pop store / corner</option>
+            <option>PLV / présentoirs</option>
+            <option>Mobile retail</option>
+            <option>Mascotte 3D</option>
+            <option>Identité + retail</option>
+            <option>Diagnostic retail</option>
+            <option>Logo / charte / branding</option>
+            <option>Rendu 3D / visuels</option>
+            <option>Autre / Sur mesure</option>
+          </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactBudget">Budget estimé</label>
+            <select id="contactBudget" name="budget" class="form-input form-select">
+            <option value="" disabled selected>Sélectionner...</option>
+            <option value="diag_60_90">Diagnostic 60 000 – 90 000 DA</option>
+            <option value="110_180">110 000 – 180 000 DA</option>
+            <option value="180_300">180 000 – 300 000 DA</option>
+            <option value="300_plus">Plus de 300 000 DA</option>
+            <option value="a_definir">À définir</option>
+          </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactDeadline">Délai souhaité</label>
+            <select id="contactDeadline" name="deadline" class="form-input form-select">
+            <option value="" disabled selected>Sélectionner...</option>
+            <option value="moins_3sem">Moins de 3 semaines</option>
+            <option value="3_6sem">3 à 6 semaines</option>
+            <option value="plus_6sem">Plus de 6 semaines</option>
+            <option value="flexible">Flexible</option>
+          </select><p data-i18n="scope.deadline_preference" style="font-size:0.85rem;line-height:1.7;margin-top:0.75rem;">Échéance souhaitée uniquement : le planning indicatif en jours ouvrables est confirmé dans le devis.</p>
           </div>
           <div class="form-group">
             <label class="form-label" for="contactMessage">Votre message *</label>
-            <textarea id="contactMessage" name="message" class="form-input form-textarea" rows="5" placeholder="Décrivez votre projet, vos objectifs, votre budget indicatif et vos délais..." required></textarea>
+            <textarea id="contactMessage" name="message" class="form-input form-textarea" rows="5" placeholder="Décrivez votre projet, vos objectifs, budget indicatif et délais..." required></textarea>
           </div>
           <!-- ── ZONE UPLOAD FICHIERS ── -->
           <div class="form-group">
@@ -986,9 +1358,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <!-- Drop zone -->
             <div class="upload-zone" id="uploadZone" role="button" tabindex="0"
                  aria-label="Zone de dépôt de fichiers. Cliquez ou glissez vos fichiers ici.">
-              <input type="file" id="fileInput" class="upload-input" multiple
-                     accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,application/pdf"
-                     aria-hidden="true" tabindex="-1">
+              <input type="file" id="fileInput" class="upload-input" multiple aria-hidden="true" tabindex="-1"
+                     accept="image/jpeg,image/png,image/webp,image/gif,application/pdf">
 
               <div class="upload-idle" id="uploadIdle">
                 <div class="upload-icon" aria-hidden="true">
@@ -1005,7 +1376,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <span class="upload-cta-link">parcourir</span>
                 </div>
                 <div class="upload-formats">
-                  Images (JPG, PNG, WEBP, SVG) · PDF · Max 500 Mo / fichier · 6 fichiers max
+                  Images (JPG, PNG, WEBP, SVG) · PDF · Max 25 Mo / fichier · 6 fichiers max
                 </div>
               </div>
 
@@ -1021,13 +1392,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
 
+            <!-- Bouton : révèle l'encart SwissTransfer pour les fichiers > 25 Mo -->
+            <button type="button" class="upload-transfer-toggle" id="uploadTransferToggle"
+                    aria-expanded="false" aria-controls="uploadTransferBox">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+                <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+              </svg>
+              Fichier de plus de 25 Mo ? Envoyez-le via SwissTransfer
+            </button>
+
             <!-- Prévisualisations -->
             <div class="upload-previews" id="uploadPreviews" aria-live="polite" aria-label="Fichiers sélectionnés"></div>
 
             <!-- Message d'erreur -->
             <div class="upload-error" id="uploadError" role="alert" aria-live="assertive"></div>
 
-            <!-- SwissTransfer fallback (affiché si un fichier dépasse 500 Mo) -->
+            <!-- SwissTransfer fallback (affiché si un fichier dépasse 25 Mo) -->
             <div class="upload-transfer-box" id="uploadTransferBox" hidden>
               <div class="utf-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
@@ -1038,7 +1420,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </svg>
               </div>
               <div class="utf-body">
-                <div class="utf-title">Fichier trop volumineux (&gt; 500 Mo)</div>
+                <div class="utf-title">Envoyez vos fichiers volumineux</div>
                 <p class="utf-desc">Déposez vos fichiers sur <strong>SwissTransfer</strong> (gratuit, sans compte, jusqu'à 50 Go) puis collez le lien généré ci-dessous — il sera joint à votre demande.</p>
                 <a href="https://www.swisstransfer.com/" target="_blank" rel="noopener noreferrer" class="utf-open-btn">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
@@ -1060,12 +1442,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="form-group form-group-check">
             <label class="form-check">
-              <input type="checkbox" required>
-              <span>J'accepte que mes données soient utilisées pour traiter ma demande.</span>
+              <input type="checkbox" name="consent" required>
+              <span>J'accepte que mes données soient utilisées pour traiter ma demande. <a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Politique de confidentialité</a></span>
             </label>
           </div>
+          <!-- Honeypot anti-spam (doit rester vide) -->
+          <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+            <label for="website_url">Ne pas remplir</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
           <button type="submit" class="btn-primary form-submit">Envoyer ma demande →</button>
-          <div class="form-note">Réponse garantie sous 24h · Devis gratuit</div>
+          <p style="text-align:center;margin-top:1rem;font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.5;">
+            Vos informations restent confidentielles. Pas de spam. Pas de revente.
+          </p>
+          <p style="text-align:center;margin-top:1rem;font-size:0.9rem;color:rgba(255,255,255,0.6);">
+  Ou <a href="#rendez-vous" style="color:#fff;text-decoration:underline;">réservez un appel de 20 min</a> pour en discuter de vive voix
+</p>
+          <div class="form-note">Je réponds personnellement sous 24h · Devis gratuit · Aucun engagement</div>
         </form>
         <div class="form-success" id="formSuccess" style="display:none">
           <div class="success-icon">✓</div>
@@ -1077,70 +1470,195 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+
+</main>
+
+<!-- NEWSLETTER / LEAD MAGNET -->
+<section style="padding:5rem 0;background:#0a0a0a;">
+  <div class="container" style="text-align:center;">
+    <p style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:rgba(255,255,255,0.5);margin-bottom:1rem;">Ressource gratuite</p>
+    <h2 style="font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:0.75rem;">Checklist brief PLV &amp; stand</h2>
+    <p style="color:rgba(255,255,255,0.5);margin-bottom:2rem;max-width:450px;margin-left:auto;margin-right:auto;">12 points à cadrer, rétroplanning J-60 → J+7 et exemple de brief. Gratuit.</p>
+    <a href="lead-magnet.html" style="display:inline-block;padding:14px 28px;background:#fff;color:#0a0a0a;text-decoration:none;border-radius:2px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Voir la checklist →</a>
+    <p style="color:rgba(255,255,255,0.3);font-size:0.75rem;margin-top:1rem;">+ Rejoignez la newsletter · 1 email/semaine · Désabonnement sur demande</p>
+  </div>
+</section>
+
 <!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="footer-logo" data-logo="#ffffff"></div>
-        <div class="footer-brand-text">
-          <div class="footer-brand-name">Nero Blanka <span>Design</span></div>
-          <div class="footer-brand-sub">Studio freelance · Nadir Allek</div>
-        </div>
-      </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <div class="footer-col-title">Navigation</div>
-          <a href="#expertises">Expertises</a>
-          <a href="#projets">Projets</a>
-          <a href="#processus">Processus</a>
-          <a href="#services">Tarifs</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div class="footer-col">
-          <div class="footer-col-title">Services</div>
-          <a href="#contact">Identité visuelle</a>
-          <a href="#contact">Design 3D</a>
-          <a href="#contact">IA générative</a>
-          <a href="#contact">Brand System</a>
-          <a href="#contact">Print & Digital</a>
-        </div>
-        <div class="footer-col">
-          <div class="footer-col-title">Contact</div>
-          <a href="mailto:contact@neroblanka.com">contact@neroblanka.com</a>
-          <a href="https://www.neroblanka.com">www.neroblanka.com</a>
-          <span style="color:rgba(255,255,255,0.2)">Suidania, Algérie</span>
-        </div>
-      </div>
+<footer class="nb-footer" role="contentinfo">
+  <div class="nb-footer-inner">
+    <div class="nb-footer-brand">
+      <p class="nb-footer-name">Nero Blanka Design</p>
+      <p class="nb-footer-tagline">Studio de design retail à Alger : stands, pop stores, PLV, packaging et identités de marque. Fabrication, impression et montage sur devis séparé.</p>
+      <p class="nb-footer-note">Réponse sous 24 h ouvrées · lun–ven 09:00–18:00</p>
     </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2026 Nero Blanka Design · Nadir Allek · Tous droits réservés</div>
-      <div class="footer-expertise">Design graphique · 3D · IA générative</div>
+    <nav class="nb-footer-col" aria-label="Offres">
+      <p class="nb-footer-title">Offres</p>
+      <a href="stand-exposition-alger.html">Stands d'exposition</a>
+      <a href="pop-store-corner-alger.html">Pop stores &amp; corners</a>
+      <a href="plv-alger.html">PLV &amp; présentoirs</a>
+      <a href="agence-retail-fmcg.html">Agence retail FMCG</a>
+      <a href="packaging-algerie.html">Packaging</a>
+      <a href="agencement-boutique-alger.html">Agencement boutique</a>
+      <a href="mascotte-3d-alger.html">Mascotte 3D &amp; IA</a>
+      <a href="branding-algerie.html">Branding</a>
+      <a href="creation-logo-alger.html">Création de logo</a>
+      <a href="charte-graphique-prix.html">Charte graphique</a>
+    </nav>
+    <nav class="nb-footer-col" aria-label="Navigation">
+      <p class="nb-footer-title">Navigation</p>
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="estimation-prix.html">Budget</a>
+      <a href="projets.html">Projets</a>
+      <a href="portfolio-3d.html">Rendus 3D</a>
+      <a href="about.html">À propos</a>
+      <a href="blog/">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nb-footer-col">
+      <p class="nb-footer-title">Contact</p>
+      <a href="mailto:contact@neroblanka.com">contact@neroblanka.com</a>
+      <a href="tel:+213560159836">+213 560 159 836</a>
+      <a href="https://wa.me/213560159836">WhatsApp</a>
+      <span class="nb-footer-note">Alger, Algérie</span>
     </div>
+  </div>
+  <div class="nb-footer-legal">
+    <span>© 2026 Nero Blanka Design · Retail &amp; Brand Experience Design Studio · Alger, Algérie</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="privacy.html">Confidentialité</a> · <a href="security-policy.html">Sécurité</a> · <a href="en/" hreflang="en">English</a></span>
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/motion@12/dist/motion.js"></script>
-<script src="js/analytics.js"></script>
-<script src="js/cms.js?v=4"></script>
-<script src="js/main.js"></script>
-<script src="js/cal.js"></script>
-<script src="js/animations.js"></script>
-<script src="js/dispo.js"></script>
-<!-- Pretext — égalisation des hauteurs de description (zéro reflow) -->
-<script type="module" src="js/pretext-integration.js"></script>
+<script src="js/analytics.min.js?v=3" defer></script>
+<script src="js/cms.min.js?v=16" defer></script>
+<script src="js/main.min.js?v=16" defer></script>
+<script src="js/cal.min.js" defer></script>
+<script src="js/dispo.min.js" defer></script>
 
 <!-- WHATSAPP FLOATING BUTTON -->
 <a class="whatsapp-btn"
-   href="https://wa.me/213560159836?text=Bonjour%20Nadir%2C%20j%27ai%20vu%20votre%20portfolio%20et%20je%20souhaite%20discuter%20d%27un%20projet."
+   href="https://wa.me/213560159836?text=Bonjour%20Nadir%2C%20j%27ai%20un%20projet%20de%20design%20retail%2C%20on%20en%20parle%20%3F"
    target="_blank" rel="noopener noreferrer"
    aria-label="Contacter sur WhatsApp">
-  <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg class="whatsapp-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
   <span class="whatsapp-label">WhatsApp</span>
   <span class="whatsapp-ping"></span>
 </a>
 
+<!-- ═══ CONSENTEMENT COOKIES — Loi 18-07 ═══ -->
+<div id="cookieConsent" class="cc-banner" role="dialog" aria-label="Gestion des cookies" style="display:none;">
+  <div class="cc-panel">
+    <div class="cc-header">
+      <div class="cc-title">Ce site utilise des traceurs</div>
+      <button type="button" class="cc-close" aria-label="Fermer" id="cookieClose">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cc-body">
+      <p class="cc-intro">Nous utilisons des cookies et traceurs pour le fonctionnement du site, la mesure d'audience et la réponse à vos demandes de contact. Conformément à la <strong>Loi n° 18-07</strong> du 10 juin 2018, votre consentement est requis pour les traceurs non essentiels. Vous pouvez modifier vos choix à tout moment.</p>
+
+      <div class="cc-categories">
+        <!-- Essentiels -->
+        <div class="cc-cat">
+          <div class="cc-cat-head">
+            <label class="cc-toggle">
+              <input type="checkbox" checked disabled id="ccEssential" aria-label="Cookies essentiels">
+              <span class="cc-switch"></span>
+              <span class="sr-only">Cookies essentiels</span>
+            </label>
+            <div class="cc-cat-info">
+              <div class="cc-cat-name">Essentiels</div>
+              <div class="cc-cat-desc">Navigation, sécurité, consentement — nécessaires au fonctionnement du site.</div>
+            </div>
+            <span class="cc-badge">Toujours actifs</span>
+          </div>
+          <div class="cc-cat-details">
+            <div class="cc-cookie-row"><span class="cc-cookie-name">cookie_consent</span><span class="cc-cookie-purpose">Mémorise votre choix de consentement</span><span class="cc-cookie-dur">13 mois</span></div>
+            <div class="cc-cookie-row"><span class="cc-cookie-name">nb_cms_data</span><span class="cc-cookie-purpose">Cache des données CMS pour affichage</span><span class="cc-cookie-dur">Session</span></div>
+          </div>
+        </div>
+
+        <!-- Analytiques -->
+        <div class="cc-cat">
+          <div class="cc-cat-head">
+            <label class="cc-toggle">
+              <input type="checkbox" id="ccAnalytics" aria-label="Cookies analytiques">
+              <span class="cc-switch"></span>
+              <span class="sr-only">Cookies analytiques</span>
+            </label>
+            <div class="cc-cat-info">
+              <div class="cc-cat-name">Analytiques</div>
+              <div class="cc-cat-desc">Mesure d'audience anonyme pour améliorer le site.</div>
+            </div>
+          </div>
+          <div class="cc-cat-details">
+            <div class="cc-cookie-row"><span class="cc-cookie-name">Google Analytics (GTM)</span><span class="cc-cookie-purpose">Statistiques de visite anonymisées</span><span class="cc-cookie-dur">13 mois</span></div>
+            <div class="cc-cookie-row"><span class="cc-cookie-name">Cloudflare Web Analytics</span><span class="cc-cookie-purpose">Compteur de trafic sans cookies</span><span class="cc-cookie-dur">Session</span></div>
+          </div>
+        </div>
+
+        <!-- Fonctionnels -->
+        <div class="cc-cat">
+          <div class="cc-cat-head">
+            <label class="cc-toggle">
+              <input type="checkbox" id="ccFunctional" aria-label="Cookies fonctionnels">
+              <span class="cc-switch"></span>
+              <span class="sr-only">Cookies fonctionnels</span>
+            </label>
+            <div class="cc-cat-info">
+              <div class="cc-cat-name">Fonctionnels</div>
+              <div class="cc-cat-desc">Calendrier de rendez-vous et formulaire de contact.</div>
+            </div>
+          </div>
+          <div class="cc-cat-details">
+            <div class="cc-cookie-row"><span class="cc-cookie-name">Cal.com</span><span class="cc-cookie-purpose">Réservation de créneau (embed)</span><span class="cc-cookie-dur">Session</span></div>
+            <div class="cc-cookie-row"><span class="cc-cookie-name">CSRF token</span><span class="cc-cookie-purpose">Sécurisation du formulaire</span><span class="cc-cookie-dur">Session</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc-footer">
+        <a href="privacy.html" class="cc-link" target="_blank" rel="noopener">Politique de confidentialité</a>
+        <div class="cc-actions">
+          <button type="button" class="cc-btn cc-btn-reject" id="cookieReject">Tout refuser</button>
+          <button type="button" class="cc-btn cc-btn-save" id="cookieSave">Enregistrer mes choix</button>
+          <button type="button" class="cc-btn cc-btn-accept" id="cookieAccept">Tout accepter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bouton de réouverture du bandeau cookies (footer) -->
+<button type="button" class="cc-reopen" id="cookieReopen" aria-label="Modifier mes choix de cookies" style="display:none;">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+  Gérer mes cookies
+</button>
+
+<script src="js/cookie-consent.js?v=6" defer></script>
+
+<!-- ═══ POPUP CALCULATEUR DE BUDGET ═══ -->
+<dialog id="budgetPopup" class="budget-popup" aria-labelledby="budgetPopupTitle" aria-describedby="budgetPopupDesc">
+  <div class="budget-popup-backdrop" data-close></div>
+  <div class="budget-popup-panel" role="document">
+    <div class="budget-popup-header">
+      <h2 id="budgetPopupTitle" class="budget-popup-title">Estimez votre budget retail</h2>
+      <button type="button" class="budget-popup-close" aria-label="Fermer" data-close>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p id="budgetPopupDesc" class="budget-popup-desc">7 questions · Résultat en 30 secondes · Pas de coordonnées demandées · Fourchette indicative</p>
+    <div class="budget-popup-iframe-wrap">
+      <div class="budget-popup-loading" id="budgetPopupLoading">Chargement du calculateur…</div>
+      <iframe id="budgetPopupFrame" class="budget-popup-iframe" src="about:blank" loading="lazy" title="Calculateur de budget retail" allowfullscreen></iframe>
+    </div>
+  </div>
+</dialog>
+<script src="/js/i18n.js?v=11" defer></script>
+<script src="js/nav.js?v=3" defer></script>
 </body>
 </html>

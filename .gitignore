@@ -1,0 +1,17 @@
+# QA — captures d'écran et vidéos des runs, non versionnées
+.qa/runs/
+
+# Secrets serveur — ne JAMAIS versionner
+.env.php
+.env
+.admin_hash
+nb-config/
+estimations.json
+nb-data/
+
+# Pièces jointes clients (PII)
+uploads/sub_*/
+
+# Divers
+.DS_Store
+*.log

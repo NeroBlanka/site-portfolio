@@ -2,52 +2,506 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <!-- Page d'accueil -->
+  <!-- ═══ PAGE D'ACCUEIL ═══ -->
   <url>
-    <loc>https://neroblanka.com/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://www.neroblanka.com/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://neroblanka.com/"/>
-    <xhtml:link rel="alternate" hreflang="fr"    href="https://neroblanka.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neroblanka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/"/>
   </url>
 
-  <!-- Pages projets -->
+  <!-- ═══ PAGES PRINCIPALES ═══ -->
   <url>
-    <loc>https://neroblanka.com/project.html?id=p1</loc>
-    <lastmod>2026-04-10</lastmod>
+    <loc>https://www.neroblanka.com/services.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neroblanka.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/agence-retail-fmcg.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/agence-retail-fmcg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/agence-retail-fmcg.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/packaging-algerie.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/packaging-algerie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/packaging-algerie.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/agencement-boutique-alger.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/agencement-boutique-alger.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/agencement-boutique-alger.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/mascotte-3d-alger.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/mascotte-3d-alger.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/mascotte-3d-alger.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/tarifs.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/estimation-prix.html</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://neroblanka.com/project.html?id=p2</loc>
-    <lastmod>2026-04-10</lastmod>
+    <loc>https://www.neroblanka.com/pour-pme.html</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://neroblanka.com/project.html?id=p3</loc>
-    <lastmod>2026-04-10</lastmod>
+    <loc>https://www.neroblanka.com/projets.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/about.html</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://neroblanka.com/project.html?id=p4</loc>
-    <lastmod>2026-04-10</lastmod>
+    <loc>https://www.neroblanka.com/contact.html</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://neroblanka.com/project.html?id=p5</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://neroblanka.com/project.html?id=p6</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neroblanka.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/contact.html"/>
   </url>
 
+  <!-- ═══ CASE STUDIES ═══ -->
+  <url>
+    <loc>https://www.neroblanka.com/case-study-1.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/case-study-2.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/case-study-3.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/case-study-4.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ═══ BLOG ═══ -->
+  <url>
+    <loc>https://www.neroblanka.com/blog/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/blog/logo-ou-identite-visuelle.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/blog/prix-identite-visuelle-algerie.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/blog/stand-exposition-visualisation-3d.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- ═══ LANDING SEO LOCALES ═══ -->
+  <url>
+    <loc>https://www.neroblanka.com/designer-graphique-alger.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/designer-graphique-alger.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/designer-graphique-alger.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/creation-logo-alger.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/creation-logo-alger.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/creation-logo-alger.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/charte-graphique-prix.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/charte-graphique-prix.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/charte-graphique-prix.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/branding-algerie.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/branding-algerie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/branding-algerie.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/design-3d-algerie.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/design-3d-algerie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/design-3d-algerie.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/identite-visuelle-startup.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/identite-visuelle-startup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/identite-visuelle-startup.html"/>
+  </url>
+
+  <!-- ═══ VERSION ANGLAISE ═══ -->
+  <url>
+    <loc>https://www.neroblanka.com/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neroblanka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/"/>
+  </url>
+
+  <!-- ═══ PAGES LÉGALES / UTILITAIRES ═══ -->
+
+  <url>
+    <loc>https://www.neroblanka.com/stand-exposition-alger.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/plv-alger.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/pop-store-corner-alger.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/mentions-legales.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/expensimed-charte-graphique.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/tayal-stand-100m2.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/satpa-stand-multi-marques.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/lesieur-stand-bi-niveaux.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/neroblanka-identite.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/douchekom-branding-stand.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/gliss-pop-store.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/lesieur-plv.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/lesieur-food-truck.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/amir-clean-stand-olfactif.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/afia-cuisine-3d.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/cuizin-art-branding.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/arcade-97-affiche.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/cscec-mascotte.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/president-mascotte-3d.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/en/services.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neroblanka.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/en/contact.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-DZ" href="https://www.neroblanka.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.neroblanka.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.neroblanka.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/newsletter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/lead-magnet.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/samsung-airport.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/amir.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/lesieur.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/camel-ramadhan.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/tabac-camel.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/camel-summer.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/winston.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/tabat.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/aaa.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/bref.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/douchekom.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/textil-tayal.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/garden.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/gliss.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/bic.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/afia.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/isis.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/jti.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/fruits-secs.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/lactel.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/venus.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/frico-president.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/formats.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/projets/mir.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.neroblanka.com/portfolio-3d.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

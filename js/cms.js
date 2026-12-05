@@ -9,6 +9,16 @@
 (function () {
   const STORAGE_KEY = 'nb_cms_data';
 
+  /* ── Attribution : projets réalisés au sein de l'agence Ubik Communication ── */
+  const CREDIT_BY_ID = {
+    p1: 'ubik', p2: 'ubik', p3: 'ubik', p4: 'ubik', p6: 'ubik',
+    p1775071542498: 'ubik', p1775075695185: 'ubik', p1775076586341: 'ubik',
+    p1775081060728: 'ubik', p1775083116572: 'ubik', p1775088850052: 'ubik',
+    p5: 'interne',
+    p1775086307905: 'freelance', p1775087972203: 'freelance', p1775088552306: 'freelance'
+  };
+  const STATUS_BY_ID = { p2: 'concept', p1775071542498: 'concept' };
+
   /* ── Données CMS chargées (partagées entre les fonctions) ── */
   let _cmsData = null;
 
@@ -19,10 +29,18 @@
     return SAFE_MIME_PREFIXES.some(prefix => str.startsWith(prefix));
   }
 
+  /* ── Pages projet statiques générées (SEO/partage) ── */
+  const PROJECT_SLUGS = {"p1": "expensimed-charte-graphique", "p2": "tayal-stand-100m2", "p3": "satpa-stand-multi-marques", "p4": "lesieur-stand-bi-niveaux", "p5": "neroblanka-identite", "p6": "douchekom-branding-stand", "p1775071542498": "gliss-pop-store", "p1775075695185": "lesieur-plv", "p1775076586341": "lesieur-food-truck", "p1775081060728": "amir-clean-stand-olfactif", "p1775083116572": "afia-cuisine-3d", "p1775086307905": "cuizin-art-branding", "p1775087972203": "arcade-97-affiche", "p1775088552306": "cscec-mascotte", "p1775088850052": "president-mascotte-3d","samsung-airport":"samsung-airport","amir":"amir","lesieur":"lesieur","camel-ramadhan":"camel-ramadhan","tabac-camel":"tabac-camel","camel-summer":"camel-summer","winston":"winston","tabat":"tabat","aaa":"aaa","bref":"bref","douchekom":"douchekom","textil-tayal":"textil-tayal","garden":"garden","gliss":"gliss","bic":"bic","afia":"afia","isis":"isis","jti":"jti","fruits-secs":"fruits-secs","lactel":"lactel","venus":"venus","frico-president":"frico-president","formats":"formats","mir":"mir"};
+
   /* ── SÉCURITÉ : chemin serveur valide (uploads/images/) ── */
   function isServerImagePath(str) {
     if (typeof str !== 'string') return false;
     return /^uploads\/images\/[a-zA-Z0-9_\-]{1,100}\.(jpg|jpeg|png|webp|gif)$/.test(str);
+  }
+
+  /* ── Variante WebP 800 px générée à côté du JPEG d'origine ── */
+  function webpVariant(src) {
+    return /\.jpe?g$/i.test(src) ? src.replace(/\.jpe?g$/i, '-800.webp') : src;
   }
 
   /* ── Accepte data URI ou chemin serveur ── */
@@ -168,12 +186,24 @@
   }
 
   /* ── Re-rend toute la grille de projets ── */
+  let _lastProjectIds = '';
   function renderProjectGrid(projects) {
     const grid = document.getElementById('projetsGrid');
     if (!grid) return;
+
+    // Accueil : 6 projets phares seulement. Les 15 études de cas vivent sur
+    // /projets.html ; la grille complète sur l'accueil doublait la page et
+    // ajoutait ~3 400 px de défilement sur desktop, ~6 800 px sur mobile.
+    const isHomePage = /\/$|\/index\.html$/.test(window.location.pathname);
+    const list = isHomePage ? projects.slice(0, 6) : projects;
+
+    // Éviter le CLS : ne pas reconstruire si les projets n'ont pas changé
+    const newIds = list.map(p => p.id || p.num || '').join(',');
+    if (newIds === _lastProjectIds) return;
+    _lastProjectIds = newIds;
     grid.innerHTML = '';
 
-    projects.forEach((p, idx) => {
+    list.forEach((p, idx) => {
       const article = document.createElement('article');
       article.className = 'projet-card reveal visible' + (p.heroType === 'wide' ? ' projet-card-wide' : '');
       article.dataset.category = p.category || 'branding';
@@ -182,13 +212,32 @@
       article.setAttribute('role', 'article');
       article.style.cursor = 'pointer';
 
+      const projectLink = document.createElement('a');
+      const pid = p.id || p.num || String(idx + 1).padStart(3, '0');
+      projectLink.href = PROJECT_SLUGS[pid] ? 'projets/' + PROJECT_SLUGS[pid] + '.html' : 'projets.html';
+      projectLink.className = 'projet-card-link';
+      projectLink.setAttribute('aria-label', 'Voir le projet ' + (p.title || ''));
+      projectLink.style.cssText = 'display:block;color:inherit;text-decoration:none;';
+
       // Visuel
-      article.appendChild(buildCardVisual(p));
+      projectLink.appendChild(buildCardVisual(p));
 
       // Info
       const info = document.createElement('div'); info.className = 'projet-info';
       const numEl = document.createElement('div'); numEl.className = 'projet-num'; numEl.textContent = p.num || String(idx + 1).padStart(3,'0');
       const titleEl = document.createElement('h3'); titleEl.className = 'projet-title'; titleEl.textContent = p.title || '';
+      // Crédit explicite : ne jamais laisser croire à un client direct quand le projet a été fait en agence.
+      const creditEl = document.createElement('p');
+      creditEl.className = 'projet-credit';
+      creditEl.style.cssText = 'display:inline-block;margin:10px 0 12px;padding:5px 11px;border-radius:999px;background:#f1f0ec;color:#4f4f4a;font-size:12px;font-weight:600;letter-spacing:0.01em;';
+      const isEn = (document.documentElement.getAttribute('lang') || 'fr').slice(0, 2) === 'en';
+      const creditText = {
+        ubik: isEn ? 'Project created at Ubik Communication agency' : "Projet réalisé au sein de l'agence Ubik Communication",
+        freelance: isEn ? 'Nero Blanka freelance project' : 'Projet freelance Nero Blanka',
+        interne: isEn ? 'Nero Blanka in-house project' : 'Projet interne du studio Nero Blanka',
+        nero: isEn ? 'Nero Blanka project' : 'Projet Nero Blanka'
+      }[p.credit || CREDIT_BY_ID[p.id] || 'freelance'];
+      if (creditText) creditEl.textContent = creditText;
       const descEl = document.createElement('p'); descEl.className = 'projet-desc'; descEl.textContent = p.desc || '';
       const tagsWrap = document.createElement('div'); tagsWrap.className = 'projet-tags';
       String(p.tags || '').split(',').forEach(t => {
@@ -196,23 +245,47 @@
         const span = document.createElement('span'); span.textContent = t.trim(); tagsWrap.appendChild(span);
       });
       const voir = document.createElement('div'); voir.className = 'projet-voir'; voir.textContent = 'Voir le projet →';
-      info.appendChild(numEl); info.appendChild(titleEl); info.appendChild(descEl); info.appendChild(tagsWrap); info.appendChild(voir);
-      article.appendChild(info);
+      info.appendChild(numEl); info.appendChild(titleEl);
+      if (creditText) info.appendChild(creditEl);
+      if ((p.status || STATUS_BY_ID[p.id]) === 'concept') {
+        const cb = document.createElement('span');
+        cb.className = 'projet-concept';
+        cb.textContent = isEn ? 'Concept — not produced' : 'Concept — non produit';
+        cb.style.cssText = 'display:inline-block;margin:0 0 12px 8px;padding:4px 9px;border:1px dashed #8a8a82;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#4f4f4a;';
+        info.appendChild(cb);
+      }
+      info.appendChild(descEl); info.appendChild(tagsWrap); info.appendChild(voir);
+      projectLink.appendChild(info);
+      article.appendChild(projectLink);
 
       // Apply project photo — localStorage en priorité, sinon cms-data.json (visible sur tout navigateur)
       const photoKey = 'nb_cms_photo_project_' + (p.id || p.num);
       const storedPhoto = localStorage.getItem(photoKey) || (_cmsData && _cmsData[photoKey]) || null;
       if (storedPhoto && isSafeSrc(storedPhoto)) {
-        const visual = article.querySelector('.projet-visual');
+        const visual = projectLink.querySelector('.projet-visual');
         if (visual) {
           const badge = visual.querySelector('.projet-category-badge');
           visual.innerHTML = '';
           visual.style.position = 'relative';
           const img = document.createElement('img');
           img.src = storedPhoto;
+          img.loading = 'lazy';
+          img.width = 800;
+          img.height = 450;
           img.style.cssText = 'width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;';
           img.alt = p.title || '';
-          visual.appendChild(img);
+          const webp = webpVariant(storedPhoto);
+          if (webp !== storedPhoto) {
+            const picture = document.createElement('picture');
+            const source = document.createElement('source');
+            source.type = 'image/webp';
+            source.srcset = webp;
+            picture.appendChild(source);
+            picture.appendChild(img);
+            visual.appendChild(picture);
+          } else {
+            visual.appendChild(img);
+          }
           if (badge) visual.appendChild(badge);
         }
       }
@@ -230,12 +303,8 @@
     const grid = document.querySelector('.temoignages-grid');
     if (!grid) return;
     const actifs = tems.filter(t => t.active !== false);
-    if (!actifs.length) {
-      // Masquer toute la section si aucun actif
-      const section = document.querySelector('.temoignages');
-      if (section) section.style.display = 'none';
-      return;
-    }
+    // Aucun témoignage publié : on conserve le contenu statique (cartes de preuves).
+    if (!actifs.length) return;
     // S'assurer que la section est visible
     const section = document.querySelector('.temoignages');
     if (section) section.style.display = '';
@@ -284,12 +353,27 @@
 
     /* ── META ── */
     // Ne pas écraser le titre sur les pages projet (project.js gère son propre titre)
+    // et ne l'appliquer QUE sur la home : sinon toutes les pages prennent le title de la home.
     const isProjectPage = document.body.classList.contains('is-project-page');
-    if (!isProjectPage && d['meta.title']) document.title = String(d['meta.title']).slice(0, 200);
-    if (!isProjectPage && d['meta.desc']) {
+    const isHomePage = location.pathname === '/' || location.pathname === '/index.html';
+    if (!isProjectPage && isHomePage && d['meta.title']) {
+      const t = String(d['meta.title']).slice(0, 200);
+      document.title = t;
+      // Open Graph + Twitter Card — même titre
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', t);
+      const twTitle = document.querySelector('meta[name="twitter:title"]');
+      if (twTitle) twTitle.setAttribute('content', t);
+    }
+    if (!isProjectPage && isHomePage && d['meta.desc']) {
+      const desc = String(d['meta.desc']).slice(0, 320);
       const meta = document.querySelector('meta[name="description"]');
-      // setAttribute encode automatiquement les attributs : esc() en plus pour éviter le contournement
-      if (meta) meta.setAttribute('content', esc(d['meta.desc']));
+      if (meta) meta.setAttribute('content', desc);
+      // Open Graph + Twitter Card — même description
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute('content', desc);
+      const twDesc = document.querySelector('meta[name="twitter:description"]');
+      if (twDesc) twDesc.setAttribute('content', desc);
     }
 
     /* ── HERO ── */
@@ -306,7 +390,7 @@
     const heroTitle = document.querySelector('.hero-title');
     if (heroTitle && (d['hero.title1'] || d['hero.title2'])) {
       heroTitle.innerHTML = '';
-      heroTitle.appendChild(txt(d['hero.title1'] || 'Design qui'));
+      heroTitle.appendChild(txt((d['hero.title1'] || 'Design qui') + ' '));
       heroTitle.appendChild(document.createElement('br'));
       const em = document.createElement('em');
       em.textContent = d['hero.title2'] || 'marque.';
@@ -316,6 +400,92 @@
     // Sous-titre
     const heroSub = document.querySelector('.hero-subtitle');
     if (heroSub && d['hero.subtitle']) heroSub.textContent = d['hero.subtitle'];
+
+    /* ── RÉFÉRENCES ── */
+    const refSection = document.querySelector('.references');
+    if (refSection) {
+      const refLabel = refSection.querySelector('p');
+      if (refLabel && d['references.title']) refLabel.textContent = d['references.title'];
+      const refBrands = refSection.querySelector('div[style*="flex-wrap"]');
+      if (refBrands && d['references.brands']) {
+        const brands = d['references.brands'].split(',').map(b => b.trim()).filter(Boolean);
+        refBrands.innerHTML = '';
+        brands.forEach(brand => {
+          const span = document.createElement('span');
+          span.style.cssText = 'font-size:1.1rem;font-weight:700;color:#0a0a0a;letter-spacing:-0.02em;';
+          span.textContent = brand;
+          refBrands.appendChild(span);
+        });
+      }
+      const refSub = refSection.querySelectorAll('p');
+      if (refSub.length > 1 && d['references.subtitle']) refSub[1].textContent = d['references.subtitle'];
+    }
+
+    /* ── PROBLÈME ── */
+    const probSection = document.querySelector('.problem-section');
+    if (probSection) {
+      const probLabel = probSection.querySelector('.section-label');
+      if (probLabel && d['probleme.label']) probLabel.textContent = d['probleme.label'];
+      const probTitle = probSection.querySelector('h2');
+      if (probTitle && d['probleme.title']) probTitle.textContent = d['probleme.title'];
+      const probDesc = probSection.querySelector('p[style*="max-width"]');
+      if (probDesc && d['probleme.desc']) probDesc.textContent = d['probleme.desc'];
+      const cards = probSection.querySelectorAll('.card, [style*="border-radius:12px"]');
+      if (cards[0] && d['probleme.before.title']) {
+        const beforeTitle = cards[0].querySelector('p[style*="text-transform:uppercase"]');
+        if (beforeTitle) beforeTitle.textContent = '❌ ' + d['probleme.before.title'];
+      }
+      if (cards[0] && d['probleme.before.desc']) {
+        const beforeDesc = cards[0].querySelectorAll('p');
+        if (beforeDesc.length > 1) beforeDesc[1].textContent = d['probleme.before.desc'];
+      }
+      if (cards[1] && d['probleme.after.title']) {
+        const afterTitle = cards[1].querySelector('p[style*="text-transform:uppercase"]');
+        if (afterTitle) afterTitle.textContent = '✅ ' + d['probleme.after.title'];
+      }
+      if (cards[1] && d['probleme.after.desc']) {
+        const afterDesc = cards[1].querySelectorAll('p');
+        if (afterDesc.length > 1) afterDesc[1].textContent = d['probleme.after.desc'];
+      }
+      const probCta = probSection.querySelector('a[href*="contact"]');
+      if (probCta && d['probleme.cta']) probCta.textContent = d['probleme.cta'];
+    }
+
+    /* ── FAQ ── */
+    const faqSection = document.querySelector('.faq, #faq');
+    if (faqSection) {
+      const faqLabel = faqSection.querySelector('.section-label');
+      if (faqLabel && d['faq.label']) faqLabel.textContent = d['faq.label'];
+      const faqTitle = faqSection.querySelector('h2');
+      if (faqTitle && d['faq.title']) faqTitle.textContent = d['faq.title'];
+      // Questions dynamiques depuis _faq (sinon garder le HTML statique)
+      const faqs = Array.isArray(d['_faq']) ? d['_faq'].filter(q => q && q.active !== false && q.q) : null;
+      if (faqs && faqs.length) {
+        const wrap = faqSection.querySelector('div[style*="max-width:720px"]') || faqSection.querySelector('.container');
+        const host = faqSection.querySelector('div[style*="max-width:720px"]');
+        if (host) {
+          host.innerHTML = '';
+          faqs.forEach((q, i) => {
+            const det = document.createElement('details');
+            det.style.cssText = 'border-bottom:1px solid rgba(10,10,10,0.08);padding:1.2rem 0;';
+            if (i === faqs.length - 1) det.style.borderBottom = 'none';
+            const sum = document.createElement('summary');
+            sum.style.cssText = 'cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;';
+            sum.textContent = q.q;
+            const plus = document.createElement('span');
+            plus.style.cssText = 'font-size:1.2rem;color:#5a5a54;';
+            plus.textContent = '+';
+            sum.appendChild(plus);
+            const p = document.createElement('p');
+            p.style.cssText = 'margin-top:1rem;color:#666;line-height:1.7;font-size:0.95rem;';
+            p.textContent = q.a || '';
+            det.appendChild(sum);
+            det.appendChild(p);
+            host.appendChild(det);
+          });
+        }
+      }
+    }
 
     // CTA buttons
     const cta1 = document.querySelector('.hero-actions .btn-primary');
@@ -350,7 +520,7 @@
       aboutTitle.innerHTML = '';
       parts.forEach((part, i) => {
         if (i > 0) {
-          aboutTitle.appendChild(txt('—'));
+          aboutTitle.appendChild(txt('— '));
           aboutTitle.appendChild(document.createElement('br'));
         }
         aboutTitle.appendChild(txt(part));
@@ -380,7 +550,7 @@
       expSectionTitle.innerHTML = '';
       parts.forEach((part, i) => {
         if (i > 0) {
-          expSectionTitle.appendChild(txt(','));
+          expSectionTitle.appendChild(txt(', '));
           expSectionTitle.appendChild(document.createElement('br'));
         }
         expSectionTitle.appendChild(txt(part));
@@ -477,7 +647,7 @@
       const spaceIdx = d['contact.title'].indexOf(' ');
       contactTitle.innerHTML = '';
       if (spaceIdx > -1) {
-        contactTitle.appendChild(txt(d['contact.title'].slice(0, spaceIdx)));
+        contactTitle.appendChild(txt(d['contact.title'].slice(0, spaceIdx) + ' '));
         contactTitle.appendChild(document.createElement('br'));
         const em = document.createElement('em');
         em.style.color = '#ccc';
@@ -566,7 +736,7 @@
     try {
       const controller = new AbortController();
       const timeoutId  = setTimeout(() => controller.abort(), 4000);
-      const res = await fetch('api/projects.php', {
+      const res = await fetch('/api/projects.php', {
         signal: controller.signal,
         headers: { 'Accept': 'application/json' }
       });
@@ -580,13 +750,20 @@
 
   /* ── EXÉCUTION AU CHARGEMENT (un seul listener) ── */
   document.addEventListener('DOMContentLoaded', async () => {
+    // La page anglaise possède son propre contenu statique ; ne pas l'écraser
+    // avec les textes français du CMS principal.
+    const isEnglishPage = document.documentElement.lang.toLowerCase().startsWith('en')
+      || window.location.pathname === '/en/'
+      || window.location.pathname.startsWith('/en/');
+    if (isEnglishPage) return;
+
     // Priorité : toujours lire cms-data.json depuis le serveur (source de vérité)
     // localStorage = fallback uniquement si le serveur est inaccessible
     let d = null;
     try {
       const controller = new AbortController();
       const timeoutId  = setTimeout(() => controller.abort(), 5000);
-      const res = await fetch('cms-data.json', {
+      const res = await fetch('/cms-data.json', {
         signal: controller.signal,
         cache: 'no-cache'          // valide le cache via ETag/Last-Modified à chaque visite
       });
@@ -603,7 +780,7 @@
       // Serveur inaccessible (file://, hors-ligne) → fallback localStorage
       d = getData();
     }
-    if (d) { _cmsData = d; applyData(d); }
+    if (d) { _cmsData = d; try { window._nbCmsData = d; } catch (_) {} applyData(d); }
 
     // ── Projets : API DB en priorité, sinon localStorage/_projects
     const apiProjects = await loadProjectsFromApi();

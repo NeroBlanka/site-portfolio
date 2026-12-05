@@ -1,59 +1,43 @@
 /* ═══════════════════════════════════════════════
-   NERO BLANKA DESIGN · Auth
-   Gestion session admin (côté client)
-   Accès : login.html → admin.html
+   NERO BLANKA DESIGN · Auth (côté client)
+   Les identifiants sont vérifiés UNIQUEMENT côté serveur.
+   Aucun hash ni secret n'est stocké dans ce fichier.
+   Le jeton de session est dans un cookie HttpOnly (anti-XSS).
+   login.html → login() → api/login.php → cookie HttpOnly → admin.html
 ═══════════════════════════════════════════════ */
 
 'use strict';
 
 (function () {
-  const SESSION_KEY  = 'nb_admin_session';
-  const SESSION_VAL  = 'granted';
+  const SESSION_KEY = 'nb_admin_session';
+  const SESSION_VAL = 'granted';
 
-  // Hash SHA-256 des credentials (login + password)
-  const CRED_LOGIN_HASH = '528c291e315592e6c54795d834f5cd08a45f46249fae5eb5ce2ee976485e9edf';
-  const CRED_PASS_HASH  = 'e8a4e779c3c3c7316d7e932808c9ce2f1a45d858b7a2c53eaf144690a6b1f8bc';
-
-  /* ── Hash SHA-256 d'une chaîne ── */
-  async function sha256(str) {
-    const buf = await crypto.subtle.digest(
-      'SHA-256',
-      new TextEncoder().encode(str)
-    );
-    return Array.from(new Uint8Array(buf))
-      .map(b => b.toString(16).padStart(2, '0'))
-      .join('');
-  }
-
-  /* ── Vérifier les credentials et créer la session ── */
+  /* ── Authentifier auprès du serveur ── */
   async function login(loginVal, passVal) {
-    const loginHash = await sha256(loginVal.trim());
-    const passHash  = await sha256(passVal);
-    if (loginHash === CRED_LOGIN_HASH && passHash === CRED_PASS_HASH) {
-      sessionStorage.setItem(SESSION_KEY, SESSION_VAL);
-      // Récupérer la clé API automatiquement — plus besoin de la saisir manuellement
-      // Les images iront directement sur le serveur, localStorage ne se remplit plus
-      try {
-        const res = await fetch('api/login.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ loginHash, passHash }),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && data.apiKey) {
-            localStorage.setItem('nb_api_key', data.apiKey);
-          }
-        }
-      } catch (e) { /* serveur indisponible — l'admin peut saisir la clé manuellement */ }
-      return true;
+    try {
+      const res = await fetch('api/login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ login: (loginVal || '').trim(), password: passVal || '' }),
+      });
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (data && data.success) {
+        // Le token est maintenant dans un cookie HttpOnly — pas de localStorage
+        sessionStorage.setItem(SESSION_KEY, SESSION_VAL);
+        return true;
+      }
+      return false;
+    } catch (e) {
+      return false; // serveur indisponible
     }
-    return false;
   }
 
   /* ── Détruire la session et rediriger ── */
-  function logout() {
+  async function logout() {
     sessionStorage.removeItem(SESSION_KEY);
+    // Invalider le cookie côté serveur
+    try { await fetch('api/logout.php', { method: 'POST' }); } catch (_) {}
     window.location.replace('login.html');
   }
 

@@ -1,0 +1,69 @@
+/* Consentement cookies — composant autonome.
+   Utilisé par les pages qui ne chargent pas style.min.css (tarifs, estimation). */
+html.cc-lock{overflow:hidden}
+.cc-banner{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:1rem;max-width:100vw;overflow-x:hidden;box-sizing:border-box}
+.cc-panel{width:100%;max-width:min(720px,100%);max-height:85vh;background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}
+.cc-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.cc-title{font-size:.95rem;font-weight:700;color:#fff;letter-spacing:-.01em}
+.cc-close{width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border:none;border-radius:6px;cursor:pointer}
+.cc-body{padding:1rem 1.25rem 1.25rem;overflow-y:auto;max-height:calc(85vh - 68px)}
+.cc-intro{font-size:.82rem;line-height:1.6;color:rgba(255,255,255,.55);margin-bottom:1rem}
+.cc-intro strong{color:rgba(255,255,255,.8)}
+.cc-categories{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.25rem}
+.cc-cat{border:1px solid rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
+.cc-cat-head{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem}
+.cc-toggle{position:relative;flex-shrink:0;width:36px;height:20px}
+.cc-toggle input{opacity:0;width:0;height:0;position:absolute}
+.cc-switch{position:absolute;inset:0;background:rgba(255,255,255,.12);border-radius:10px;cursor:pointer}
+.cc-switch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;background:rgba(255,255,255,.5);border-radius:50%}
+.cc-toggle input:checked + .cc-switch{background:#fff}
+.cc-toggle input:checked + .cc-switch::after{transform:translateX(16px);background:#0a0a0a}
+.cc-toggle input:disabled + .cc-switch{opacity:.5;cursor:default}
+.cc-toggle input:checked:disabled + .cc-switch{opacity:1}
+.cc-cat-info{flex:1;min-width:0}
+.cc-cat-name{font-size:.85rem;font-weight:600;color:#fff;margin-bottom:.1rem}
+.cc-cat-desc{font-size:.75rem;color:rgba(255,255,255,.7);line-height:1.4}
+.cc-badge{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.7);background:rgba(255,255,255,.06);padding:.2rem .5rem;border-radius:4px;white-space:nowrap}
+.cc-cat-details{display:none;padding:0 1rem .75rem}
+.cc-cat-head:hover + .cc-cat-details,.cc-cat-details:hover{display:block}
+.cc-cookie-row{display:grid;grid-template-columns:1fr 1.5fr auto;gap:.5rem;padding:.35rem 0;border-top:1px solid rgba(255,255,255,.04);font-size:.7rem;color:rgba(255,255,255,.7)}
+.cc-cookie-name{font-weight:600;color:rgba(255,255,255,.8)}
+.cc-cookie-dur{text-align:right;white-space:nowrap}
+.cc-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
+.cc-link{font-size:.75rem;color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:2px}
+.cc-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.cc-btn{font-size:.78rem;font-weight:600;padding:.5rem 1rem;min-height:44px;border-radius:6px;border:none;cursor:pointer}
+.cc-btn-reject{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.cc-btn-save{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}
+.cc-btn-accept{background:#fff;color:#0a0a0a}
+@media (max-width:480px){
+  .cc-cookie-row{grid-template-columns:1fr auto}
+  .cc-cookie-purpose{grid-column:1 / -1}
+  .cc-body{padding:.875rem 1rem 1rem}
+  .cc-actions{width:100%}
+  .cc-actions .cc-btn{flex:1 1 auto}
+}
+
+/* v13 — catégories lisibles sur mobile */
+@media (max-width: 480px) {
+  .cc-cat-head { flex-wrap: wrap; row-gap: .45rem; }
+  .cc-cat-info { flex: 1 1 calc(100% - 3.5rem); }
+  .cc-badge { margin-left: 3.5rem; }
+}
+
+/* v13 — le panneau tient dans l'écran mobile, les choix restent visibles */
+.cc-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: #0a0a0a;
+  padding-bottom: .25rem;
+}
+@media (max-width: 768px) {
+  .cc-panel { max-height: 92vh; }
+  .cc-body { max-height: calc(92vh - 52px); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cc-banner { background: rgba(10,10,10,0.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .cc-panel { background: #0a0a0a; }
+}

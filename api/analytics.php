@@ -18,6 +18,7 @@ header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST')    { http_response_code(405); exit; }
@@ -26,8 +27,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST')    { http_response_code(405); exit; }
 $body   = json_decode(file_get_contents('php://input'), true) ?: [];
 $action = $body['action'] ?? '';
 
+// ── Validation de l'action AVANT la connexion DB ───────────
+// (permet de distinguer 422 = requête invalide de 500 = DB en panne)
+if (!in_array($action, ['view', 'duration'], true)) {
+    http_response_code(422);
+    echo json_encode(['success' => false, 'error' => 'Action invalide']);
+    exit;
+}
+
 // ── Rate limiting (10 hits / IP / 60s) ───────────────────
-$ip_hash   = hash('sha256', $_SERVER['REMOTE_ADDR'] ?? 'unknown');
+$ip_hash   = nb_ip_hash($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 $rate_file = sys_get_temp_dir() . '/nb_anl_rate_' . $ip_hash;
 $fh = fopen($rate_file, 'c+');
 if ($fh !== false) {
@@ -54,6 +63,7 @@ try {
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false]
     );
 } catch (PDOException $e) {
+    error_log('[NB] analytics.php DB connect error: ' . $e->getMessage());
     http_response_code(500); echo json_encode(['success' => false]); exit;
 }
 
@@ -89,6 +99,7 @@ if ($action === 'view') {
         ]);
         echo json_encode(['success' => true]);
     } catch (PDOException $e) {
+        error_log('[NB] analytics.php INSERT error: ' . $e->getMessage());
         http_response_code(500); echo json_encode(['success' => false]);
     }
 
@@ -107,10 +118,7 @@ if ($action === 'view') {
         $stmt->execute([':d' => $duration, ':v' => $view_id]);
         echo json_encode(['success' => true]);
     } catch (PDOException $e) {
+        error_log('[NB] analytics.php UPDATE error: ' . $e->getMessage());
         http_response_code(500); echo json_encode(['success' => false]);
     }
-
-} else {
-    http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'Action invalide']);
 }

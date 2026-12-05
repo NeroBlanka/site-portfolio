@@ -6,6 +6,9 @@
 // ═══════════════════════════════════════════════════════════
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/csrf.php';
+require_once __DIR__ . '/auth_guard.php'; // jeton CSRF admin accepté aussi (admin connecté sur formulaire public)
+require_once __DIR__ . '/acknowledge.php';
 
 // ── CORS ─────────────────────────────────────────────────
 $origin  = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -17,6 +20,7 @@ header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -25,12 +29,63 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// ── Validation CSRF ─────────────────────────────────────
+$csrf_token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+if (!nb_csrf_public_valid($csrf_token)) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'error' => 'Token CSRF invalide. Rechargez la page.']);
+    exit;
+}
+
+// ── Honeypot anti-spam ────────────────────────────────────
+if (!empty($_POST['website_url'])) {
+    http_response_code(200); // 200 pour ne pas révéler la protection
+    echo json_encode(['success' => true, 'id' => 'spam_' . bin2hex(random_bytes(6))]);
+    exit;
+}
+
+// ── Vérification MIME réelle (pas juste l'extension) ──────
+// Refuser les fichiers dont la taille ou le type d'upload est incohérent.
+$finfo = new finfo(FILEINFO_MIME_TYPE);
+$MIME_AUTORISES = [
+    'image/jpeg' => 'jpg',
+    'image/png' => 'png',
+    'image/webp' => 'webp',
+    'image/gif' => 'gif',
+    'application/pdf' => 'pdf'
+];
+
+if (!empty($_FILES['attachments']['name'][0])) {
+    foreach ($_FILES['attachments']['tmp_name'] as $index => $tmp_name) {
+        if ($_FILES['attachments']['error'][$index] !== UPLOAD_ERR_OK) continue;
+        if (!is_uploaded_file($tmp_name) || !is_readable($tmp_name)) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'error' => 'Fichier upload invalide']);
+            exit;
+        }
+
+        $mime = $finfo->file($tmp_name);
+        if (!isset($MIME_AUTORISES[$mime])) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'error' => 'Type de fichier non autorisé']);
+            exit;
+        }
+
+        // Vérifier taille réelle
+        if ($_FILES['attachments']['size'][$index] > 10 * 1024 * 1024) {
+            http_response_code(413);
+            echo json_encode(['success' => false, 'error' => 'Fichier trop volumineux (max 10 Mo)']);
+            exit;
+        }
+    }
+}
+
 // ── Vérification taille requête avant tout traitement ─────
-// 520 Mo max = 500 Mo fichier + 20 Mo overhead formulaire
+// 30 Mo max = 25 Mo fichier + overhead formulaire (gros fichiers → SwissTransfer)
 $content_length = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
-if ($content_length > 520 * 1024 * 1024) {
+if ($content_length > 30 * 1024 * 1024) {
     http_response_code(413);
-    echo json_encode(['success' => false, 'error' => 'Fichiers trop volumineux (max 500 Mo)']);
+    echo json_encode(['success' => false, 'error' => 'Fichiers trop volumineux (max 25 Mo — utilisez SwissTransfer)']);
     exit;
 }
 
@@ -46,6 +101,8 @@ $name          = clean($_POST['name']          ?? '', 100);
 $email         = clean($_POST['email']         ?? '', 254);
 $company       = clean($_POST['company']       ?? '', 150);
 $project_type  = clean($_POST['project_type']  ?? '', 100);
+$budget        = clean($_POST['budget']        ?? '', 50);
+$deadline      = clean($_POST['deadline']      ?? '', 50);
 $message       = clean($_POST['message']       ?? '', 3000);
 // Lien SwissTransfer : URL https uniquement, max 500 chars
 $transfer_link_raw = trim($_POST['transfer_link'] ?? '');
@@ -57,14 +114,23 @@ if ($transfer_link_raw !== '') {
     }
 }
 
-if (empty($name) || !valid_email($email) || empty($message)) {
+// ── Anti-spam : honeypot ─────────────────────────────────
+// Champ caché côté client. Rempli = robot. On répond 201 sans rien enregistrer.
+if (trim((string)($_POST['nb_hp'] ?? '')) !== '' || trim((string)($_POST['website_url'] ?? '')) !== '') {
+    http_response_code(201);
+    echo json_encode(['success' => true, 'id' => 'ok']);
+    exit;
+}
+
+// Le message est facultatif : le serveur reste autoritaire même sans JS.
+if (empty($name) || !valid_email($email)) {
     http_response_code(422);
     echo json_encode(['success' => false, 'error' => 'Champs requis manquants ou invalides']);
     exit;
 }
 
 // ── Rate limiting atomique (1 soumission / IP / 60s) ─────
-$ip_hash   = hash('sha256', $_SERVER['REMOTE_ADDR'] ?? 'unknown');
+$ip_hash   = nb_ip_hash($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 $rate_file = sys_get_temp_dir() . '/nb_rate_' . $ip_hash;
 $fh = fopen($rate_file, 'c+');
 if ($fh !== false) {
@@ -84,6 +150,9 @@ if ($fh !== false) {
     }
     fclose($fh);
 }
+
+// ── Consentement (base légale, loi 18-07) ────────────────
+$consent_at = !empty($_POST['consent']) ? date('Y-m-d H:i:s') : null;
 
 // ── Connexion PDO ────────────────────────────────────────
 try {
@@ -111,7 +180,7 @@ $MIME_TO_EXT = [
     'image/gif'       => 'gif',
     'application/pdf' => 'pdf',
 ];
-$MAX_FILE_BYTES = 500 * 1024 * 1024; // 500 Mo
+$MAX_FILE_BYTES = 25 * 1024 * 1024;  // 25 Mo
 $saved_count    = 0;
 $upload_dir     = null;
 
@@ -121,10 +190,12 @@ if (!empty($_FILES['attachments']['name'][0])) {
 
     if (!is_dir($upload_dir)) {
         mkdir($upload_dir, 0755, true);
-        // Bloquer l'exécution PHP dans ce sous-dossier
+        // Pièces jointes = données personnelles : refuser tout accès HTTP direct.
+        // Seul api/download.php (authentifié admin) peut les lire.
         file_put_contents($upload_dir . '.htaccess',
             "Options -Indexes\nphp_flag engine off\n" .
-            "<FilesMatch \"\\.php$\">\n  Require all denied\n</FilesMatch>\n"
+            "<FilesMatch \"\\.php$\">\n  Require all denied\n</FilesMatch>\n" .
+            "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n"
         );
     }
 
@@ -137,6 +208,7 @@ if (!empty($_FILES['attachments']['name'][0])) {
         if ($files_arr['size'][$i]  >  $MAX_FILE_BYTES)  continue;
 
         // Vérification MIME réelle (pas l'extension déclarée)
+        if (!is_uploaded_file($files_arr['tmp_name'][$i])) continue;
         $mime = $finfo->file($files_arr['tmp_name'][$i]);
         if (!isset($MIME_TO_EXT[$mime]))                  continue;
 
@@ -147,7 +219,7 @@ if (!empty($_FILES['attachments']['name'][0])) {
         $safe_name = $orig_base . '_' . $i . '.' . $MIME_TO_EXT[$mime];
         $dest      = $upload_dir . $safe_name;
 
-        if (move_uploaded_file($files_arr['tmp_name'][$i], $dest)) {
+        if (is_uploaded_file($files_arr['tmp_name'][$i]) && move_uploaded_file($files_arr['tmp_name'][$i], $dest)) {
             $saved_count++;
         }
     }
@@ -162,23 +234,45 @@ if ($upload_dir && is_dir($upload_dir)) {
     rename($upload_dir, $final_dir);
 }
 
+// Colonne consent_at optionnelle : le schéma peut ne pas encore l'avoir.
+$hasConsentCol = false;
 try {
-    $stmt = $pdo->prepare(
-        'INSERT INTO submissions (id, status, name, email, company, project_type, message, files_count, transfer_link, ip_hash)
-         VALUES (:id, :status, :name, :email, :company, :project_type, :message, :files_count, :transfer_link, :ip_hash)'
-    );
-    $stmt->execute([
+    $colStmt = $pdo->query("SHOW COLUMNS FROM submissions LIKE 'consent_at'");
+    $hasConsentCol = (bool) ($colStmt ? $colStmt->fetch() : false);
+} catch (Throwable $e) {
+    $hasConsentCol = false;
+}
+
+try {
+    if ($hasConsentCol) {
+        $stmt = $pdo->prepare(
+            'INSERT INTO submissions (id, status, name, email, company, project_type, budget, deadline, message, files_count, transfer_link, ip_hash, consent_at)
+             VALUES (:id, :status, :name, :email, :company, :project_type, :budget, :deadline, :message, :files_count, :transfer_link, :ip_hash, :consent_at)'
+        );
+    } else {
+        $stmt = $pdo->prepare(
+            'INSERT INTO submissions (id, status, name, email, company, project_type, budget, deadline, message, files_count, transfer_link, ip_hash)
+             VALUES (:id, :status, :name, :email, :company, :project_type, :budget, :deadline, :message, :files_count, :transfer_link, :ip_hash)'
+        );
+    }
+    $params = [
         ':id'            => $id,
         ':status'        => 'nouveau',
         ':name'          => $name,
         ':email'         => $email,
         ':company'       => $company,
         ':project_type'  => $project_type,
+        ':budget'        => $budget,
+        ':deadline'      => $deadline,
         ':message'       => $message,
         ':files_count'   => $saved_count, // Valeur réelle, pas celle du POST
         ':transfer_link' => $transfer_link ?: null,
         ':ip_hash'       => $ip_hash,
-    ]);
+    ];
+    if ($hasConsentCol) {
+        $params[':consent_at'] = $consent_at;
+    }
+    $stmt->execute($params);
 } catch (PDOException $e) {
     error_log('[NB] submit.php DB error: ' . $e->getMessage());
     http_response_code(500);
@@ -194,17 +288,52 @@ $body    = "Nouvelle demande de contact\n\n"
          . "Email   : {$email}\n"
          . "Société : {$company}\n"
          . "Projet  : {$project_type}\n"
+         . "Budget  : {$budget}\n"
+         . "Délai   : {$deadline}\n"
          . "Fichiers: {$saved_count}\n"
          . ($transfer_link ? "Transfert: {$transfer_link}\n" : '')
-         . "\nMessage :\n{$message}\n\n"
+         . "\nMessage :\n" . ($message !== '' ? $message : '(aucun message)') . "\n\n"
+         . "Consentement : " . (!empty($_POST['consent']) ? 'oui' : 'non')
+         . " — " . gmdate('Y-m-d H:i:s') . " UTC\n\n"
          . "---\nID : {$id}";
 
-@mail(
+// Reply-To = le visiteur : « Répondre » dans la boîte écrit directement au client.
+$mail_ok = @mail(
     NOTIF_EMAIL,
-    $subject,
+    nb_mail_subject($subject),
     $body,
-    "From: " . NOTIF_FROM . "\r\nContent-Type: text/plain; charset=utf-8"
+    'From: ' . NOTIF_FROM . "\r\n"
+    . 'Reply-To: ' . $email . "\r\n"
+    . "MIME-Version: 1.0\r\n"
+    . "Content-Type: text/plain; charset=utf-8\r\n"
+    . 'Message-ID: <' . bin2hex(random_bytes(12)) . '@neroblanka.com>',
+    '-f' . NOTIF_FROM
 );
+if (!$mail_ok) {
+    // La demande est en base : on ne casse pas la réponse, mais on trace l'échec.
+    error_log('[NB] submit.php: échec mail() vers ' . NOTIF_EMAIL . ' pour la demande ' . $id);
+}
+
+// ── Accusé de réception au visiteur ─────────────────────
+// Transactionnel : confirme la réception et reprend l'engagement
+// déjà affiché sur le site (réponse sous 24 h ouvrées).
+// Un échec d'envoi ne remet jamais en cause l'enregistrement.
+$ackLang = $_POST['lang'] ?? '';
+try {
+    nb_ack_contact([
+        'email'         => $email,
+        'name'          => $name,
+        'project_type'  => $project_type,
+        'budget'        => $budget,
+        'deadline'      => $deadline,
+        'files_count'   => $saved_count,
+        'transfer_link' => $transfer_link,
+        'lang'          => is_string($ackLang) ? $ackLang : '',
+    ]);
+} catch (Throwable $e) {
+    // Jamais d'impact sur la réponse : la demande est déjà enregistrée.
+    error_log('[NB] submit.php ack error: ' . $e->getMessage());
+}
 
 // ── Réponse 201 Created ──────────────────────────────────
 http_response_code(201);

@@ -6,6 +6,7 @@
 // ═══════════════════════════════════════════════════════════
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth_guard.php';
 require_once __DIR__ . '/rate_limit.php';
 
 $origin  = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -20,6 +21,12 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 
+// ── Jamais de cache : réponse authentifiée (données privées) ──
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+header('Vary: Cookie');
+
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
 // ── Rate limiting (30 req / IP / 60s) ────────────────────
@@ -30,8 +37,8 @@ if (!nb_rate_limit('admin_files')) {
 }
 
 // Auth
-$provided_key = $_SERVER['HTTP_X_API_KEY'] ?? '';
-if (!hash_equals(API_KEY, $provided_key)) {
+$provided_key = $_COOKIE['nb_session'] ?? $_SERVER['HTTP_X_API_KEY'] ?? '';
+if (!nb_verify_token($provided_key)) {
     http_response_code(401);
     echo json_encode(['success' => false, 'error' => 'Non autorisé']);
     exit;

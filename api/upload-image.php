@@ -2,10 +2,11 @@
 // ═══════════════════════════════════════════════════════════
 //  NERO BLANKA DESIGN — Upload d'images (admin)
 //  Sauvegarde les images dans /uploads/images/ sur le serveur
-//  Auth : X-Api-Key header (même clé que les autres endpoints)
+//  Auth : Cookie HttpOnly (nb_session) ou header X-Api-Key
 // ═══════════════════════════════════════════════════════════
 
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth_guard.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -26,10 +27,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 // ── AUTH ──
-$provided_key = $_SERVER['HTTP_X_API_KEY'] ?? '';
-if (!hash_equals(API_KEY, $provided_key)) {
+$provided_key = $_COOKIE['nb_session'] ?? $_SERVER['HTTP_X_API_KEY'] ?? '';
+if (!nb_verify_token($provided_key)) {
     http_response_code(401);
     echo json_encode(['error' => 'Non autorisé']);
+    exit;
+}
+
+// ── CSRF validation ──
+$csrf = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+if (!nb_admin_csrf_validate($csrf)) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Token CSRF invalide']);
+    exit;
+}
+
+// ── Rate limiting (100 uploads / IP / 60s — admin import) ──
+require_once __DIR__ . '/rate_limit.php';
+if (!nb_rate_limit('admin_upload', 100)) {
+    http_response_code(429);
+    echo json_encode(['error' => 'Trop de requêtes, réessayez dans une minute.']);
     exit;
 }
 
@@ -103,15 +120,18 @@ if ($_FILES['file']['size'] > $max_size) {
     exit;
 }
 
-// ── NOM DU FICHIER : dérivé de la clé storage ──
+// ── NOM DU FICHIER : dérivé de la clé storage + timestamp ──
 $raw_key = $_POST['key'] ?? '';
-// Nettoyer : uniquement alphanum, tirets, underscores — max 80 chars
+// Nettoyer : uniquement alphanum, tirets, underscores — max 60 chars (laisser de la place au timestamp)
 $safe_key = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $raw_key);
-$safe_key = substr($safe_key, 0, 80);
-if (!$safe_key) $safe_key = 'img_' . uniqid();
+$safe_key = substr($safe_key, 0, 60);
+if (!$safe_key) $safe_key = 'img';
 
 $ext_map = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
 $ext = $ext_map[$mime];
+
+// Ajouter un timestamp court pour éviter l'écrasement de fichiers existants
+$safe_key .= '_' . dechex(time() % 100000);
 
 $filename = $safe_key . '.' . $ext;
 $dest     = $upload_dir . $filename;

@@ -7,6 +7,7 @@
 // ═══════════════════════════════════════════════════════════
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth_guard.php';
 require_once __DIR__ . '/rate_limit.php';
 
 $origin  = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -38,10 +39,18 @@ if (!nb_rate_limit('admin_delete', 20)) {
 }
 
 // Auth
-$provided_key = $_SERVER['HTTP_X_API_KEY'] ?? '';
-if (!hash_equals(API_KEY, $provided_key)) {
+$provided_key = $_COOKIE['nb_session'] ?? $_SERVER['HTTP_X_API_KEY'] ?? '';
+if (!nb_verify_token($provided_key)) {
     http_response_code(401);
     echo json_encode(['success' => false, 'error' => 'Non autorisé']);
+    exit;
+}
+
+// CSRF validation
+$csrf = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+if (!nb_admin_csrf_validate($csrf)) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'error' => 'Token CSRF invalide']);
     exit;
 }
 
