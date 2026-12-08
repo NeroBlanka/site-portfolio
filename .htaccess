@@ -6,7 +6,8 @@ RewriteEngine On
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP_HOST} ^(www\.)?neroblanka\.com$ [NC]
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+# Un seul saut : http://www et http://nu → https://www directement (pas de chaîne 301)
+RewriteRule ^ https://www.neroblanka.com%{REQUEST_URI} [R=301,L,NE]
 
 # ═══ CANONIQUE — tout vers https://www (évite le contenu dupliqué nu/www) ═══
 RewriteCond %{HTTP_HOST} ^neroblanka\.com$ [NC]

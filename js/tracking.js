@@ -8,7 +8,40 @@ function trackEvent(eventName, eventData = {}) {
     event: eventName,
     ...eventData
   });
+  // Envoi direct à GA4 (gtag défini par consent-gate.js après consentement).
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, eventData);
+    }
+  } catch (_) {}
 }
+
+/* Conversions — toute réponse 2xx des endpoints de formulaire = lead généré.
+   Couvre le formulaire de contact, le calculateur d'estimation et la newsletter. */
+(function () {
+  'use strict';
+  if (window.__nbFetchTracked) return;
+  window.__nbFetchTracked = 1;
+  var origFetch = window.fetch;
+  if (typeof origFetch !== 'function') return;
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    return origFetch.apply(this, arguments).then(function (res) {
+      try {
+        if (res && res.ok) {
+          if (/\/api\/submit-estimation\.php/.test(url)) {
+            trackEvent('generate_lead', { form: 'estimation' });
+          } else if (/\/api\/subscribe\.php/.test(url)) {
+            trackEvent('generate_lead', { form: 'newsletter' });
+          } else if (/\/api\/submit\.php/.test(url)) {
+            trackEvent('generate_lead', { form: 'contact' });
+          }
+        }
+      } catch (_) {}
+      return res;
+    });
+  };
+})();
 
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.btn-primary, .hero-actions a, .nav-cta').forEach(btn => {

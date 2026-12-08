@@ -374,6 +374,15 @@ function sanitizeData(raw) {
       continue;
     }
 
+    // Clé spéciale : projets supprimés (tombstones — empêchent la résurrection
+    // d'un projet supprimé dans l'admin lors de la fusion avec projects.json)
+    if (key === '_projectsDeleted') {
+      clean['_projectsDeleted'] = Array.isArray(raw['_projectsDeleted'])
+        ? raw['_projectsDeleted'].filter(x => typeof x === 'string').slice(0, 100)
+        : [];
+      continue;
+    }
+
     const val = raw[key];
 
     // Couleurs : validation hex stricte
@@ -456,6 +465,9 @@ function sanitizeTemoignages(arr) {
       ? t.id : 't' + Math.random().toString(36).slice(2, 10);
     return {
       id,
+      // num/href : design « Preuves » v52 (numéro de carte + lien fiche projet)
+      num:      typeof t.num === 'string'  ? t.num.slice(0, 4) : '',
+      href:     (typeof t.href === 'string' && /^[a-zA-Z0-9._\-\/]{1,120}$/.test(t.href)) ? t.href : '',
       name:     typeof t.name === 'string'     ? t.name.slice(0, 100)     : '',
       role:     typeof t.role === 'string'     ? t.role.slice(0, 150)     : '',
       initials: typeof t.initials === 'string' ? t.initials.slice(0, 4)   : '',
@@ -483,6 +495,39 @@ function sanitizeFaq(arr) {
   }).filter(Boolean);
 }
 
+/* ── Fusion des projets déployés (projects.json) avec les overrides admin ──
+   projects.json = base livrée avec le site ; cms-data.json = éditions admin
+   (prioritaires) ; _projectsDeleted = tombstones des suppressions admin. */
+async function mergeDeployedProjectsInto(target) {
+  if (!target || typeof target !== 'object') return target;
+  try {
+    const res = await fetch('projects.json', { cache: 'no-cache' });
+    if (!res.ok) return target;
+    const deployed = await res.json();
+    if (!Array.isArray(deployed) || !deployed.length) return target;
+    const overrides  = Array.isArray(target['_projects']) ? target['_projects'] : [];
+    const tombstones = Array.isArray(target['_projectsDeleted']) ? target['_projectsDeleted'].map(String) : [];
+    const overs = new Map();
+    overrides.forEach(o => { if (o && o.id != null) overs.set(String(o.id), o); });
+    const seen = new Set();
+    const out  = [];
+    deployed.forEach(p => {
+      if (!p || p.id == null) return;
+      const k = String(p.id);
+      if (tombstones.includes(k)) return;
+      out.push(overs.has(k) ? overs.get(k) : p);
+      seen.add(k);
+    });
+    overrides.forEach(o => {
+      if (o && o.id != null && !seen.has(String(o.id)) && !tombstones.includes(String(o.id))) {
+        out.push(o); seen.add(String(o.id));
+      }
+    });
+    target['_projects'] = out;
+  } catch (_) {}
+  return target;
+}
+
 /* ── LOAD / SAVE ── */
 async function loadData() {
   // Fonction interne pour charger depuis localStorage
@@ -495,6 +540,7 @@ async function loadData() {
       if (clean['_projects'])    data['_projects']    = clean['_projects'];
       if (clean['_temoignages']) data['_temoignages'] = clean['_temoignages'];
       if (clean['_faq']) data['_faq']         = clean['_faq'];
+      if (clean['_projectsDeleted']) data['_projectsDeleted'] = clean['_projectsDeleted'];
       return true;
     }
     return false;
@@ -535,6 +581,7 @@ async function loadData() {
           if (clean['_projects'])    data['_projects']    = clean['_projects'];
           if (clean['_temoignages']) data['_temoignages'] = clean['_temoignages'];
           if (clean['_faq']) data['_faq'] = clean['_faq'];
+          if (clean['_projectsDeleted']) data['_projectsDeleted'] = clean['_projectsDeleted'];
           // Restaurer les chemins photos serveur dans localStorage
           Object.keys(raw).forEach(k => {
             if (k.startsWith('nb_cms_photo_') && typeof raw[k] === 'string' && raw[k].startsWith('uploads/')) {
@@ -555,6 +602,10 @@ async function loadData() {
     console.warn('[Admin] Impossible de charger les données, réinitialisation.', e);
     data = { ...DEFAULTS };
   }
+
+  // Fusion avec projects.json (base livrée avec le site) : les overrides admin
+  // et les tombstones de cms-data.json restent prioritaires.
+  await mergeDeployedProjectsInto(data);
 }
 
 async function saveData() {
@@ -611,6 +662,7 @@ async function saveToCmsJson() {
             const retryJson = await retry.json();
             if (retryJson.success) {
               clearBase64FromStorage();
+              try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
               showToast('✓ Sauvegardé sur le serveur — stockage libéré !');
               updateStorageBar();
               return;
@@ -625,6 +677,8 @@ async function saveToCmsJson() {
     if (res.ok && json.success) {
       // Succès serveur → supprimer les base64 du localStorage (libère de la place)
       clearBase64FromStorage();
+      // Le brouillon n'a plus lieu d'être : les données sont publiées
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
       showToast('✓ Sauvegardé sur le serveur — stockage libéré !');
       updateStorageBar();
     } else {
@@ -2370,6 +2424,10 @@ function createProjectCard(proj, idx) {
   del?.addEventListener('click', () => {
     const current = data['_projects'] || DEFAULTS['_projects'].map(p => ({ ...p }));
     data['_projects'] = current.filter(p => p.id !== proj.id);
+    // Tombstone : empêche projects.json (base déployée) de faire réapparaître le projet
+    const del = Array.isArray(data['_projectsDeleted']) ? data['_projectsDeleted'] : [];
+    if (!del.includes(proj.id)) del.push(proj.id);
+    data['_projectsDeleted'] = del;
     markModified();
     renderProjects();
     showToast('Projet supprimé');
@@ -2404,6 +2462,9 @@ function initAddProject() {
     // Opérer sur data['_projects'] directement (pas la copie immuable de getProjects)
     const current = data['_projects'] || DEFAULTS['_projects'].map(p => ({ ...p }));
     const newId = 'p' + Date.now();
+    if (Array.isArray(data['_projectsDeleted'])) {
+      data['_projectsDeleted'] = data['_projectsDeleted'].filter(x => x !== newId);
+    }
     const num = String(current.length + 1).padStart(3, '0');
     current.push({ id: newId, num, title: 'Nouveau projet', desc: '', category: 'branding', tags: '' });
     data['_projects'] = current;
@@ -3149,20 +3210,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Récupérer brouillon non sauvegardé si différent du localStorage principal
+  // Brouillon local non sauvegardé : ne JAMAIS l'appliquer silencieusement
+  // par-dessus les données du serveur (source de vérité). Un ancien brouillon
+  // peut être obsolète (ex. valeurs d'avant une correction) : restauration
+  // uniquement sur confirmation explicite.
   try {
     const draft = localStorage.getItem(DRAFT_KEY);
     const main  = localStorage.getItem(STORAGE_KEY);
     if (draft && draft !== main) {
-      const rawDraft = JSON.parse(draft);
-      const cleanDraft = sanitizeData(rawDraft); // sanitisation obligatoire
-      // On propose à l'utilisateur de restaurer via le toast
-      showToast('⚠️ Brouillon non sauvegardé détecté — cliquez sur « Appliquer » pour confirmer');
-      data = { ...DEFAULTS, ...cleanDraft };
-      if (cleanDraft['_projects']) data['_projects'] = cleanDraft['_projects'];
-      if (cleanDraft['_temoignages']) data['_temoignages'] = cleanDraft['_temoignages'];
-      fillAllFields();
-      updateStatus('modified');
+      const restore = window.confirm(
+        "Un brouillon local non sauvegardé a été détecté.\n\n" +
+        "OK = restaurer ce brouillon (il remplacera les données du serveur À L'ÉCRAN).\n" +
+        "Annuler = garder les données du serveur (recommandé si le brouillon est ancien)."
+      );
+      if (restore) {
+        const cleanDraft = sanitizeData(JSON.parse(draft)); // sanitisation obligatoire
+        data = { ...DEFAULTS, ...cleanDraft };
+        if (cleanDraft['_projects']) data['_projects'] = cleanDraft['_projects'];
+        if (cleanDraft['_temoignages']) data['_temoignages'] = cleanDraft['_temoignages'];
+        fillAllFields();
+        updateStatus('modified');
+        showToast('Brouillon local restauré — vérifiez avant de publier');
+      } else {
+        showToast('Brouillon local ignoré — données du serveur affichées');
+      }
     }
   } catch (e) { /* ignore */ }
 });

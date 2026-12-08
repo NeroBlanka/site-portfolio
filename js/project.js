@@ -305,6 +305,35 @@ function loadStorageProjects() {
   } catch (_) { return null; }
 }
 
+async function loadDeployedProjects() {
+  try {
+    const ctrl = new AbortController();
+    const tid  = setTimeout(() => ctrl.abort(), 4000);
+    const res  = await fetch('/projects.json', { signal: ctrl.signal, cache: 'no-cache', headers: { 'Accept': 'application/json' } });
+    clearTimeout(tid);
+    if (!res.ok) return null;
+    const list = await res.json();
+    return Array.isArray(list) && list.length ? list : null;
+  } catch (_) { return null; }
+}
+
+function mergeProjectLists(base, overrides) {
+  const overs = new Map();
+  (overrides || []).forEach(o => { if (o && o.id != null) overs.set(String(o.id), o); });
+  const seen = new Set();
+  const out  = [];
+  (base || []).forEach(p => {
+    if (!p || p.id == null) { out.push(p); return; }
+    const k = String(p.id);
+    out.push(overs.has(k) ? overs.get(k) : p);
+    seen.add(k);
+  });
+  (overrides || []).forEach(o => {
+    if (o && o.id != null && !seen.has(String(o.id))) { out.push(o); seen.add(String(o.id)); }
+  });
+  return out;
+}
+
 /* ═══════════════════════════════════════
    MAIN INIT
 ═══════════════════════════════════════ */
@@ -321,8 +350,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (res.ok) { const raw = await res.json(); if (raw && typeof raw === 'object') _projectCmsData = raw; }
   } catch (_) {}
 
-  // API → cms-data.json → localStorage
+  // API → projects.json (base déployée + overrides cms-data) → cms-data → localStorage
+  const deployed = await loadDeployedProjects();
+  let mergedProjects = null;
+  if (deployed) {
+    const tombstones = (_projectCmsData && Array.isArray(_projectCmsData._projectsDeleted)) ? _projectCmsData._projectsDeleted.map(String) : [];
+    const cmsList    = (_projectCmsData && Array.isArray(_projectCmsData._projects))
+      ? _projectCmsData._projects.filter(o => o && !tombstones.includes(String(o.id)))
+      : [];
+    const base       = deployed.filter(p => p && !tombstones.includes(String(p.id)));
+    mergedProjects   = mergeProjectLists(base, cmsList);
+  }
   const allProjects = (await loadApiProjects())
+    || (mergedProjects && mergedProjects.length ? mergedProjects.map(normalizeProject) : null)
     || (_projectCmsData && Array.isArray(_projectCmsData._projects) && _projectCmsData._projects.length ? _projectCmsData._projects.map(normalizeProject) : null)
     || loadStorageProjects()
     || [];

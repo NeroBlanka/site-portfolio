@@ -311,12 +311,19 @@
 
     grid.innerHTML = '';
     actifs.forEach(t => {
-      const card = document.createElement('div');
+      // Carte lien si un href relatif est fourni (design « Preuves » v52)
+      const href = (typeof t.href === 'string' && /^[a-zA-Z0-9._\-\/]{1,120}$/.test(t.href)) ? t.href : '';
+      const card = document.createElement(href ? 'a' : 'div');
       card.className = 'temoignage-card';
+      if (href) {
+        card.href = href;
+        card.style.textDecoration = 'none';
+        card.style.color = 'inherit';
+      }
 
       const quote = document.createElement('div');
       quote.className = 'temoignage-quote';
-      quote.textContent = '"';
+      quote.textContent = t.num ? String(t.num).slice(0, 4) : '"';
 
       const texte = document.createElement('p');
       texte.className = 'temoignage-text';
@@ -386,19 +393,26 @@
       eyebrow.appendChild(txt(' ' + d['hero.eyebrow']));
     }
 
-    // Titre hero — reconstruction sécurisée des nœuds DOM
+    // Titre hero — reconstruction sécurisée des nœuds DOM.
+    // Si title1 se termine par un tiret cadratin, le titre est une seule ligne
+    // (design v52 : « Stands, pop stores et PLV — <em>design retail…</em> »).
     const heroTitle = document.querySelector('.hero-title');
     if (heroTitle && (d['hero.title1'] || d['hero.title2'])) {
+      const t1 = d['hero.title1'] || '';
+      const t2 = d['hero.title2'] || '';
+      const inline = /[—–]\s*$/.test(t1);
       heroTitle.innerHTML = '';
-      heroTitle.appendChild(txt((d['hero.title1'] || 'Design qui') + ' '));
-      heroTitle.appendChild(document.createElement('br'));
-      const em = document.createElement('em');
-      em.textContent = d['hero.title2'] || 'marque.';
-      heroTitle.appendChild(em);
+      if (t1) heroTitle.appendChild(txt(t1 + ' '));
+      if (t2) {
+        if (!inline) heroTitle.appendChild(document.createElement('br'));
+        const em = document.createElement('em');
+        em.textContent = t2;
+        heroTitle.appendChild(em);
+      }
     }
 
-    // Sous-titre
-    const heroSub = document.querySelector('.hero-subtitle');
+    // Sous-titre (.hero-lead depuis le design v52, .hero-subtitle avant)
+    const heroSub = document.querySelector('.hero-subtitle, .hero-lead');
     if (heroSub && d['hero.subtitle']) heroSub.textContent = d['hero.subtitle'];
 
     /* ── RÉFÉRENCES ── */
@@ -488,7 +502,7 @@
     }
 
     // CTA buttons
-    const cta1 = document.querySelector('.hero-actions .btn-primary');
+    const cta1 = document.querySelector('.hero-actions .btn-primary, .hero-actions .btn-white');
     const cta2 = document.querySelector('.hero-actions .btn-secondary');
     if (cta1 && d['hero.cta1']) cta1.textContent = d['hero.cta1'];
     if (cta2 && d['hero.cta2']) cta2.textContent = d['hero.cta2'];
@@ -571,7 +585,12 @@
       const descEl    = card.querySelector('.exp-desc');
       const tagsWrap  = card.querySelector('.exp-tags');
       if (titleEl  && e.title) titleEl.textContent  = e.title;
-      if (yearsEl  && e.years) yearsEl.textContent  = e.years;
+      if (yearsEl  && e.years) {
+        // Le champ admin « Années » est numérique : on restitue le libellé complet
+        // (« 7 » → « 7 ans d'expérience ») pour coller au design v52.
+        const y = String(e.years).trim();
+        yearsEl.textContent = /^\d{1,2}$/.test(y) ? y + " ans d'expérience" : e.years;
+      }
       if (descEl   && e.desc)  descEl.textContent   = e.desc;
       if (tagsWrap && e.tags) {
         const isDark = card.classList.contains('exp-dark');
@@ -748,6 +767,33 @@
     } catch (e) { return null; }
   }
 
+  /* ── Contenus déployés (projects.json / faq.json) : base livrée avec le site ──
+     Fusionnés avec les overrides de cms-data.json (éditions admin, prioritaires).
+     Les ids présents dans _projectsDeleted (tombstones) sont exclus. */
+  function mergeProjectLists(base, overrides) {
+    const overs = new Map();
+    (overrides || []).forEach(o => { if (o && o.id != null) overs.set(String(o.id), o); });
+    const seen = new Set();
+    const out  = [];
+    (base || []).forEach(p => {
+      if (!p || p.id == null) { out.push(p); return; }
+      const k = String(p.id);
+      out.push(overs.has(k) ? overs.get(k) : p);
+      seen.add(k);
+    });
+    (overrides || []).forEach(o => {
+      if (o && o.id != null && !seen.has(String(o.id))) { out.push(o); seen.add(String(o.id)); }
+    });
+    return out;
+  }
+
+  async function loadDeployedContent() {
+    const grab = (name) => fetch(name, { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const [projects, faq] = await Promise.all([grab('/projects.json'), grab('/faq.json')]);
+    return { projects, faq };
+  }
+
   /* ── EXÉCUTION AU CHARGEMENT (un seul listener) ── */
   document.addEventListener('DOMContentLoaded', async () => {
     // La page anglaise possède son propre contenu statique ; ne pas l'écraser
@@ -780,6 +826,24 @@
       // Serveur inaccessible (file://, hors-ligne) → fallback localStorage
       d = getData();
     }
+    // ── Fusion : contenus déployés (projects.json / faq.json) + overrides admin ──
+    try {
+      const dep = await loadDeployedContent();
+      if (Array.isArray(dep.projects)) {
+        const tombstones = (d && Array.isArray(d._projectsDeleted)) ? d._projectsDeleted.map(String) : [];
+        const overrides  = (d && Array.isArray(d._projects))
+          ? d._projects.filter(o => o && !tombstones.includes(String(o.id)))
+          : [];
+        const base = dep.projects.filter(p => p && !tombstones.includes(String(p.id)));
+        d = d || {};
+        d._projects = mergeProjectLists(base, overrides);
+      }
+      if (Array.isArray(dep.faq)) {
+        const overrides = (d && Array.isArray(d._faq)) ? d._faq : [];
+        d = d || {};
+        d._faq = mergeProjectLists(dep.faq, overrides);
+      }
+    } catch (_) {}
     if (d) { _cmsData = d; try { window._nbCmsData = d; } catch (_) {} applyData(d); }
 
     // ── Projets : API DB en priorité, sinon localStorage/_projects

@@ -141,6 +141,9 @@ function sanitize_cms_array(array $data): array {
         $clean['_temoignages'] = array_slice(array_map(function($t) {
             return [
                 'id' => sanitize_cms_text($t['id'] ?? '', 40),
+                // num/href : design « Preuves » v52 (numéro de carte + lien fiche projet)
+                'num' => sanitize_cms_text($t['num'] ?? '', 4),
+                'href' => (is_string($t['href'] ?? null) && preg_match('/^[a-zA-Z0-9._\-\/]{1,120}$/', $t['href'])) ? $t['href'] : '',
                 'name' => sanitize_cms_text($t['name'] ?? '', 100),
                 'role' => sanitize_cms_text($t['role'] ?? '', 200),
                 'initials' => sanitize_cms_text($t['initials'] ?? '', 10),

@@ -2,10 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "Nero Blanka Site",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4040"],
-      "port": 4040
+      "name": "neroblanka",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        ".claude/start-server.sh"
+      ],
+      "port": 8090
     }
   ]
 }
