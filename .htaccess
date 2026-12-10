@@ -20,6 +20,9 @@ RewriteRule ^index\.html$ / [R=301,L]
 RewriteRule ^en/index\.html$ /en/ [R=301,L]
 RewriteRule ^blog/index\.html$ /blog/ [R=301,L]
 RewriteRule ^pour-startups\.html$ /identite-visuelle-startup.html [R=301,L]
+# Préfixes dossier sans index → page hub (évite le 403 Apache sur /projets/)
+RewriteRule ^projets/?$ /projets.html [R=301,L]
+RewriteRule ^fonts/?$ - [R=404,L]
 RewriteRule ^template-landing\.html$ - [R=404,L]
 RewriteRule ^(node_modules|wiki|\.impeccable)(/|$) - [F,L]
 RewriteRule ^(estimations\.json)$ - [F,L]
@@ -122,6 +125,33 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# ═══ CACHE HTTP — HTML & JSON CMS (2026-12) ═══
+# Navigateur : revalidation systématique (max-age=0, ETag/Last-Modified).
+# Cache partagé/CDN : 5 minutes + stale-while-revalidate pour absorber les pics.
+# Les pages admin ne sont jamais mises en cache.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header always unset Cache-Control
+        Header always set Cache-Control "public, max-age=0, s-maxage=300, stale-while-revalidate=60"
+    </FilesMatch>
+    <FilesMatch "^(admin|login)\.html$">
+        Header always unset Cache-Control
+        Header always set Cache-Control "no-store"
+    </FilesMatch>
+    <FilesMatch "^(cms-data|projects|faq)\.json$">
+        Header always unset Cache-Control
+        Header always set Cache-Control "public, max-age=0, s-maxage=300, stale-while-revalidate=60"
+    </FilesMatch>
+</IfModule>
+
+# ═══ COMPRESSION — gzip + Brotli si disponible ═══
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
 # ═══ CACHE BROWSERS ═══
 <IfModule mod_expires.c>
     ExpiresActive On
@@ -162,3 +192,4 @@ Options -Indexes
 
 # Page 404 personnalisée
 ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html

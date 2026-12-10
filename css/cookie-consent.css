@@ -1,8 +1,7 @@
 /* Consentement cookies — composant autonome.
    Utilisé par les pages qui ne chargent pas style.min.css (tarifs, estimation). */
-html.cc-lock{overflow:hidden}
-.cc-banner{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:1rem;max-width:100vw;overflow-x:hidden;box-sizing:border-box}
-.cc-panel{width:100%;max-width:min(720px,100%);max-height:85vh;background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}
+.cc-banner{position:fixed;left:0;right:0;bottom:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;background:transparent;padding:1rem;padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px));max-width:100vw;overflow-x:hidden;box-sizing:border-box;pointer-events:none}
+.cc-panel{width:100%;max-width:min(720px,100%);max-height:70vh;background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;pointer-events:auto;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .cc-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.06)}
 .cc-title{font-size:.95rem;font-weight:700;color:#fff;letter-spacing:-.01em}
 .cc-close{width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border:none;border-radius:6px;cursor:pointer}

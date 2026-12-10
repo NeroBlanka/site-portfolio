@@ -36,21 +36,9 @@ document.addEventListener('DOMContentLoaded', function() {
     } catch (_) {}
   }
 
-  /* Le bandeau est une vraie modale : on retire l'arrière-plan du flux
-     d'interaction et on rend le focus au clavier. */
-  function setBackgroundInert(on) {
-    if (!banner || !('inert' in HTMLElement.prototype)) return;
-    if (on) {
-      inerted = Array.prototype.slice.call(document.body.children).filter(function(el) {
-        return el !== banner && el.tagName !== 'SCRIPT';
-      });
-      inerted.forEach(function(el) { el.setAttribute('inert', ''); });
-    } else {
-      inerted.forEach(function(el) { el.removeAttribute('inert'); });
-      inerted = [];
-    }
-  }
-
+  /* Bandeau non bloquant (2026-12) : il s'affiche en bas de page sans
+     verrouiller le scroll ni désactiver le contenu. Le focus y est placé
+     pour les lecteurs d'écran, sans piège de focus. */
   function focusables() {
     if (!banner) return [];
     return Array.prototype.slice.call(
@@ -65,9 +53,6 @@ document.addEventListener('DOMContentLoaded', function() {
     lastFocus = trigger || document.activeElement;
     isOpen = true;
     banner.style.display = 'flex';
-    banner.setAttribute('aria-modal', 'true');
-    document.documentElement.classList.add('cc-lock');
-    setBackgroundInert(true);
     if (reopen) reopen.style.display = 'none';
     var first = focusables()[0];
     if (first) first.focus({ preventScroll: true });
@@ -78,28 +63,12 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!banner) return;
     isOpen = false;
     banner.style.display = 'none';
-    banner.removeAttribute('aria-modal');
-    document.documentElement.classList.remove('cc-lock');
-    setBackgroundInert(false);
     if (reopen) reopen.style.display = 'inline-flex';
     if (lastFocus && lastFocus.focus && lastFocus !== document.body) {
       lastFocus.focus({ preventScroll: true });
     }
     lastFocus = null;
   }
-
-  document.addEventListener('keydown', function(e) {
-    if (!isOpen || e.key !== 'Tab') return;
-    var list = focusables();
-    if (!list.length) return;
-    var first = list[0];
-    var last = list[list.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault(); last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault(); first.focus();
-    }
-  });
 
   // Le bouton de réouverture doit fonctionner même si le choix a été fait
   // pendant cette visite.
