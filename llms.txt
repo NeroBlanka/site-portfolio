@@ -1,16 +1,22 @@
 # Nero Blanka Design
 
-Retail & brand experience design studio based in Algiers, Algeria. Founded by Nadir Allek.
-Design of trade-fair stands, pop stores, POS displays (PLV), mobile retail units and 3D mascots
-for FMCG brands, manufacturers and agencies. Brand identity is offered as a module combined
-with a first physical device.
+Retail & brand experience design studio based in Algiers, Algeria (Souidania). Founded by Nadir Allek.
+Design of trade-fair stands, pop stores, POS displays (PLV), mobile retail units, packaging and 3D mascots
+for FMCG brands, manufacturers and agencies. Brand identity is offered as a module combined with a first
+physical device.
 
-## Services and starting prices (design only, in DZD)
+Studio de design retail & brand experience basé à Alger (Souidania), Algérie. Stands d'exposition, pop stores,
+PLV, packaging, mascottes 3D et identités de marque. L'identité est proposée en module avec un premier
+dispositif physique. Design uniquement : fabrication, impression et montage sur devis séparé.
 
-- **Retail diagnosis** — 60,000 to 90,000. Store audit, benchmark, 3 creative directions, 1 sketch.
-- **Trade-fair stands** — from 110,000. Compact 20–50 sqm: 110,000–180,000. Signature 60–100 sqm: 250,000–350,000. Two-level 100 sqm+: 400,000–650,000.
-- **Retail displays** — from 110,000. Pop store/corner: 180,000–300,000. POS system: 120,000–220,000. Mobile retail: 120,000–200,000. 3D mascot + kit: 110,000–180,000.
-- **Identity + retail** — from 180,000. Full brand identity extended into a first physical device.
+Last updated: 2026-12-11
+
+## Services and starting prices / Services et tarifs indicatifs (design only, DZD)
+
+- **Retail diagnosis / Diagnostic retail** — 60,000 to 90,000. Store audit, benchmark, 3 creative directions, 1 sketch.
+- **Trade-fair stands / Stands d'exposition** — from 110,000. Compact 20–50 sqm: 110,000–180,000. Signature 60–100 sqm: 250,000–350,000. Two-level 100 sqm+: 400,000–650,000.
+- **Retail displays / Dispositifs retail** — from 110,000. Pop store/corner: 180,000–300,000. POS system: 120,000–220,000. Mobile retail: 120,000–200,000. 3D mascot + kit: 110,000–180,000.
+- **Identity + retail / Identité + retail** — from 180,000. Full brand identity extended into a first physical device.
 
 Prices cover design: concept, 3D modelling, photo-real renders and drawings.
 Fabrication, large-format printing, transport and installation are quoted separately.
@@ -20,41 +26,72 @@ Fabrication, large-format printing, transport and installation are quoted separa
 - 39 published projects: 34 produced at Ubik Communication, 3 freelance, 2 at Nero Blanka studio.
 - Each project page states the credit and whether it was produced, a concept, freelance or in-house.
 - Tayal and Schwarzkopf Gliss are concept projects: visuals were designed but not produced to date.
-- No unsourced business results are published. When a client did not share results, the page says so.
+- No unsourced business results are published.
 
-## Pages
+## Main pages
 
-- [Home](https://www.neroblanka.com/) — Positioning, offer and selected projects
-- [Services](https://www.neroblanka.com/services.html) — Stands, retail displays, identity + retail
-- [Retail & FMCG agency in Algiers](https://www.neroblanka.com/agence-retail-fmcg.html) — Stands, pop stores, POS displays and identity for FMCG brands; design only, fabrication quoted separately
-- [Packaging in Algeria](https://www.neroblanka.com/packaging-algerie.html) — Structure, graphic design, dielines and 3D renders; renders from 30,000 DZD, printing quoted separately
-- [Shop fitting in Algiers](https://www.neroblanka.com/agencement-boutique-alger.html) — Store layout, customer journey, furniture, materials and 3D renders; design only, works quoted separately
-- [3D mascot and AI in Algiers](https://www.neroblanka.com/mascotte-3d-alger.html) — Character design, 3D model, poses and kit; mascot + kit from 110,000 DZD, AI used for exploration only, fabrication quoted separately
-- [Services (EN)](https://www.neroblanka.com/en/services.html) — English version
-- [Contact (EN)](https://www.neroblanka.com/en/contact.html) — English contact page
-- [POS displays (PLV) in Algiers](https://www.neroblanka.com/plv-alger.html) — Display formats, price range, deliverables, print scope
-- [Pop stores and corners in Algiers](https://www.neroblanka.com/pop-store-corner-alger.html) — Corner, pop-up and showroom formats, price range, deliverables
-- [Trade-fair stands in Algiers](https://www.neroblanka.com/stand-exposition-alger.html) — Formats, prices, deliverables, fabrication scope
-- [Pricing](https://www.neroblanka.com/tarifs.html) — Design price ranges and what is included
-- [Estimator](https://www.neroblanka.com/estimation-prix.html) — Indicative budget range
+- [Home](https://www.neroblanka.com/)
+- [Services](https://www.neroblanka.com/services.html)
+- [Pricing](https://www.neroblanka.com/tarifs.html)
+- [Estimator](https://www.neroblanka.com/estimation-prix.html)
 - [Portfolio](https://www.neroblanka.com/projets.html) — 39 projects with credits
-- [Rendus 3D](https://www.neroblanka.com/portfolio-3d.html) — 40 projects, 584 renders and 7 films, every view displayed
-- Project pages: 39 static pages (one per project), linked from https://www.neroblanka.com/projets.html (credits and status included). New selection: Samsung, Camel, Winston, JTI, BIC, Lactel, Venus, Isis, Mir, Bref, AAA, Garden.
-- [Case Study: Identity + deployment](https://www.neroblanka.com/case-study-1.html) — Expensimed and Douchekom
-- [Case Study: 100 sqm stands](https://www.neroblanka.com/case-study-2.html) — Tayal (concept) and SATPA
-- [Case Study: Lesieur programme](https://www.neroblanka.com/case-study-3.html) — Stand, POS displays, food truck
-- [Case Study: Retail experience](https://www.neroblanka.com/case-study-4.html) — Schwarzkopf Gliss (concept) and Amir Clean
-- [About](https://www.neroblanka.com/about.html) — Nadir Allek
-- [Contact](https://www.neroblanka.com/contact.html) — Quote request, reply within 24 business hours
-- [For SMEs](https://www.neroblanka.com/pour-pme.html) — Identity + first retail device
-- [For startups](https://www.neroblanka.com/identite-visuelle-startup.html) — Identity + first retail device
-- [3D design in Algeria](https://www.neroblanka.com/design-3d-algerie.html) — Stands and product renders
-- [Brand guidelines pricing](https://www.neroblanka.com/charte-graphique-prix.html) — Market ranges and our module
-- [Logo creation in Algiers](https://www.neroblanka.com/creation-logo-alger.html) — Logo work, quoted per project
-- [Legal notice](https://www.neroblanka.com/mentions-legales.html) — Publisher, host, intellectual property, project credits
+- [3D gallery](https://www.neroblanka.com/portfolio-3d.html) — 584 renders, 7 films
+- [Trade-fair stands in Algiers](https://www.neroblanka.com/stand-exposition-alger.html)
+- [Pop stores and corners](https://www.neroblanka.com/pop-store-corner-alger.html)
+- [POS displays (PLV)](https://www.neroblanka.com/plv-alger.html)
+- [Shop fitting](https://www.neroblanka.com/agencement-boutique-alger.html)
+- [Packaging in Algeria](https://www.neroblanka.com/packaging-algerie.html)
+- [3D mascot and AI](https://www.neroblanka.com/mascotte-3d-alger.html)
+- [Retail & FMCG agency](https://www.neroblanka.com/agence-retail-fmcg.html)
+- [Branding](https://www.neroblanka.com/branding-algerie.html)
+- [Contact](https://www.neroblanka.com/contact.html)
+- [Services (EN)](https://www.neroblanka.com/en/services.html)
+- [Contact (EN)](https://www.neroblanka.com/en/contact.html)
 
-## Contact
+## Blog articles
 
-- Email: contact@neroblanka.com
-- Phone: +213 560 159 836
-- Location: Souidania, Algiers, Algeria
+- [Stand d'exposition : la visualisation 3D](https://www.neroblanka.com/blog/stand-exposition-visualisation-3d.html)
+- [Logo ou identité visuelle ?](https://www.neroblanka.com/blog/logo-ou-identite-visuelle.html)
+- [Prix d'une identité visuelle en Algérie](https://www.neroblanka.com/blog/prix-identite-visuelle-algerie.html)
+
+## Projects (39 published fiches)
+
+- [Charte Graphique Complète — Expensimed](https://www.neroblanka.com/projets/expensimed-charte-graphique.html)
+- [Stand Foire 100 m² — Tayal S.P.A](https://www.neroblanka.com/projets/tayal-stand-100m2.html)
+- [Stand Foire Multi-Marques — SATPA](https://www.neroblanka.com/projets/satpa-stand-multi-marques.html)
+- [Stand Bi-Niveaux — Lesieur Algérie](https://www.neroblanka.com/projets/lesieur-stand-bi-niveaux.html)
+- [Brand Identity System — Nero Blanka](https://www.neroblanka.com/projets/neroblanka-identite.html)
+- [Branding &amp; Stand — Douchekom](https://www.neroblanka.com/projets/douchekom-branding-stand.html)
+- [Pop Store Schwarzkopf Gliss 2026](https://www.neroblanka.com/projets/gliss-pop-store.html)
+- [PLV &amp; Présentoirs Supermarché — Lesieur](https://www.neroblanka.com/projets/lesieur-plv.html)
+- [Food Truck 3D — Lesieur Fast Food 2023](https://www.neroblanka.com/projets/lesieur-food-truck.html)
+- [Stand Interactif Olfactif — Amir Clean](https://www.neroblanka.com/projets/amir-clean-stand-olfactif.html)
+- [Cuisine Digitale 3D — Afia](https://www.neroblanka.com/projets/afia-cuisine-3d.html)
+- [Branding Complet — Cuizin&#x27; Art](https://www.neroblanka.com/projets/cuizin-art-branding.html)
+- [Affiche IA Rétro — Arcade 97](https://www.neroblanka.com/projets/arcade-97-affiche.html)
+- [Mascotte IA Festive — CSCEC 2026](https://www.neroblanka.com/projets/cscec-mascotte.html)
+- [Mascotte 3D — Président](https://www.neroblanka.com/projets/president-mascotte-3d.html)
+- [Samsung — Aéroport](https://www.neroblanka.com/projets/samsung-airport.html)
+- [Amir — 200 m² puis 120 m²](https://www.neroblanka.com/projets/amir.html)
+- [Lesieur — Ramdane](https://www.neroblanka.com/projets/lesieur.html)
+- [Camel — Ramadhan](https://www.neroblanka.com/projets/camel-ramadhan.html)
+- [Tabac Camel — Bureaux de vente](https://www.neroblanka.com/projets/tabac-camel.html)
+- [Camel — Summer](https://www.neroblanka.com/projets/camel-summer.html)
+- [Winston — Ramadhan](https://www.neroblanka.com/projets/winston.html)
+- [Tabat — Packs Winston &amp; LD](https://www.neroblanka.com/projets/tabat.html)
+- [AAA — AviaGen &amp; El Alf](https://www.neroblanka.com/projets/aaa.html)
+- [Bref — Stand 2026](https://www.neroblanka.com/projets/bref.html)
+- [Textil Tayal — Espace textile](https://www.neroblanka.com/projets/textil-tayal.html)
+- [Garden — Corner Gliss](https://www.neroblanka.com/projets/garden.html)
+- [Gliss — Pop-up &amp; plage](https://www.neroblanka.com/projets/gliss.html)
+- [BIC — Espace événementiel](https://www.neroblanka.com/projets/bic.html)
+- [Afia — CAN 2026](https://www.neroblanka.com/projets/afia.html)
+- [Isis — Boutique &amp; gala](https://www.neroblanka.com/projets/isis.html)
+- [JTI — Garden party](https://www.neroblanka.com/projets/jti.html)
+- [Stand fruits secs — Al Fakah](https://www.neroblanka.com/projets/fruits-secs.html)
+- [Lactel — Stand &amp; pack](https://www.neroblanka.com/projets/lactel.html)
+- [Venus — Packaging 3D](https://www.neroblanka.com/projets/venus.html)
+- [Frico &amp; Président — Packshots](https://www.neroblanka.com/projets/frico-president.html)
+- [Formats courts — Totems, comptoirs, objets](https://www.neroblanka.com/projets/formats.html)
+- [Mir — Supermarché de mode](https://www.neroblanka.com/projets/mir.html)
+- [Douchekom — Cube de démonstration](https://www.neroblanka.com/projets/douchekom.html)
