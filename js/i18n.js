@@ -177,7 +177,11 @@
   // ── Init ──
   function initTranslation() {
     if (currentLang !== 'en') return;
-    fetch('/js/i18n-pairs.json?v=3', { credentials: 'same-origin' })
+    // Pages /en/ : les textes statiques sont déjà en anglais ; seul un sous-ensemble
+    // de paires (contenu CMS FR injecté, liens, boutons) est nécessaire. Le fichier
+    // complet (487 Ko) reste utilisé pour le switch FR→EN depuis une page FR.
+    var pairsUrl = isEnPath ? '/js/i18n-pairs-en.json?v=1' : '/js/i18n-pairs.json?v=3';
+    fetch(pairsUrl, { credentials: 'same-origin' })
       .then(function(r) { if (!r.ok) throw new Error('i18n'); return r.json(); })
       .then(function(pairs) {
         applyPairs(pairs);
