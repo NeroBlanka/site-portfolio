@@ -82,40 +82,20 @@
   const grid = document.querySelector(".portfolio-grid");
   if (!grid) return;
 
-  const siteCards = grid.querySelectorAll(".portfolio-card").length; // 39 fiches
+  /* Les 40 cartes 3D sont rendues côté HTML (statique, indexable).
+     Le script ne fait que brancher l'ouverture de la galerie. */
+  const byId = {};
+  PROJECTS.forEach((p) => { byId[String(p.id)] = p; });
 
-  function cardFor(p) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "portfolio-card p3d-card";
-    // « 3d » pour la puce 3D, la catégorie réelle pour les autres puces
-    btn.dataset.category = "3d " + p.cat;
-    btn.dataset.id = p.id;
-    btn.setAttribute("aria-label", `${p.title} — ${p.subtitle} : ouvrir la galerie`);
-
-    const views = totalViews(p);
-    const cover = p.cover || { t: "", f: "" };
-    btn.innerHTML = `
-      <div class="portfolio-visual">
-        <picture><img src="${cover.t}" alt="${p.title} — ${p.subtitle}" loading="lazy" decoding="async" width="640" height="360"></picture>
-        <span class="p3d-card__count">${p.video ? "film " + formatDur(p.video.dur) : views + " vues"}</span>
-      </div>
-      <div class="portfolio-info">
-        <p class="portfolio-category">${CATS[p.cat]} · ${p.year}</p>
-        <h2>${p.title} — ${p.subtitle}</h2>
-        <p class="portfolio-desc">${p.blurb}</p>
-        <span class="portfolio-link">${p.video ? "Lire le film →" : "Voir les " + views + " vues →"}</span>
-      </div>`;
-
-    btn.addEventListener("click", () => openSheet(p));
-    return btn;
-  }
-
-  PROJECTS.forEach((p) => grid.append(cardFor(p)));
+  grid.querySelectorAll(".p3d-card").forEach((card) => {
+    const p = byId[card.dataset.id];
+    if (!p) return;
+    card.addEventListener("click", () => openSheet(p));
+  });
 
   const countEl = document.getElementById("portfolioCount");
-  const totalProjects = siteCards + PROJECTS.length; // 79
-  if (countEl) countEl.textContent = totalProjects + " projets";
+  const totalProjects = grid.querySelectorAll(".p3d-card").length;
+  if (countEl) countEl.textContent = totalProjects + " projets 3D";
 
   /* ---------- fiche projet (galerie complète, sans scroll de page) ---------- */
   const sheet = document.getElementById("p3dSheet");
